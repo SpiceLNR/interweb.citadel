@@ -1,0 +1,64 @@
+{
+  "kinds": [
+    {
+      "id": "field-notes",
+      "label": {
+        "en": "Field notes",
+        "ru": "Полевые заметки",
+        "uk": "Польові нотатки"
+      }
+    },
+    {
+      "id": "mod-update",
+      "label": {
+        "en": "Mod update",
+        "ru": "Обновление мода",
+        "uk": "Оновлення моду"
+      }
+    },
+    {
+      "id": "studio-session",
+      "label": {
+        "en": "Studio session",
+        "ru": "Студийная сессия",
+        "uk": "Студійна сесія"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "journal",
+      "label": {
+        "en": "Studio journal",
+        "ru": "Журнал студии",
+        "uk": "Журнал студії"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "id": "process",
+      "label": {
+        "en": "Process",
+        "ru": "Процесс",
+        "uk": "Процес"
+      }
+    },
+    {
+      "id": "worldbuilding",
+      "label": {
+        "en": "Worldbuilding",
+        "ru": "Миростроение",
+        "uk": "Світобудова"
+      }
+    },
+    {
+      "id": "audio",
+      "label": {
+        "en": "Audio",
+        "ru": "Аудио",
+        "uk": "Аудіо"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+packages:
+  - '.'
+allowBuilds:
+  esbuild: true
+  sharp: true
+minimumReleaseAgeExclude:
+  - '@inlang/paraglide-js@3.3.0'
+  - '@sveltejs/kit@3.5.0'
+  - svelte@5.60.2

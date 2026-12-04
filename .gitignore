@@ -1,0 +1,9 @@
+node_modules/
+.svelte-kit/
+build/
+.sites-runtime/
+src/lib/paraglide/
+project.inlang/cache/
+test-results/
+playwright-report/
+.env*

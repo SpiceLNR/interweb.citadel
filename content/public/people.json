@@ -1,0 +1,93 @@
+[
+  {
+    "id": "mira",
+    "slug": "mira",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Mira Vale",
+        "summary": "Editor and developer"
+      },
+      "ru": {
+        "title": "Mira Vale",
+        "summary": "Редактор и разработчик"
+      },
+      "uk": {
+        "title": "Mira Vale",
+        "summary": "Редакторка й розробниця"
+      }
+    },
+    "directionIds": [
+      "development",
+      "media"
+    ],
+    "history": [
+      {
+        "date": "2026-02-01",
+        "type": "joined",
+        "directionIds": [
+          "development",
+          "media"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orin",
+    "slug": "orin",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Orin Reed",
+        "summary": "Environment artist"
+      },
+      "ru": {
+        "title": "Orin Reed",
+        "summary": "Художник окружения"
+      },
+      "uk": {
+        "title": "Orin Reed",
+        "summary": "Художник оточення"
+      }
+    },
+    "directionIds": [
+      "workshop",
+      "creative"
+    ],
+    "history": []
+  },
+  {
+    "id": "nell",
+    "slug": "nell",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Nell Grey",
+        "summary": "Sound designer"
+      },
+      "ru": {
+        "title": "Nell Grey",
+        "summary": "Звукорежиссёр"
+      },
+      "uk": {
+        "title": "Nell Grey",
+        "summary": "Звукорежисерка"
+      }
+    },
+    "directionIds": [
+      "media"
+    ],
+    "history": [
+      {
+        "date": "2026-02-01",
+        "type": "joined",
+        "directionIds": [
+          "media"
+        ]
+      }
+    ]
+  }
+]

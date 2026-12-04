@@ -1,0 +1,42 @@
+[
+  {
+    "id": "signal",
+    "kind": "local",
+    "src": "media/signal.webp",
+    "alt": {
+      "en": "Violet waveform on a CRT monitor",
+      "ru": "Фиолетовый сигнал на аналоговом мониторе",
+      "uk": "Фіолетовий сигнал на аналоговому моніторі"
+    }
+  },
+  {
+    "id": "hollow",
+    "kind": "local",
+    "src": "media/hollow.webp",
+    "alt": {
+      "en": "Stone tower above a misty valley",
+      "ru": "Каменная башня над туманной долиной",
+      "uk": "Кам’яна вежа над імлистою долиною"
+    }
+  },
+  {
+    "id": "frequency",
+    "kind": "local",
+    "src": "media/frequency.webp",
+    "alt": {
+      "en": "Amber level meter on a mixing console",
+      "ru": "Янтарный индикатор на микшере",
+      "uk": "Бурштиновий індикатор на мікшері"
+    }
+  },
+  {
+    "id": "citadel",
+    "kind": "local",
+    "src": "media/citadel.webp",
+    "alt": {
+      "en": "Violet butterfly and skull roundel in Gothic stone arches",
+      "ru": "Готический витраж с фиолетовой бабочкой и черепом",
+      "uk": "Готичний вітраж із фіолетовим метеликом і черепом"
+    }
+  }
+]
