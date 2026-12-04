@@ -1,1 +1,9 @@
-{"extends":"$app/tsconfig","include":["src","tests","*.ts"],"compilerOptions":{"strict":true,"skipLibCheck":true,"types":["$app/types","node","vite/client"]}}
+{
+  "extends": "$app/tsconfig",
+  "include": ["src", "tests", "*.ts"],
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["$app/types", "node", "vite/client"]
+  }
+}

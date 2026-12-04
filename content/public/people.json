@@ -18,18 +18,12 @@
         "summary": "Редакторка й розробниця"
       }
     },
-    "directionIds": [
-      "development",
-      "media"
-    ],
+    "directionIds": ["development", "media"],
     "history": [
       {
         "date": "2026-02-01",
         "type": "joined",
-        "directionIds": [
-          "development",
-          "media"
-        ]
+        "directionIds": ["development", "media"]
       }
     ]
   },
@@ -52,10 +46,7 @@
         "summary": "Художник оточення"
       }
     },
-    "directionIds": [
-      "workshop",
-      "creative"
-    ],
+    "directionIds": ["workshop", "creative"],
     "history": []
   },
   {
@@ -77,16 +68,12 @@
         "summary": "Звукорежисерка"
       }
     },
-    "directionIds": [
-      "media"
-    ],
+    "directionIds": ["media"],
     "history": [
       {
         "date": "2026-02-01",
         "type": "joined",
-        "directionIds": [
-          "media"
-        ]
+        "directionIds": ["media"]
       }
     ]
   }

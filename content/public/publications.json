@@ -28,27 +28,15 @@
       }
     },
     "coverId": "signal",
-    "directionIds": [
-      "development"
-    ],
+    "directionIds": ["development"],
     "date": "2026-11-26",
     "kindId": "field-notes",
     "categoryId": "journal",
-    "authorIds": [
-      "mira"
-    ],
-    "projectIds": [
-      "signal-atlas"
-    ],
-    "eventIds": [
-      "signal-atlas-session"
-    ],
-    "platformIds": [
-      "studio-notebook"
-    ],
-    "tags": [
-      "process"
-    ],
+    "authorIds": ["mira"],
+    "projectIds": ["signal-atlas"],
+    "eventIds": ["signal-atlas-session"],
+    "platformIds": ["studio-notebook"],
+    "tags": ["process"],
     "featured": true
   },
   {
@@ -80,26 +68,15 @@
       }
     },
     "coverId": "hollow",
-    "directionIds": [
-      "workshop",
-      "creative"
-    ],
+    "directionIds": ["workshop", "creative"],
     "date": "2026-11-19",
     "kindId": "mod-update",
     "categoryId": "journal",
-    "authorIds": [
-      "mira"
-    ],
-    "projectIds": [
-      "hollow-reach"
-    ],
-    "eventIds": [
-      "hollow-reach-session"
-    ],
+    "authorIds": ["mira"],
+    "projectIds": ["hollow-reach"],
+    "eventIds": ["hollow-reach-session"],
     "platformIds": [],
-    "tags": [
-      "worldbuilding"
-    ],
+    "tags": ["worldbuilding"],
     "featured": true
   },
   {
@@ -131,25 +108,15 @@
       }
     },
     "coverId": "frequency",
-    "directionIds": [
-      "media"
-    ],
+    "directionIds": ["media"],
     "date": "2026-11-12",
     "kindId": "studio-session",
     "categoryId": "journal",
-    "authorIds": [
-      "nell"
-    ],
-    "projectIds": [
-      "open-frequency"
-    ],
-    "eventIds": [
-      "open-frequency-session"
-    ],
+    "authorIds": ["nell"],
+    "projectIds": ["open-frequency"],
+    "eventIds": ["open-frequency-session"],
     "platformIds": [],
-    "tags": [
-      "audio"
-    ],
+    "tags": ["audio"],
     "featured": true
   }
 ]

@@ -19,16 +19,9 @@
       }
     },
     "coverId": "signal",
-    "directionIds": [
-      "development"
-    ],
-    "authorIds": [
-      "mira"
-    ],
-    "memberIds": [
-      "mira",
-      "orin"
-    ],
+    "directionIds": ["development"],
+    "authorIds": ["mira"],
+    "memberIds": ["mira", "orin"],
     "featured": true,
     "notes": [
       {
@@ -61,17 +54,9 @@
       }
     },
     "coverId": "hollow",
-    "directionIds": [
-      "workshop",
-      "creative"
-    ],
-    "authorIds": [
-      "mira"
-    ],
-    "memberIds": [
-      "mira",
-      "orin"
-    ],
+    "directionIds": ["workshop", "creative"],
+    "authorIds": ["mira"],
+    "memberIds": ["mira", "orin"],
     "featured": true,
     "notes": [
       {
@@ -104,16 +89,9 @@
       }
     },
     "coverId": "frequency",
-    "directionIds": [
-      "media"
-    ],
-    "authorIds": [
-      "nell"
-    ],
-    "memberIds": [
-      "nell",
-      "mira"
-    ],
+    "directionIds": ["media"],
+    "authorIds": ["nell"],
+    "memberIds": ["nell", "mira"],
     "featured": true,
     "notes": [
       {

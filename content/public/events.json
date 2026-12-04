@@ -19,12 +19,8 @@
       }
     },
     "date": "2026-11-25",
-    "directionIds": [
-      "development"
-    ],
-    "projectIds": [
-      "signal-atlas"
-    ],
+    "directionIds": ["development"],
+    "projectIds": ["signal-atlas"],
     "participants": [
       {
         "personId": "orin",
@@ -56,13 +52,8 @@
       }
     },
     "date": "2026-11-18",
-    "directionIds": [
-      "workshop",
-      "creative"
-    ],
-    "projectIds": [
-      "hollow-reach"
-    ],
+    "directionIds": ["workshop", "creative"],
+    "projectIds": ["hollow-reach"],
     "participants": [
       {
         "personId": "orin",
@@ -94,12 +85,8 @@
       }
     },
     "date": "2026-11-11",
-    "directionIds": [
-      "media"
-    ],
-    "projectIds": [
-      "open-frequency"
-    ],
+    "directionIds": ["media"],
+    "projectIds": ["open-frequency"],
     "participants": [
       {
         "personId": "mira",
