@@ -42,9 +42,26 @@
         vector-effect="non-scaling-stroke"
       />
     </svg>
+    <svg
+      class="mobile-rail"
+      viewBox="0 0 100 64"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M10 22 Q50 62 90 22"
+        stroke="#92869d"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
     {#each brands as brand, i}
       {@const url = links[brand.name.toLowerCase()]}
-      <div class="socket" style={'--angle:' + (60 - i * 30) + 'deg'}>
+      <div
+        class="socket"
+        style:--angle={60 - i * 30 + 'deg'}
+        style:--drop={20 - 5 * (i - 2) ** 2 + 'px'}
+      >
         {#snippet glyph()}<svg viewBox="0 0 24 24" aria-hidden="true">
             <path d={brand.path} fill="currentColor" />
           </svg>{/snippet}
@@ -77,13 +94,14 @@
   .rose-mount {
     --diameter: clamp(200px, 21vw, 315px);
     --gap: 33px;
+    --offset: 24px;
     position: relative;
     width: var(--diameter);
-    padding-bottom: calc(var(--gap) + 22px);
+    padding-bottom: calc(var(--gap) + var(--offset) + 22px);
   }
   .arc {
     position: absolute;
-    top: calc(-1 * var(--gap));
+    top: calc(var(--offset) - var(--gap));
     left: calc(-1 * var(--gap));
     width: calc(100% + 2 * var(--gap));
     aspect-ratio: 1;
@@ -147,10 +165,47 @@
     font-size: 0.8rem;
     color: var(--lav);
   }
-  @media (max-width: 570px) {
+  .mobile-rail {
+    display: none;
+  }
+  @media (max-width: 640px) {
     .rose-mount {
       --diameter: min(56vw, 230px);
-      --gap: 29px;
+      padding-bottom: 0;
+    }
+    .arc {
+      position: relative;
+      top: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(76vw, 308px);
+      height: 64px;
+      aspect-ratio: auto;
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      justify-items: center;
+    }
+    .rail {
+      display: none;
+    }
+    .mobile-rail {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .socket {
+      position: relative;
+      inset: auto;
+      width: 44px;
+      height: 44px;
+      transform: translateY(var(--drop));
+    }
+    .disc {
+      inset: 0;
+      transform: none;
     }
   }
 </style>
