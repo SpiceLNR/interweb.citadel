@@ -21,6 +21,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/pt-serif": "^5",
     "@fontsource/source-sans-3": "^5",
     "@inlang/paraglide-js": "^3.3.0",

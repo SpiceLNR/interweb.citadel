@@ -2,10 +2,10 @@
   import {
     BookOpen,
     FolderOpen,
-    Braces,
+    CodeXml,
     Hammer,
-    Radio,
-    PenTool,
+    AudioLines,
+    Feather,
     Boxes,
     ChevronRight,
     Landmark,
@@ -32,10 +32,10 @@
     heroAlt: string;
   } = $props();
   const icons = {
-    development: Braces,
+    development: CodeXml,
     workshop: Hammer,
-    media: Radio,
-    creative: PenTool,
+    media: AudioLines,
+    creative: Feather,
   };
 </script>
 
@@ -77,7 +77,14 @@
         class={'dir ' + d.direction}
         href={route(l, d.path)}
       >
-        <span class="dir-icon"><Icon size={21} strokeWidth={1.6} /></span><span>
+        <span class="dir-icon">
+          <Icon
+            size={21}
+            strokeWidth={1.4}
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+          />
+        </span><span>
           <strong>{d.title}</strong><small>{d.summary}</small>
         </span><ChevronRight size={14} class="chev" />
       </a>{/each}
