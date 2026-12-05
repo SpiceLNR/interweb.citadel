@@ -33,12 +33,17 @@ export function goals(l: Locale) {
       title: label(g.title, l),
       summary: label(g.purpose, l),
       lang: l,
-      badge: ui(l, g.closed ? 'closed' : 'goals'),
+      badge:
+        ownerView(g.owner, l).title + (g.closed ? ' · ' + ui(l, 'closed') : ''),
       direction: '',
       demo: false,
       facets: {},
       funding: report.known
-        ? { received: report.receipts, target: g.targetMinor }
+        ? {
+            received: report.receipts,
+            target: g.targetMinor,
+            currency: g.currency,
+          }
         : undefined,
     };
     return { item, owner: g.owner };

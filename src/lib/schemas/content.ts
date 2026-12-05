@@ -80,6 +80,7 @@ const event = z.strictObject({
 });
 const person = z.strictObject({
   ...base,
+  supportUrl: url.optional(),
   directionIds: ids,
   history: z.array(
     z.strictObject({

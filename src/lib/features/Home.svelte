@@ -18,6 +18,7 @@
   import Rows from '../components/Rows.svelte';
   let {
     l,
+    authors,
     publications,
     projects,
     directions,
@@ -25,6 +26,7 @@
     heroAlt,
   }: {
     l: Locale;
+    authors: Card[];
     publications: Card[];
     projects: Card[];
     directions: Card[];
@@ -124,14 +126,71 @@
         <Rows {l} items={events} />
       </section>{/if}
   </div>
-  <section class="support">
-    <Landmark size={32} />
-    <div>
-      <h2>{ui(l, 'treasury')}</h2>
-      <p>{ui(l, 'treasury_intro')}</p>
-    </div>
-    <a class="btn ghost" href={route(l, '/treasury/')}>
-      {ui(l, 'open_treasury')}
-    </a>
-  </section>
+  {#if authors.length}
+    <section class="author-support" id="support-authors">
+      <h2>{ui(l, 'support_authors')}</h2>
+      <p>{ui(l, 'support_intro')}</p>
+      {#each authors as author}
+        <div class="author-row">
+          <div>
+            <a class="author-name" href={route(l, author.path)}>
+              {author.title}
+            </a>
+            {#if author.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
+            <p>{author.summary}</p>
+          </div>
+          <a
+            class="btn ghost"
+            href={author.supportUrl}
+            aria-label={ui(l, 'direct_support') + ' · ' + author.title}
+          >
+            {ui(l, 'direct_support')}
+          </a>
+        </div>
+      {/each}
+      <a class="section-link" href={route(l, '/treasury/')}>
+        {ui(l, 'all_drives')}
+      </a>
+    </section>
+  {:else}<section class="support">
+      <Landmark size={32} />
+      <div>
+        <h2>{ui(l, 'treasury')}</h2>
+        <p>{ui(l, 'treasury_intro')}</p>
+      </div>
+      <a class="btn ghost" href={route(l, '/treasury/')}>
+        {ui(l, 'open_treasury')}
+      </a>
+    </section>{/if}
 </div>
+
+<style>
+  .author-support {
+    margin-top: 3rem;
+    border-block: 1px solid var(--line);
+    padding: 1.5rem 0;
+  }
+  .author-support h2 {
+    font-size: 2rem;
+  }
+  .author-support p {
+    color: var(--soft);
+  }
+  .author-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .author-name {
+    font: 1.5rem var(--serif);
+    margin-right: 0.5rem;
+    color: var(--lav);
+  }
+  .author-support .section-link {
+    margin-top: 1rem;
+  }
+</style>

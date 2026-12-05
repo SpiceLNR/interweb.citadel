@@ -1,8 +1,14 @@
 <script lang="ts">
+  import { amount } from '../i18n/content.ts';
   import { ui } from '../i18n/ui.ts';
   import type { Locale } from '../types/locale.ts';
 
-  let { received, target, l }: { received: number; target: number; l: Locale } =
+  let {
+    received,
+    target,
+    currency,
+    l,
+  }: { received: number; target: number; currency: string; l: Locale } =
     $props();
   let percent = $derived(
     new Intl.NumberFormat(l, {
@@ -13,7 +19,12 @@
 </script>
 
 <div class="funding-progress">
-  <span>{ui(l, 'receipts')} · {percent}</span>
+  <span>
+    {ui(l, 'raised')}
+    {amount(received, currency, l)}
+    {ui(l, 'out_of')}
+    {amount(target, currency, l)} · {percent}
+  </span>
   <progress
     aria-label={ui(l, 'receipts')}
     max={target}

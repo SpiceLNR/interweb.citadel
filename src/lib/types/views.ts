@@ -15,7 +15,8 @@ export type Card = {
   direction: string;
   date?: string;
   image?: { src: string; alt: string };
-  funding?: { received: number; target: number };
+  supportUrl?: string;
+  funding?: { received: number; target: number; currency: string };
   searchText?: string;
   facets: Partial<Record<Facet, string[]>>;
 };

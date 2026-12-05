@@ -46,6 +46,11 @@
       </time>{/if}{#if l !== item.lang}<small>
         {ui(l, 'original')} · {item.lang}
       </small>{/if}
+    {#if item.supportUrl}<div class="actions">
+        <a class="btn primary" href={item.supportUrl}>
+          {ui(l, 'direct_support')}
+        </a>
+      </div>{/if}
     {#if projectGoals.length}
       <div class="actions">
         <a

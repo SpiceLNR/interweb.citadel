@@ -13,9 +13,9 @@
     $props();
   const levels = [
     ['all', 'all'],
-    ['studio', 'studio_scope'],
-    ['project', 'project_scope'],
-    ['person', 'personal'],
+    ['person', 'authors'],
+    ['project', 'projects'],
+    ['studio', 'studio_filter'],
   ] as const;
   let ready = $state(false);
   onMount(() => {

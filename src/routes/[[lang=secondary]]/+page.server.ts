@@ -12,6 +12,9 @@ export const load: PageServerLoad = ({ params }) => {
     projects: r.ProjectRepository.featured(),
     events: r.EventRepository.all().slice(0, 3),
     directions: r.DirectionRepository.all(),
+    authors: r.ParticipantRepository.all()
+      .filter((p) => p.supportUrl)
+      .slice(0, 3),
     heroAlt: r.heroAlt,
   };
 };
