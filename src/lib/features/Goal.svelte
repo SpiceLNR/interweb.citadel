@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FundingProgress from '../components/FundingProgress.svelte';
   import type { goalDetail } from '../server/repositories/financial.ts';
   import type { Locale } from '../types/locale.ts';
   import { route } from '../i18n/paths.ts';
@@ -26,7 +27,12 @@
       · {ui(l, 'closed')} {date(g.closed, l)}{/if}
   </p>
   <h2>{ui(l, 'target')} · {amount(g.target, g.currency, l)}</h2>
-  {#if g.report.known}<dl class="money">
+  {#if g.report.known}<FundingProgress
+      {l}
+      received={g.report.receipts}
+      target={g.target}
+    />
+    <dl class="money">
       {#each totals as k}<div>
           <dt>{ui(l, k)}</dt>
           <dd>{amount(g.report[k], g.currency, l)}</dd>

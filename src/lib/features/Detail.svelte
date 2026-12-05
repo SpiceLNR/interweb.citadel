@@ -9,6 +9,11 @@
   import { CalendarDays, Play } from '@lucide/svelte';
   let { l, model }: { l: Locale; model: Detail } = $props();
   let item = $derived(model.item);
+  let projectGoals = $derived(
+    model.section === 'projects'
+      ? (model.groups.find((group) => group.title === 'goals')?.items ?? [])
+      : [],
+  );
   let loaded = $state<string[]>([]);
   const primary = ['related', 'projects', 'events', 'goals'];
 </script>
@@ -41,6 +46,18 @@
       </time>{/if}{#if l !== item.lang}<small>
         {ui(l, 'original')} · {item.lang}
       </small>{/if}
+    {#if projectGoals.length}
+      <div class="actions">
+        <a
+          class="btn ghost"
+          href={projectGoals.length === 1
+            ? route(l, projectGoals[0].path)
+            : '#project-goals'}
+        >
+          {ui(l, 'support_project')}
+        </a>
+      </div>
+    {/if}
   </header>
   {#if item.image}<img
       class="detail-cover"
@@ -74,6 +91,7 @@
             </div>{/each}
         </section>{/if}
       {#each model.groups.filter((g) => primary.includes(g.title) && g.items.length) as g}<section
+          id={g.title === 'goals' ? 'project-goals' : undefined}
           class="sub"
         >
           <h2>{ui(l, g.title)}</h2>

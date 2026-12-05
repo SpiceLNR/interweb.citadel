@@ -26,6 +26,7 @@ export function ownerView(
 }
 export function goals(l: Locale) {
   return accounts.goals.map((g) => {
+    const report = ledger(accounts, g.id)!;
     const item: Card = {
       id: g.id,
       path: '/treasury/' + g.slug + '/',
@@ -36,6 +37,9 @@ export function goals(l: Locale) {
       direction: '',
       demo: false,
       facets: {},
+      funding: report.known
+        ? { received: report.receipts, target: g.targetMinor }
+        : undefined,
     };
     return { item, owner: g.owner };
   });
