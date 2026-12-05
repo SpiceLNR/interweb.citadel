@@ -387,6 +387,9 @@ select:focus-visible {
   border-color: #685975;
   transform: translateY(-2px);
 }
+.cover.publication {
+  border-radius: 6px;
+}
 .cover {
   aspect-ratio: 2.12;
   overflow: hidden;
@@ -1203,7 +1206,6 @@ footer {
   margin: 0 auto;
   width: calc(100% - 30px);
   aspect-ratio: 1.65;
-  border-radius: 49% 49% 2px 2px;
   border: 1px solid var(--edge);
   box-shadow:
     0 0 0 3px #141218,

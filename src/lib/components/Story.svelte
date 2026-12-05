@@ -9,7 +9,10 @@
 </script>
 
 <a class={'story ' + item.direction} href={route(l, item.path)}>
-  {#if item.image}<div class="cover">
+  {#if item.image}<div
+      class="cover"
+      class:publication={item.path.startsWith('/chronicle/')}
+    >
       <img src={item.image.src} alt={item.image.alt} loading="lazy" />
     </div>{/if}
   <div class="story-text">
