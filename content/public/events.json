@@ -1,0 +1,101 @@
+[
+  {
+    "id": "signal-atlas-session",
+    "slug": "signal-atlas-session",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Signal drawing session",
+        "summary": "An oscilloscope experiment follows a single tone from raw samples to a luminous line."
+      },
+      "ru": {
+        "title": "Сессия рисования звуком",
+        "summary": "Эксперимент с осциллографом показывает путь тона от отсчётов до светящейся линии."
+      },
+      "uk": {
+        "title": "Сесія малювання звуком",
+        "summary": "Експеримент з осцилографом простежує шлях тону від відліків до світлової лінії."
+      }
+    },
+    "date": "2026-11-25",
+    "directionIds": ["development"],
+    "projectIds": ["signal-atlas"],
+    "participants": [
+      {
+        "personId": "orin",
+        "role": {
+          "en": "Contributor",
+          "ru": "Участник события",
+          "uk": "Учасник події"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hollow-reach-session",
+    "slug": "hollow-reach-session",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Valley lighting study",
+        "summary": "A look at the silhouettes, fog and sightlines of a mountain environment study."
+      },
+      "ru": {
+        "title": "Этюд освещения долины",
+        "summary": "Силуэты, туман и линии обзора в этюде горной местности."
+      },
+      "uk": {
+        "title": "Етюд освітлення долини",
+        "summary": "Силуети, туман і лінії огляду в етюді гірського краєвиду."
+      }
+    },
+    "date": "2026-11-18",
+    "directionIds": ["workshop", "creative"],
+    "projectIds": ["hollow-reach"],
+    "participants": [
+      {
+        "personId": "orin",
+        "role": {
+          "en": "Contributor",
+          "ru": "Участник события",
+          "uk": "Учасник події"
+        }
+      }
+    ]
+  },
+  {
+    "id": "open-frequency-session",
+    "slug": "open-frequency-session",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Room-tone recording",
+        "summary": "An audio session on room tone, close microphones and the sound between takes."
+      },
+      "ru": {
+        "title": "Запись шума комнаты",
+        "summary": "Аудиосессия о шуме комнаты, близких микрофонах и звуке между дублями."
+      },
+      "uk": {
+        "title": "Запис шуму кімнати",
+        "summary": "Аудіосесія про шум кімнати, близькі мікрофони та звук між дублями."
+      }
+    },
+    "date": "2026-11-11",
+    "directionIds": ["media"],
+    "projectIds": ["open-frequency"],
+    "participants": [
+      {
+        "personId": "mira",
+        "role": {
+          "en": "Contributor",
+          "ru": "Участник события",
+          "uk": "Учасник події"
+        }
+      }
+    ]
+  }
+]

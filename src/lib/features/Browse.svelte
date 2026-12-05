@@ -1,0 +1,175 @@
+<script lang="ts">
+  import { page } from '$app/state';
+  import { goto } from '$app/navigation';
+  import { onMount } from 'svelte';
+  import { SvelteURL } from 'svelte/reactivity';
+  import {
+    Search,
+    SlidersHorizontal,
+    ChevronDown,
+    Users,
+    Info,
+  } from '@lucide/svelte';
+  import { ui, type Key } from '../i18n/ui.ts';
+  import { route } from '../i18n/paths.ts';
+  import type { List, Facet } from '../types/views.ts';
+  import type { Locale } from '../types/locale.ts';
+  import { filtered } from './filter.ts';
+  import Story from '../components/Story.svelte';
+  import Rows from '../components/Rows.svelte';
+  import Platforms from '../components/Platforms.svelte';
+  let { l, model }: { l: Locale; model: List } = $props();
+  let ready = $state(false),
+    expanded = $state(false);
+  let input: HTMLInputElement;
+  onMount(() => {
+    ready = true;
+    if (location.hash === '#search') input?.focus();
+  });
+  let params = $derived(
+    new URLSearchParams(ready ? (page.shallow?.url ?? page.url).search : ''),
+  );
+  let items = $derived(filtered(model.items, params));
+  let fields = $derived(
+    Object.keys(model.options).filter((k) => k !== 'direction') as Facet[],
+  );
+  let current = $derived(
+    [...params].filter(
+      ([k, v]) =>
+        v &&
+        [
+          'project',
+          'direction',
+          'author',
+          'kind',
+          'platform',
+          'tag',
+          'year',
+          'q',
+          'from',
+          'to',
+        ].includes(k),
+    ),
+  );
+  function change(k: string, v: string) {
+    const url = new SvelteURL(location.href);
+    if (v) url.searchParams.set(k, v);
+    else url.searchParams.delete(k);
+    void goto(url, { shallow: true, replace: k === 'q' });
+  }
+  function reset() {
+    const url = new SvelteURL(location.href);
+    url.search = '';
+    void goto(url, { shallow: true });
+  }
+  const intros: Partial<Record<List['section'], Key>> = {
+    chronicle: 'chronicle_intro',
+    projects: 'projects_intro',
+    network: 'network_intro',
+    archives: 'archives_intro',
+  };
+</script>
+
+<svelte:head>
+  <title>{ui(l, model.section)} · Interweb Citadel</title>
+</svelte:head>
+<div class="wrap page">
+  <div class="crumb">
+    <a href={route(l)}>{ui(l, 'citadel')}</a> / {ui(l, model.section)}
+  </div>
+  <div class="page-heading">
+    <h1>{ui(l, model.section)}</h1>
+    <p>{ui(l, intros[model.section]!)}</p>
+  </div>
+  <div class="browse-bar">
+    <label class="searchbox" id="search">
+      <Search size={17} /><input
+        type="search"
+        bind:this={input}
+        value={params.get('q') || ''}
+        aria-label={ui(l, 'search')}
+        placeholder={ui(l, 'search_hint')}
+        oninput={(e) => change('q', e.currentTarget.value)}
+      />
+    </label>{#if fields.length || model.section === 'chronicle'}<button
+        class="btn ghost"
+        aria-expanded={expanded}
+        onclick={() => (expanded = !expanded)}
+      >
+        <SlidersHorizontal size={16} />{ui(l, 'filters')}<ChevronDown
+          size={14}
+        />
+      </button>{/if}
+  </div>
+  {#if model.options.direction?.length}<div class="tabs">
+      <button
+        aria-pressed={!params.get('direction')}
+        onclick={() => change('direction', '')}
+      >
+        {ui(l, 'all')}
+      </button>{#each model.options.direction as opt}<button
+          aria-pressed={params.get('direction') === opt.id}
+          onclick={() => change('direction', opt.id)}
+        >
+          {opt.title}
+        </button>{/each}
+    </div>{/if}
+  {#if expanded}<div class="filter-panel">
+      {#each fields as k}<label>
+          {ui(l, k)}<select
+            value={params.get(k) || ''}
+            onchange={(e) => change(k, e.currentTarget.value)}
+          >
+            <option value="">
+              {ui(l, 'all')}
+            </option>{#each model.options[k] ?? [] as o}<option value={o.id}>
+                {o.title}
+              </option>{/each}
+          </select>
+        </label>{/each}{#if model.section === 'chronicle'}{#each ['from', 'to'] as k}<label>
+            {ui(l, k as Key)}<input
+              type="date"
+              value={params.get(k) || ''}
+              onchange={(e) => change(k, e.currentTarget.value)}
+            />
+          </label>{/each}{/if}
+    </div>{/if}
+  {#if current.length}<div class="chips">
+      {#each current as [k, v]}<button onclick={() => change(k, '')}>
+          {ui(l, k === 'q' ? 'search' : (k as Key))} · {model.options[
+            k as Facet
+          ]?.find((o) => o.id === v)?.title ?? v} ×
+        </button>{/each}<button onclick={reset}>{ui(l, 'reset')}</button>
+    </div>{/if}
+  <div class="result">
+    <span aria-live="polite">
+      {ui(l, 'results')} · {items.length}
+    </span>{#if items.some((x) => x.demo)}<span>
+        <Info size={13} />{ui(l, 'demo_notice')}
+      </span>{/if}
+  </div>
+  {#if !items.length}<div class="empty">
+      <Search />
+      <h2>{ui(l, 'no_match')}</h2>
+      <p>{ui(l, 'no_match_desc')}</p>
+      <button class="btn ghost" onclick={reset}>{ui(l, 'reset')}</button>
+    </div>{:else if model.section === 'archives'}{#each [...new Set(items.map( (x) => x.date?.slice(0, 4) ))] as year}<section
+        class="sub"
+      >
+        <h2>{year}</h2>
+        <Rows {l} items={items.filter((x) => x.date?.slice(0, 4) === year)} />
+      </section>{/each}{:else if model.section === 'network'}<div
+      class="card-grid"
+    >
+      {#each items as p}<a class="person" href={route(l, p.path)}>
+          <Users size={25} /><small>
+            {p.badge}
+            {#if p.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
+          </small>
+          <h2>{p.title}</h2>
+          <p>{p.summary}</p>
+        </a>{/each}
+    </div>{:else}<div class="card-grid">
+      {#each items as item}<Story {l} {item} />{/each}
+    </div>{/if}<Platforms {l} items={model.platforms} />
+</div>

@@ -1,0 +1,373 @@
+import { data as d } from './data.ts';
+import { goals, ownerView } from './financial.ts';
+import type { Catalog } from '../../schemas/content.ts';
+import type { Locale } from '../../types/locale.ts';
+import type { Card, Detail, Facet, List, Section } from '../../types/views.ts';
+import { label, translated } from '../../i18n/content.ts';
+import { asset } from '../../i18n/paths.ts';
+import { ui } from '../../i18n/ui.ts';
+type Entity = Catalog[
+  'projects' | 'people' | 'events' | 'publications'][number];
+export function repositories(l: Locale) {
+  const dirs = (ids: string[]) =>
+    d.directions.filter((x) => ids.includes(x.id)).map(direction);
+  const term = (group: keyof Catalog['taxonomy'], id: string) =>
+    label(d.taxonomy[group].find((x) => x.id === id)!.label, l);
+  const newest = (items: Card[]) =>
+    items.sort(
+      (a, b) =>
+        (b.date ?? '').localeCompare(a.date ?? '') || a.id.localeCompare(b.id),
+    );
+  function basic(x: Entity, prefix: string, badge: string): Card {
+    const t = translated(x.translations, l, x.originalLocale);
+    const m =
+      'coverId' in x ? d.media.find((v) => v.id === x.coverId) : undefined;
+    return {
+      id: x.id,
+      path: prefix + x.slug + '/',
+      title: t.title,
+      summary: t.summary,
+      lang: t.lang,
+      demo: x.demo,
+      badge,
+      direction: x.directionIds[0] ?? '',
+      date: 'date' in x ? x.date : undefined,
+      image:
+        m && m.kind !== 'embed'
+          ? {
+              src: m.kind === 'local' ? asset(m.src) : m.src,
+              alt: label(m.alt, l),
+            }
+          : undefined,
+      facets: {
+        direction: x.directionIds,
+        project: 'projectIds' in x ? x.projectIds : undefined,
+        author: 'authorIds' in x ? x.authorIds : undefined,
+        platform: 'platformIds' in x ? x.platformIds : undefined,
+        year: 'date' in x ? [x.date.slice(0, 4)] : undefined,
+        kind: 'kindId' in x ? [x.kindId] : undefined,
+        tag: 'tags' in x ? x.tags : undefined,
+      },
+    };
+  }
+  function direction(x: Catalog['directions'][number]): Card {
+    const t = translated(x.translations, l);
+    return {
+      id: x.id,
+      path: '/directions/' + x.id + '/',
+      title: t.title,
+      summary: t.summary,
+      lang: t.lang,
+      demo: false,
+      badge: ui(l, 'direction'),
+      direction: x.id,
+      facets: { direction: [x.id] },
+    };
+  }
+  const pub = (x: Catalog['publications'][number]) =>
+    basic(x, '/chronicle/', term('kinds', x.kindId));
+  const proj = (x: Catalog['projects'][number]) =>
+    basic(x, '/projects/', dirs(x.directionIds)[0]?.title ?? ui(l, 'project'));
+  const evt = (x: Catalog['events'][number]) =>
+    basic(x, '/archives/events/', ui(l, 'event'));
+  const person = (x: Catalog['people'][number]) => {
+    const latest = x.history
+      .filter((h) => h.type !== 'changed')
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    return basic(
+      x,
+      '/network/people/',
+      ui(l, !latest ? 'guest' : latest.type === 'left' ? 'former' : 'member'),
+    );
+  };
+  const platform = (x: Catalog['platforms'][number]) => ({
+    name: label(x.name, l),
+    url: x.url,
+    demo: x.demo,
+    opened: x.opened,
+    closed: x.closed,
+    owner: ownerView(x.owner, l),
+  });
+  const PublicationRepository = {
+    all: () => newest(d.publications.map(pub)),
+    featured: () => newest(d.publications.filter((p) => p.featured).map(pub)),
+    forProject: (id: string) =>
+      newest(d.publications.filter((x) => x.projectIds.includes(id)).map(pub)),
+    forPerson: (id: string) =>
+      newest(
+        d.publications
+          .filter(
+            (p) =>
+              p.authorIds.includes(id) ||
+              d.events.some(
+                (e) =>
+                  p.eventIds.includes(e.id) &&
+                  e.participants.some((x) => x.personId === id),
+              ),
+          )
+          .map(pub),
+      ),
+  };
+  const ProjectRepository = {
+    all: () => d.projects.map(proj),
+    featured: () => d.projects.filter((p) => p.featured).map(proj),
+  };
+  const EventRepository = { all: () => newest(d.events.map(evt)) };
+  const ParticipantRepository = { all: () => d.people.map(person) };
+  const PlatformRepository = { all: () => d.platforms.map(platform) };
+  const DirectionRepository = { all: () => d.directions.map(direction) };
+  function list(section: Section): List {
+    let items: Card[], fields: Facet[];
+    switch (section) {
+      case 'projects':
+        items = ProjectRepository.all();
+        fields = ['direction'];
+        break;
+      case 'network':
+        items = ParticipantRepository.all();
+        fields = ['direction'];
+        break;
+      case 'archives':
+        items = newest([
+          ...d.publications.map((x) => ({
+            ...pub(x),
+            searchText: translated(
+              x.translations,
+              l,
+              x.originalLocale,
+            ).body?.join(' '),
+          })),
+          ...EventRepository.all(),
+        ]);
+        fields = ['direction', 'project', 'year'];
+        break;
+      default:
+        items = PublicationRepository.all();
+        fields = ['direction', 'project', 'author', 'kind', 'platform', 'tag'];
+    }
+    const options: List['options'] = {};
+    function option(k: Facet, id: string) {
+      switch (k) {
+        case 'project':
+          return proj(d.projects.find((x) => x.id === id)!).title;
+        case 'author':
+          return person(d.people.find((x) => x.id === id)!).title;
+        case 'direction':
+          return dirs([id])[0].title;
+        case 'kind':
+          return term('kinds', id);
+        case 'tag':
+          return term('tags', id);
+        case 'platform':
+          return label(d.platforms.find((x) => x.id === id)!.name, l);
+        default:
+          return id;
+      }
+    }
+    for (const field of fields) {
+      const values = new Set(items.flatMap((c) => c.facets[field] ?? []));
+      options[field] = [...values]
+        .map((id) => ({ id, title: option(field, id) }))
+        .sort((a, b) =>
+          field === 'year'
+            ? b.id.localeCompare(a.id)
+            : a.title.localeCompare(b.title, l),
+        );
+    }
+    return {
+      section,
+      items,
+      options,
+      platforms: section === 'network' ? PlatformRepository.all() : [],
+    };
+  }
+  const people = (ids: string[]) =>
+    d.people.filter((x) => ids.includes(x.id)).map(person);
+  const projects = (ids: string[]) =>
+    d.projects.filter((x) => ids.includes(x.id)).map(proj);
+  function detail(section: Section, slug: string): Detail | undefined {
+    const base = (item: Card): Detail => ({
+      item,
+      section,
+      body: [],
+      groups: [],
+      notes: [],
+      meta: [],
+      platforms: [],
+      links: [],
+      media: [],
+    });
+    if (section === 'chronicle') {
+      const p = d.publications.find((x) => x.slug === slug);
+      if (!p) return;
+      const v = base(pub(p));
+      const events = d.events.filter((e) => p.eventIds.includes(e.id));
+      v.groups = [
+        { title: 'authors', items: people(p.authorIds) },
+        {
+          title: 'participants',
+          items: people(
+            events.flatMap((e) => e.participants.map((a) => a.personId)),
+          ),
+        },
+        { title: 'projects', items: projects(p.projectIds) },
+        { title: 'events', items: events.map(evt) },
+        { title: 'directions', items: dirs(p.directionIds) },
+      ];
+      v.body = translated(p.translations, l, p.originalLocale).body ?? [];
+      v.platforms = d.platforms
+        .filter((x) => p.platformIds.includes(x.id))
+        .map(platform);
+      v.links = p.sources.map((a) => ({
+        url: a.url,
+        label: label(a.label, l),
+      }));
+      v.meta = [
+        term('categories', p.categoryId),
+        ...p.tags.map((id) => term('tags', id)),
+      ];
+      v.media = d.media
+        .filter((m) => p.mediaIds.includes(m.id))
+        .map((m) => ({
+          embed: m.kind === 'embed',
+          alt: label(m.alt, l),
+          src:
+            m.kind === 'embed'
+              ? (m.provider === 'youtube'
+                  ? 'https://www.youtube-nocookie.com/embed/'
+                  : 'https://player.vimeo.com/video/') + m.videoId
+              : m.kind === 'local'
+                ? asset(m.src)
+                : m.src,
+        }));
+      return v;
+    }
+    if (section === 'projects') {
+      const p = d.projects.find((x) => x.slug === slug);
+      if (!p) return;
+      const v = base(proj(p));
+      v.groups = [
+        { title: 'related', items: PublicationRepository.forProject(p.id) },
+        { title: 'authors', items: people(p.authorIds) },
+        { title: 'team', items: people(p.memberIds) },
+        { title: 'directions', items: dirs(p.directionIds) },
+        {
+          title: 'goals',
+          items: goals(l)
+            .filter((g) => g.owner.type === 'project' && g.owner.id === p.id)
+            .map((g) => g.item),
+        },
+      ];
+      v.notes = p.notes.map((h) => ({ date: h.date, text: label(h.text, l) }));
+      v.links = p.links.map((a) => ({ url: a.url, label: label(a.label, l) }));
+      v.platforms = d.platforms
+        .filter(
+          (x) =>
+            p.platformIds.includes(x.id) ||
+            (x.owner.type === 'project' && x.owner.id === p.id),
+        )
+        .map(platform);
+      return v;
+    }
+    if (section === 'network') {
+      const p = d.people.find((x) => x.slug === slug);
+      if (!p) return;
+      const v = base(person(p));
+      v.groups = [
+        { title: 'related', items: PublicationRepository.forPerson(p.id) },
+        {
+          title: 'events',
+          items: d.events
+            .filter((e) => e.participants.some((x) => x.personId === p.id))
+            .map(evt),
+        },
+        {
+          title: 'projects',
+          items: d.projects
+            .filter(
+              (x) => x.memberIds.includes(p.id) || x.authorIds.includes(p.id),
+            )
+            .map(proj),
+        },
+        { title: 'directions', items: dirs(p.directionIds) },
+        {
+          title: 'goals',
+          items: goals(l)
+            .filter((g) => g.owner.type === 'person' && g.owner.id === p.id)
+            .map((g) => g.item),
+        },
+      ];
+      v.notes = p.history.map((h) => ({
+        date: h.date,
+        text: [ui(l, h.type), ...dirs(h.directionIds).map((x) => x.title)].join(
+          ' · ',
+        ),
+      }));
+      v.links = p.links.map((a) => ({ url: a.url, label: label(a.label, l) }));
+      v.platforms = d.platforms
+        .filter((x) => x.owner.type === 'person' && x.owner.id === p.id)
+        .map(platform);
+      return v;
+    }
+    if (section === 'archives') {
+      const e = d.events.find((x) => x.slug === slug);
+      if (!e) return;
+      const v = base(evt(e));
+      v.groups = [
+        {
+          title: 'participants',
+          items: e.participants.map((a) => ({
+            ...person(d.people.find((p) => p.id === a.personId)!),
+            badge: label(a.role, l),
+          })),
+        },
+        {
+          title: 'related',
+          items: d.publications
+            .filter((p) => p.eventIds.includes(e.id))
+            .map(pub),
+        },
+        { title: 'projects', items: projects(e.projectIds) },
+        { title: 'directions', items: dirs(e.directionIds) },
+      ];
+      return v;
+    }
+    if (section === 'directions') {
+      const p = d.directions.find((x) => x.id === slug);
+      if (!p) return;
+      const v = base(direction(p));
+      v.groups = [
+        {
+          title: 'projects',
+          items: d.projects
+            .filter((x) => x.directionIds.includes(p.id))
+            .map(proj),
+        },
+        {
+          title: 'related',
+          items: d.publications
+            .filter((x) => x.directionIds.includes(p.id))
+            .map(pub),
+        },
+        {
+          title: 'people',
+          items: d.people
+            .filter((x) => x.directionIds.includes(p.id))
+            .map(person),
+        },
+      ];
+      return v;
+    }
+  }
+  return {
+    PublicationRepository,
+    ProjectRepository,
+    EventRepository,
+    ParticipantRepository,
+    PlatformRepository,
+    DirectionRepository,
+    list,
+    detail,
+    heroAlt: label(d.media.find((m) => m.id === 'citadel')!.alt, l),
+  };
+}

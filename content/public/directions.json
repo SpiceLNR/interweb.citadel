@@ -1,0 +1,70 @@
+[
+  {
+    "id": "development",
+    "translations": {
+      "en": {
+        "title": "Development",
+        "summary": "Software & tools"
+      },
+      "ru": {
+        "title": "Разработка",
+        "summary": "Программы и инструменты"
+      },
+      "uk": {
+        "title": "Розробка",
+        "summary": "Програми й інструменти"
+      }
+    }
+  },
+  {
+    "id": "workshop",
+    "translations": {
+      "en": {
+        "title": "Workshop",
+        "summary": "Mods & experiments"
+      },
+      "ru": {
+        "title": "Мастерская",
+        "summary": "Моды и эксперименты"
+      },
+      "uk": {
+        "title": "Майстерня",
+        "summary": "Моди й експерименти"
+      }
+    }
+  },
+  {
+    "id": "media",
+    "translations": {
+      "en": {
+        "title": "Media",
+        "summary": "Video & sound"
+      },
+      "ru": {
+        "title": "Медиа",
+        "summary": "Видео и звук"
+      },
+      "uk": {
+        "title": "Медіа",
+        "summary": "Відео й звук"
+      }
+    }
+  },
+  {
+    "id": "creative",
+    "translations": {
+      "en": {
+        "title": "Creative",
+        "summary": "Art & design"
+      },
+      "ru": {
+        "title": "Творчество",
+        "summary": "Графика и дизайн"
+      },
+      "uk": {
+        "title": "Творчість",
+        "summary": "Графіка й дизайн"
+      }
+    }
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "signal-atlas",
+    "slug": "signal-atlas",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Signal Atlas",
+        "summary": "A workbench for exploring sound as a moving image."
+      },
+      "ru": {
+        "title": "Атлас сигналов",
+        "summary": "Инструмент для экспериментов со звуком и движущимся изображением."
+      },
+      "uk": {
+        "title": "Атлас сигналів",
+        "summary": "Інструмент для експериментів зі звуком і рухомим зображенням."
+      }
+    },
+    "coverId": "signal",
+    "directionIds": ["development"],
+    "authorIds": ["mira"],
+    "memberIds": ["mira", "orin"],
+    "featured": true,
+    "notes": [
+      {
+        "date": "2026-11-26",
+        "text": {
+          "en": "An oscilloscope experiment follows a single tone from raw samples to a luminous line.",
+          "ru": "Эксперимент с осциллографом показывает путь тона от отсчётов до светящейся линии.",
+          "uk": "Експеримент з осцилографом простежує шлях тону від відліків до світлової лінії."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hollow-reach",
+    "slug": "hollow-reach",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Hollow Reach",
+        "summary": "An environment mod study set in a highland valley."
+      },
+      "ru": {
+        "title": "Холлоу-Рич",
+        "summary": "Этюд модификации игрового мира в горной долине."
+      },
+      "uk": {
+        "title": "Голлоу-Річ",
+        "summary": "Етюд модифікації ігрового світу в гірській долині."
+      }
+    },
+    "coverId": "hollow",
+    "directionIds": ["workshop", "creative"],
+    "authorIds": ["mira"],
+    "memberIds": ["mira", "orin"],
+    "featured": true,
+    "notes": [
+      {
+        "date": "2026-11-19",
+        "text": {
+          "en": "A look at the silhouettes, fog and sightlines of a mountain environment study.",
+          "ru": "Силуэты, туман и линии обзора в этюде горной местности.",
+          "uk": "Силуети, туман і лінії огляду в етюді гірського краєвиду."
+        }
+      }
+    ]
+  },
+  {
+    "id": "open-frequency",
+    "slug": "open-frequency",
+    "demo": true,
+    "originalLocale": "en",
+    "translations": {
+      "en": {
+        "title": "Open Frequency",
+        "summary": "A sound journal about recording spaces and the people who shape them."
+      },
+      "ru": {
+        "title": "Открытая частота",
+        "summary": "Звуковой журнал о пространствах записи и людях, которые их создают."
+      },
+      "uk": {
+        "title": "Відкрита частота",
+        "summary": "Звуковий журнал про простори запису й людей, які їх створюють."
+      }
+    },
+    "coverId": "frequency",
+    "directionIds": ["media"],
+    "authorIds": ["nell"],
+    "memberIds": ["nell", "mira"],
+    "featured": true,
+    "notes": [
+      {
+        "date": "2026-11-12",
+        "text": {
+          "en": "An audio session on room tone, close microphones and the sound between takes.",
+          "ru": "Аудиосессия о шуме комнаты, близких микрофонах и звуке между дублями.",
+          "uk": "Аудіосесія про шум кімнати, близькі мікрофони та звук між дублями."
+        }
+      }
+    ]
+  }
+]

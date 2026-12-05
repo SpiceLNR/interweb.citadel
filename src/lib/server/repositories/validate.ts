@@ -1,0 +1,69 @@
+import type { Catalog, Translations } from '../../schemas/content.ts';
+import type { Locale } from '../../types/locale.ts';
+import type { Finance } from '../../schemas/finance.ts';
+export function validate(d: Catalog, f: Finance) {
+  const refs: Record<string, readonly { id: string }[]> = {
+    authorIds: d.people,
+    memberIds: d.people,
+    personId: d.people,
+    projectIds: d.projects,
+    platformIds: d.platforms,
+    directionIds: d.directions,
+    eventIds: d.events,
+    coverId: d.media,
+    mediaIds: d.media,
+    tags: d.taxonomy.tags,
+    kindId: d.taxonomy.kinds,
+    categoryId: d.taxonomy.categories,
+  };
+  type Row = {
+    id: string;
+    slug?: string;
+    translations?: Translations;
+    originalLocale?: Locale;
+    participants?: object[];
+    history?: object[];
+  };
+  const groups: Row[][] = [
+    d.projects,
+    d.publications,
+    d.directions,
+    d.events,
+    d.people,
+    d.platforms,
+    d.media,
+    ...Object.values(d.taxonomy),
+  ];
+  for (const rows of groups) {
+    const ids = new Set<string>(),
+      slugs = new Set<string>();
+    for (const row of rows) {
+      if (ids.has(row.id) || (row.slug && slugs.has(row.slug)))
+        throw Error('Duplicate ID or slug ' + row.id);
+      ids.add(row.id);
+      if (row.slug) slugs.add(row.slug);
+      if (row.translations && !row.translations[row.originalLocale ?? 'en'])
+        throw Error('Missing original text ' + row.id);
+      for (const r of [
+        row,
+        ...(row.participants ?? []),
+        ...(row.history ?? []),
+      ])
+        for (const [key, v] of Object.entries(r)) {
+          if (!refs[key]) continue;
+          for (const id of Array.isArray(v) ? v : [v])
+            if (!refs[key].some((x) => x.id === id))
+              throw Error('Unresolved ' + key + ' in ' + row.id);
+        }
+    }
+  }
+  for (const { owner: o } of [...d.platforms, ...f.goals])
+    if (
+      o.type !== 'studio' &&
+      !(o.type === 'person' ? d.people : d.projects).some((x) => x.id === o.id)
+    )
+      throw Error('Unknown owner ' + o.id);
+  for (const p of d.platforms)
+    if (p.closed && p.closed < p.opened)
+      throw Error('Invalid platform dates ' + p.id);
+}
