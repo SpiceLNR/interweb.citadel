@@ -1,0 +1,234 @@
+media:
+  - name: covers
+    label: Обложки Хроники
+    input: static/media/uploads
+    output: /media/uploads
+    extensions:
+      - png
+      - jpg
+      - jpeg
+      - webp
+      - avif
+    rename: random
+components:
+  translation:
+    type: object
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+      - name: summary
+        label: Анонс
+        type: text
+      - name: body
+        label: Абзацы полного текста
+        type: text
+        list: true
+content:
+  - name: chronicle
+    label: Хроника
+    type: file
+    path: content/public/publications.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        type: uuid
+        hidden: true
+        options:
+          generate: false
+      - name: slug
+        type: string
+        hidden: true
+      - name: date
+        label: Дата публикации
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: originalLocale
+        label: Язык оригинала
+        type: select
+        required: true
+        default: ru
+        options:
+          values:
+            - value: ru
+              label: Русский
+            - value: uk
+              label: Українська
+            - value: en
+              label: English
+      - name: translations
+        type: object
+        label: Текст и переводы
+        fields:
+          - name: ru
+            component: translation
+            label: Русский
+          - name: uk
+            component: translation
+            label: Українська
+          - name: en
+            component: translation
+            label: English
+      - name: authorIds
+        label: Авторы текста
+        type: select
+        options:
+          values:
+            - value: mira
+              label: Mira Vale
+            - value: orin
+              label: Orin Reed
+            - value: nell
+              label: Nell Grey
+          multiple: true
+      - name: projectIds
+        label: Связанные проекты
+        type: select
+        options:
+          values:
+            - value: signal-atlas
+              label: Атлас сигналов
+            - value: hollow-reach
+              label: Холлоу-Рич
+            - value: open-frequency
+              label: Открытая частота
+          multiple: true
+      - name: directionIds
+        label: Направления
+        type: select
+        options:
+          values:
+            - value: development
+              label: Разработка
+            - value: workshop
+              label: Мастерская
+            - value: media
+              label: Медиа
+            - value: creative
+              label: Творчество
+          multiple: true
+      - name: kindId
+        label: Вид публикации
+        type: select
+        options:
+          values:
+            - value: field-notes
+              label: Полевые заметки
+            - value: mod-update
+              label: Обновление мода
+            - value: studio-session
+              label: Студийная сессия
+        required: true
+        default: field-notes
+      - name: categoryId
+        label: Категория
+        type: select
+        options:
+          values:
+            - value: journal
+              label: Журнал студии
+        required: true
+        default: journal
+      - name: eventIds
+        label: События и их участники
+        type: select
+        options:
+          values:
+            - value: signal-atlas-session
+              label: Сессия рисования звуком
+            - value: hollow-reach-session
+              label: Этюд освещения долины
+            - value: open-frequency-session
+              label: Запись шума комнаты
+          multiple: true
+      - name: tags
+        label: Теги
+        type: select
+        options:
+          values:
+            - value: process
+              label: Процесс
+            - value: worldbuilding
+              label: Миростроение
+            - value: audio
+              label: Аудио
+          multiple: true
+      - name: platformIds
+        label: Площадки
+        type: select
+        options:
+          values:
+            - value: studio-notebook
+              label: Студийный блокнот
+          multiple: true
+      - name: coverUpload
+        label: Загрузить обложку
+        type: image
+        options:
+          media: covers
+      - name: coverDescription
+        label: Описание загруженной обложки
+        type: string
+      - name: coverId
+        label: Или выбрать обложку из каталога
+        type: select
+        options:
+          values:
+            - value: signal
+              label: Фиолетовый сигнал на аналоговом мониторе
+            - value: hollow
+              label: Каменная башня над туманной долиной
+            - value: frequency
+              label: Янтарный индикатор на микшере
+            - value: citadel
+              label: Готический витраж с фиолетовой бабочкой и черепом
+      - name: mediaIds
+        label: Дополнительные медиа
+        type: select
+        options:
+          values:
+            - value: signal
+              label: Фиолетовый сигнал на аналоговом мониторе
+            - value: hollow
+              label: Каменная башня над туманной долиной
+            - value: frequency
+              label: Янтарный индикатор на микшере
+            - value: citadel
+              label: Готический витраж с фиолетовой бабочкой и черепом
+          multiple: true
+      - name: sources
+        label: Источники
+        type: object
+        list: true
+        fields:
+          - name: url
+            label: HTTPS-ссылка
+            type: string
+            required: true
+          - name: label
+            label: Название ссылки
+            type: object
+            fields:
+              - name: ru
+                label: Русский
+                type: string
+              - name: uk
+                label: Українська
+                type: string
+              - name: en
+                label: English
+                type: string
+      - name: featured
+        label: Показывать на главной
+        type: boolean
+        default: false
+      - name: demo
+        label: Демонстрационный материал
+        type: boolean
+        default: false
+settings:
+  content:
+    merge: true

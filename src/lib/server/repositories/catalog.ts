@@ -20,6 +20,13 @@ export function repositories(l: Locale) {
     );
   function basic(x: Entity, prefix: string, badge: string): Card {
     const t = translated(x.translations, l, x.originalLocale);
+    const upload =
+      'coverUpload' in x && x.coverUpload
+        ? {
+            src: asset(x.coverUpload.slice(1)),
+            alt: x.coverDescription || t.title,
+          }
+        : undefined;
     const m =
       'coverId' in x ? d.media.find((v) => v.id === x.coverId) : undefined;
     return {
@@ -33,12 +40,13 @@ export function repositories(l: Locale) {
       direction: x.directionIds[0] ?? '',
       date: 'date' in x ? x.date : undefined,
       image:
-        m && m.kind !== 'embed'
+        upload ??
+        (m && m.kind !== 'embed'
           ? {
               src: m.kind === 'local' ? asset(m.src) : m.src,
               alt: label(m.alt, l),
             }
-          : undefined,
+          : undefined),
       facets: {
         direction: x.directionIds,
         project: 'projectIds' in x ? x.projectIds : undefined,

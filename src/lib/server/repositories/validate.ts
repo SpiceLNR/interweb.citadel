@@ -50,7 +50,7 @@ export function validate(d: Catalog, f: Finance) {
         ...(row.history ?? []),
       ])
         for (const [key, v] of Object.entries(r)) {
-          if (!refs[key]) continue;
+          if (!refs[key] || v === undefined) continue;
           for (const id of Array.isArray(v) ? v : [v])
             if (!refs[key].some((x) => x.id === id))
               throw Error('Unresolved ' + key + ' in ' + row.id);

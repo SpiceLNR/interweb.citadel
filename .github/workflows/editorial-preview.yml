@@ -1,0 +1,27 @@
+name: Chronicle preview
+on:
+  push:
+    branches: [editorial]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm check
+      - run: pnpm test
+      - run: node scripts/check-static.mjs
+      - run: python3 scripts/editorial-preview.py build "$RUNNER_TEMP/citadel-preview"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: citadel-preview
+          path: ${{ runner.temp }}/citadel-preview
+          retention-days: 14
+      - run: echo 'Скачайте citadel-preview внизу страницы, распакуйте архив и откройте ru/index.html.' >> "$GITHUB_STEP_SUMMARY"

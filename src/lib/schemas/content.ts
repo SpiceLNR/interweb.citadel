@@ -55,22 +55,50 @@ const project = z.strictObject({
   notes: z.array(z.strictObject({ date: day, text: label })).default([]),
   links: z.array(link).default([]),
 });
-const publication = z.strictObject({
-  ...base,
-  date: day,
-  kindId: id,
-  categoryId: id,
-  tags: ids,
-  coverId: id.optional(),
-  mediaIds: ids.default([]),
-  directionIds: ids,
-  authorIds: ids,
-  projectIds: ids,
-  eventIds: ids,
-  platformIds: ids.default([]),
-  featured: z.boolean().default(false),
-  sources: z.array(link).default([]),
-});
+function optionalField<T extends z.ZodType>(schema: T) {
+  return z.preprocess(
+    (value) => (value === '' || value === null ? undefined : value),
+    schema.optional(),
+  );
+}
+const publication = z
+  .strictObject({
+    ...base,
+    slug: optionalField(id),
+    demo: z.boolean().default(false),
+    translations: z.preprocess((value) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value))
+        return value;
+      // Optional language panels can be serialized even when untouched.
+      return Object.fromEntries(
+        Object.entries(value).filter(
+          ([, entry]) =>
+            entry &&
+            Object.values(entry).some((v) =>
+              Array.isArray(v) ? v.length > 0 : Boolean(v),
+            ),
+        ),
+      );
+    }, translations),
+    coverUpload: optionalField(
+      z.string().regex(/^\/media\/uploads\/[\w.-]+\.(?:avif|jpe?g|png|webp)$/i),
+    ),
+    coverDescription: optionalField(z.string()),
+    date: day,
+    kindId: id,
+    categoryId: id,
+    tags: ids.default([]),
+    coverId: optionalField(id),
+    mediaIds: ids.default([]),
+    directionIds: ids.default([]),
+    authorIds: ids.default([]),
+    projectIds: ids.default([]),
+    eventIds: ids.default([]),
+    platformIds: ids.default([]),
+    featured: z.boolean().default(false),
+    sources: z.array(link).default([]),
+  })
+  .transform((row) => ({ ...row, slug: row.slug ?? row.id }));
 const event = z.strictObject({
   ...base,
   date: day,
