@@ -4,6 +4,7 @@
   import { route, asset } from '../i18n/paths.ts';
   import type { Card } from '../types/views.ts';
   import type { Locale } from '../types/locale.ts';
+  import SocialArc from '../components/SocialArc.svelte';
   import DirectionWindows from '../components/DirectionWindows.svelte';
   import Story from '../components/Story.svelte';
   import Rows from '../components/Rows.svelte';
@@ -14,6 +15,7 @@
     projects,
     directions,
     events,
+    socialLinks,
     heroAlt,
   }: {
     l: Locale;
@@ -22,6 +24,7 @@
     projects: Card[];
     directions: Card[];
     events: Card[];
+    socialLinks: Record<string, string>;
     heroAlt: string;
   } = $props();
 </script>
@@ -36,15 +39,17 @@
   <div class="folio-lead">
     <section class="hero plate-frame">
       <div class="tracery" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="hero-photo">
-        <img
-          fetchpriority="high"
-          width="1536"
-          height="1024"
-          src={asset('media/citadel.webp')}
-          alt={heroAlt}
-        />
-      </div>
+      <SocialArc {l} links={socialLinks}>
+        <div class="hero-photo">
+          <img
+            fetchpriority="high"
+            width="1536"
+            height="1024"
+            src={asset('media/citadel.webp')}
+            alt={heroAlt}
+          />
+        </div>
+      </SocialArc>
       <div class="hero-inner">
         <div class="hero-type">
           <div class="eyebrow line">{ui(l, 'studio')}</div>

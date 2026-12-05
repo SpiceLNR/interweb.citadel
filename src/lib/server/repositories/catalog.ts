@@ -117,7 +117,17 @@ export function repositories(l: Locale) {
   };
   const EventRepository = { all: () => newest(d.events.map(evt)) };
   const ParticipantRepository = { all: () => d.people.map(person) };
-  const PlatformRepository = { all: () => d.platforms.map(platform) };
+  const PlatformRepository = {
+    all: () => d.platforms.map(platform),
+    officialLinks: (): Record<string, string> =>
+      Object.fromEntries(
+        d.platforms
+          .filter(
+            (p) => p.owner.type === 'studio' && !p.demo && !p.closed && p.url,
+          )
+          .map((p) => [p.kind, p.url!]),
+      ),
+  };
   const DirectionRepository = { all: () => d.directions.map(direction) };
   function list(section: Section): List {
     let items: Card[], fields: Facet[];

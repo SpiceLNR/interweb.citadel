@@ -15,6 +15,7 @@ export const load: PageServerLoad = ({ params }) => {
     authors: r.ParticipantRepository.all()
       .filter((p) => p.supportUrl)
       .slice(0, 3),
+    socialLinks: r.PlatformRepository.officialLinks(),
     heroAlt: r.heroAlt,
   };
 };

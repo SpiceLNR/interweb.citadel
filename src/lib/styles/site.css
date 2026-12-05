@@ -1092,7 +1092,7 @@ footer {
   transform: none;
   margin: 0;
   z-index: 0;
-  width: clamp(200px, 21vw, 315px);
+  width: 100%;
   height: auto;
   box-shadow:
     0 0 0 3px #1d1923,
@@ -1260,9 +1260,7 @@ footer {
   .folio-rail {
     grid-template-columns: minmax(0, 1fr);
   }
-  .folio .hero-photo {
-    width: min(58vw, 236px);
-  }
+
   .folio .hero-inner {
     padding-top: 20px;
   }
