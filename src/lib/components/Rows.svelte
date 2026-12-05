@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FundingProgress from './FundingProgress.svelte';
   import type { Card } from '../types/views.ts';
   import type { Locale } from '../types/locale.ts';
   import { route } from '../i18n/paths.ts';
@@ -16,6 +17,7 @@
         >
           {r.title}
         </strong>
+        {#if r.funding}<FundingProgress {l} {...r.funding} />{/if}
       </div>
       <span class="end">
         {#if r.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}<ChevronRight

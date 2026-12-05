@@ -1,4 +1,5 @@
 {
+  "support_project": "Support project",
   "citadel": "Citadel",
   "chronicle": "Chronicle",
   "projects": "Projects",
@@ -89,5 +90,13 @@
   "load_video": "Load video",
   "results": "Results",
   "category": "Category",
-  "support": "Studio support"
+  "support": "Studio support",
+  "direct_support": "Support the author",
+  "support_authors": "Support the authors",
+  "support_intro": "Thank an author for their work with a contribution of your choice.",
+  "all_drives": "All fundraisers in the Treasury",
+  "raised": "Raised",
+  "out_of": "of",
+  "use_of_funds": "How funds are used",
+  "studio_filter": "Studio"
 }

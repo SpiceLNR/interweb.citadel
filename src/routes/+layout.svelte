@@ -1,7 +1,8 @@
 <script lang="ts">
   import '../lib/styles/site.css';
   import '@fontsource/pt-serif/latin-400.css';
-  import '@fontsource/pt-serif/latin-400-italic.css';
+  import '@fontsource/cormorant-garamond/latin-500.css';
+  import '@fontsource/cormorant-garamond/cyrillic-500.css';
   import '@fontsource/pt-serif/cyrillic-400.css';
   import '@fontsource/source-sans-3/latin-400.css';
   import '@fontsource/source-sans-3/latin-600.css';

@@ -74,11 +74,14 @@ export function repositories(l: Locale) {
     const latest = x.history
       .filter((h) => h.type !== 'changed')
       .sort((a, b) => b.date.localeCompare(a.date))[0];
-    return basic(
-      x,
-      '/network/people/',
-      ui(l, !latest ? 'guest' : latest.type === 'left' ? 'former' : 'member'),
-    );
+    return {
+      supportUrl: x.supportUrl,
+      ...basic(
+        x,
+        '/network/people/',
+        ui(l, !latest ? 'guest' : latest.type === 'left' ? 'former' : 'member'),
+      ),
+    };
   };
   const platform = (x: Catalog['platforms'][number]) => ({
     name: label(x.name, l),
