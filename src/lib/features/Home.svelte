@@ -1,19 +1,10 @@
 <script lang="ts">
-  import {
-    BookOpen,
-    FolderOpen,
-    CodeXml,
-    Hammer,
-    AudioLines,
-    Feather,
-    Boxes,
-    ChevronRight,
-    Landmark,
-  } from '@lucide/svelte';
+  import { BookOpen, FolderOpen, Landmark } from '@lucide/svelte';
   import { ui } from '../i18n/ui.ts';
   import { route, asset } from '../i18n/paths.ts';
   import type { Card } from '../types/views.ts';
   import type { Locale } from '../types/locale.ts';
+  import DirectionWindows from '../components/DirectionWindows.svelte';
   import Story from '../components/Story.svelte';
   import Rows from '../components/Rows.svelte';
   let {
@@ -33,12 +24,6 @@
     events: Card[];
     heroAlt: string;
   } = $props();
-  const icons = {
-    development: CodeXml,
-    workshop: Hammer,
-    media: AudioLines,
-    creative: Feather,
-  };
 </script>
 
 <svelte:head>
@@ -75,26 +60,7 @@
         </div>
       </div>
     </section>
-    <nav class="strip" aria-label={ui(l, 'directions')}>
-      <div class="dir-grid">
-        {#each directions as d}{@const Icon =
-            icons[d.id as keyof typeof icons] ?? Boxes}<a
-            class={'dir ' + d.direction}
-            href={route(l, d.path)}
-          >
-            <span class="dir-icon">
-              <Icon
-                size={21}
-                strokeWidth={1.4}
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-            </span><span>
-              <strong>{d.title}</strong><small>{d.summary}</small>
-            </span><ChevronRight size={14} class="chev" />
-          </a>{/each}
-      </div>
-    </nav>
+    <DirectionWindows {directions} {l} />
   </div>
   <aside class="folio-rail">
     {#if authors.length}

@@ -330,65 +330,6 @@ select:focus-visible {
 .creative {
   --accent: #cb96bf;
 }
-.strip {
-  background: #100e15;
-  border-bottom: 1px solid var(--line);
-}
-.dir-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding-block: 18px;
-}
-.dir {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-  border-left: 1px solid #3a3442;
-  min-height: 47px;
-  padding: 3px 7%;
-}
-.dir:first-child {
-  border: 0;
-  padding-left: 0;
-}
-.dir:last-child {
-  padding-right: 0;
-}
-.dir-icon {
-  display: grid;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, #27252e);
-  background: color-mix(in srgb, var(--accent) 8%, #17151d);
-  border-radius: 50% 50% 2px 2px;
-  width: 39px;
-  height: 39px;
-  flex-shrink: 0;
-  color: #c4bbc9;
-}
-.dir:hover .dir-icon,
-.dir:focus-visible .dir-icon {
-  color: var(--lav);
-  border-color: var(--lav);
-}
-.dir strong,
-.dir small {
-  display: block;
-}
-.dir strong {
-  font-weight: 600;
-  font-size: 1.04rem;
-}
-.dir small {
-  font-size: 0.85rem;
-  color: var(--soft);
-}
-.dir .chev {
-  margin-left: auto;
-  color: #84798d;
-}
-.dir:hover strong {
-  color: var(--accent);
-}
 .home {
   padding-block: 43px 64px;
 }
@@ -822,13 +763,6 @@ footer {
   .hero p {
     max-width: 350px;
   }
-  .dir {
-    padding-inline: 5%;
-    gap: 9px;
-  }
-  .dir .chev {
-    display: none;
-  }
   .card-grid {
     gap: 15px;
   }
@@ -848,18 +782,6 @@ footer {
   }
   .hero h1 {
     font-size: 4.3rem;
-  }
-  .dir-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-    padding-block: 15px;
-  }
-  .dir {
-    padding: 1px 16px;
-  }
-  .dir:nth-child(odd) {
-    padding-left: 0;
-    border: 0;
   }
   .story-text {
     padding: 14px;
@@ -932,27 +854,6 @@ footer {
     width: min(66vw, 290px);
     margin: 6px auto 30px;
     transform: none;
-  }
-  .dir-grid {
-    gap: 11px;
-  }
-  .dir {
-    gap: 8px;
-    min-height: 42px;
-    padding-left: 12px;
-  }
-  .dir-icon {
-    width: 32px;
-    height: 32px;
-  }
-  .dir-icon svg {
-    width: 17px;
-  }
-  .dir strong {
-    font-size: 0.96rem;
-  }
-  .dir small {
-    font-size: 0.76rem;
   }
   .home {
     padding-block: 29px 40px;
@@ -1230,35 +1131,6 @@ footer {
   justify-content: center;
   margin-top: 16px;
 }
-.folio .strip {
-  margin: 8px 0 0;
-  border: 1px solid var(--fillet);
-  background: #15131b;
-}
-.folio .dir-grid {
-  width: 100%;
-  padding: 10px 12px;
-  gap: 0;
-}
-.folio .dir {
-  gap: 6px;
-  padding: 2px 7px;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-}
-.folio .dir small,
-.folio .dir .chev {
-  display: none;
-}
-.folio .dir strong {
-  font: 500 1.15rem var(--serif);
-}
-.folio .dir-icon {
-  height: 33px;
-  width: 33px;
-  border-radius: 50% 50% 4px 4px;
-}
 .side-panel {
   padding: 20px;
 }
@@ -1381,24 +1253,10 @@ footer {
   .folio-rail .treasury-seal {
     grid-column: 1/-1;
   }
-  .folio .dir-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 @media (max-width: 570px) {
   .folio-rail {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .folio .dir-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 10px;
-  }
-  .folio .dir {
-    flex-direction: row;
-    justify-content: flex-start;
-  }
-  .folio .dir strong {
-    font-size: 1.05rem;
   }
   .folio .hero-photo {
     width: min(58vw, 236px);
