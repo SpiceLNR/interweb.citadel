@@ -59,6 +59,18 @@ content:
               label: Українська
             - value: en
               label: English
+      - name: projectIds
+        label: Связанные проекты
+        type: select
+        options:
+          values:
+            - value: interweb-citadel
+              label: Interweb Citadel
+            - value: soundbimba
+              label: SoundBimba
+            - value: hydra-music
+              label: Hydra Music
+          multiple: true
       - name: translations
         type: object
         label: Текст и переводы
@@ -79,18 +91,6 @@ content:
           values:
             - value: spicelnr
               label: SpiceLNR
-          multiple: true
-      - name: projectIds
-        label: Связанные проекты
-        type: select
-        options:
-          values:
-            - value: interweb-citadel
-              label: Interweb Citadel
-            - value: soundbimba
-              label: SoundBimba
-            - value: hydra-music
-              label: Hydra Music
           multiple: true
       - name: directionIds
         label: Направления

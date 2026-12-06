@@ -47,7 +47,7 @@ test('navigation, archive text search and treasury', async ({
   await open(page, './');
   await expect(page.locator('h1')).toContainText('Interweb');
   await expect(
-    page.locator('a[href$="/projects/soundbimba/"] .project-thumb'),
+    page.locator('.folio-records a[href$="/projects/soundbimba/"] .cover img'),
   ).toBeVisible();
   await expect(page.locator('.folio-records.plate-frame')).toBeVisible();
   await expect(

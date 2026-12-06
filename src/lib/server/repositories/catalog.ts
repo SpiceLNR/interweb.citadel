@@ -18,13 +18,14 @@ export function repositories(l: Locale) {
       (a, b) =>
         (b.date ?? '').localeCompare(a.date ?? '') || a.id.localeCompare(b.id),
     );
-  function directionCover(direction: string): Card['image'] {
+  function directionCover(direction: string | undefined): Card['image'] {
     return d.directions.some((item) => item.id === direction)
       ? { src: asset('media/cover-' + direction + '.webp'), alt: '' }
       : undefined;
   }
   function basic(x: Entity, prefix: string, badge: string): Card {
     const t = translated(x.translations, l, x.originalLocale);
+    const primaryDirection = x.directionIds[0];
     const upload =
       'coverUpload' in x && x.coverUpload
         ? {
@@ -42,7 +43,7 @@ export function repositories(l: Locale) {
       lang: t.lang,
       demo: x.demo,
       badge,
-      direction: x.directionIds[0] ?? '',
+      direction: primaryDirection ?? '',
       date: 'date' in x ? x.date : undefined,
       image:
         upload ??
@@ -53,7 +54,7 @@ export function repositories(l: Locale) {
             }
           : undefined) ??
         (prefix === '/projects/' || prefix === '/chronicle/'
-          ? directionCover(x.directionIds[0])
+          ? directionCover(primaryDirection)
           : undefined),
       facets: {
         direction: x.directionIds,
@@ -81,8 +82,21 @@ export function repositories(l: Locale) {
       facets: { direction: [x.id] },
     };
   }
-  const pub = (x: Catalog['publications'][number]) =>
-    basic(x, '/chronicle/', term('kinds', x.kindId));
+  const pub = (x: Catalog['publications'][number]) => {
+    const linked = x.projectIds
+      .map((id) => d.projects.find((project) => project.id === id)!)
+      .filter(Boolean);
+    const directionIds = x.directionIds.length
+      ? x.directionIds
+      : [...new Set(linked.flatMap((project) => project.directionIds))];
+    return {
+      ...basic({ ...x, directionIds }, '/chronicle/', term('kinds', x.kindId)),
+      projectTitles: linked.map(
+        (project) =>
+          translated(project.translations, l, project.originalLocale).title,
+      ),
+    };
+  };
   const proj = (x: Catalog['projects'][number]) => ({
     ...basic(
       x,
@@ -209,7 +223,11 @@ export function repositories(l: Locale) {
       }
     }
     for (const field of fields) {
-      const values = new Set(items.flatMap((c) => c.facets[field] ?? []));
+      const values = new Set(
+        section === 'chronicle' && field === 'project'
+          ? d.projects.map((project) => project.id)
+          : items.flatMap((card) => card.facets[field] ?? []),
+      );
       options[field] = [...values]
         .map((id) => ({ id, title: option(field, id) }))
         .sort((a, b) =>
@@ -223,6 +241,8 @@ export function repositories(l: Locale) {
       items,
       options,
       platforms: section === 'network' ? PlatformRepository.all() : [],
+      chronicleProjects:
+        section === 'chronicle' ? ProjectRepository.featured() : [],
     };
   }
   const people = (ids: string[]) =>

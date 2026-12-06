@@ -1203,10 +1203,12 @@ footer {
 .folio-records .card-grid {
   gap: 12px;
 }
-.folio-records .story {
+.folio-records .story,
+.story.chronicle-story {
   padding-top: 14px;
 }
-.folio-records .cover {
+.folio-records .cover,
+.chronicle-story .cover {
   margin: 0 auto;
   width: calc(100% - 30px);
   aspect-ratio: 1.65;
@@ -1289,4 +1291,51 @@ img.avatar {
 .hero-type time.date {
   display: block;
   margin-block: 0.5rem;
+}
+
+.folio-records .chronicle-project-heading {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fillet);
+}
+
+.story .story-projects {
+  margin-top: 8px;
+  color: var(--accent, var(--lav));
+  font-size: 0.88rem;
+}
+
+.chronicle-page .page-heading {
+  padding: clamp(18px, 4vw, 38px);
+  border-left: 3px double var(--accent, var(--edge));
+  background:
+    radial-gradient(
+      at top left,
+      color-mix(in srgb, var(--accent, var(--lav)) 19%, transparent),
+      transparent 65%
+    ),
+    var(--panel-surface);
+}
+
+.publication-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 17px;
+  margin-top: 14px;
+}
+
+.article-cover {
+  display: block;
+  border-radius: 6px;
+  margin-top: 18px;
+}
+
+.publication-body {
+  padding: clamp(18px, 4vw, 38px);
+}
+
+@media (min-width: 1051px) {
+  .folio-records:last-child {
+    grid-column: 1 / -1;
+  }
 }

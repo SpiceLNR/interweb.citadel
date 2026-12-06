@@ -19,6 +19,7 @@ export type Card = {
   supportUrl?: string;
   funding?: { received: number; target: number; currency: string };
   searchText?: string;
+  projectTitles?: string[];
   facets: Partial<Record<Facet, string[]>>;
 };
 export type Platform = {
@@ -43,6 +44,7 @@ export type Detail = {
 export type List = {
   section: Section;
   items: Card[];
+  chronicleProjects: Card[];
   options: Partial<Record<Facet, { id: string; title: string }[]>>;
   platforms: Platform[];
 };

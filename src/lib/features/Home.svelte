@@ -102,18 +102,7 @@
         {/each}
       </section>
     {/if}
-    {#if projects.length}<section class="side-panel plate-frame">
-        <div class="section-head">
-          <h2>{ui(l, 'featured_projects')}</h2>
-          <a class="section-link" href={route(l, '/projects/')}>
-            {ui(l, 'projects')}
-          </a>
-        </div>
-        <Rows {l} items={projects} />
-      </section>{/if}<a
-      class="treasury-seal plate-frame"
-      href={route(l, '/treasury/')}
-    >
+    <a class="treasury-seal plate-frame" href={route(l, '/treasury/')}>
       <Landmark size={24} strokeWidth={1.25} /><span>
         {ui(l, 'all_drives')}
       </span>
@@ -135,6 +124,17 @@
       </div>
     {:else}
       <p class="chronicle-empty">{ui(l, 'chronicle_empty')}</p>
+    {/if}
+    {#if projects.length}
+      <div class="section-head chronicle-project-heading">
+        <h2>{ui(l, 'featured_projects')}</h2>
+        <a class="section-link" href={route(l, '/projects/')}>
+          {ui(l, 'projects')}
+        </a>
+      </div>
+      <div class="card-grid chronicle-projects">
+        {#each projects as item}<Story {item} {l} />{/each}
+      </div>
     {/if}
   </section>
   {#if events.length}<section class="folio-events side-panel plate-frame">

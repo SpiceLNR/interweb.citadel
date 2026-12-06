@@ -5,6 +5,7 @@
   import { SvelteURL } from 'svelte/reactivity';
   import {
     Search,
+    BookOpen,
     SlidersHorizontal,
     ChevronDown,
     Users,
@@ -148,7 +149,25 @@
         <Info size={13} />{ui(l, 'demo_notice')}
       </span>{/if}
   </div>
-  {#if !items.length}<div class="empty">
+  {#if model.section === 'chronicle' && !model.items.length && !current.length}
+    <div class="empty">
+      <BookOpen size={22} />
+      <h2>{ui(l, 'chronicle_empty')}</h2>
+    </div>
+    {#if model.chronicleProjects.length}<section
+        class="sub side-panel plate-frame"
+      >
+        <div class="section-head">
+          <h2>{ui(l, 'featured_projects')}</h2>
+          <a class="section-link" href={route(l, '/projects/')}>
+            {ui(l, 'projects')}
+          </a>
+        </div>
+        <div class="card-grid chronicle-projects">
+          {#each model.chronicleProjects as item}<Story {item} {l} />{/each}
+        </div>
+      </section>{/if}
+  {:else if !items.length}<div class="empty">
       <Search />
       <h2>{ui(l, 'no_match')}</h2>
       <p>{ui(l, 'no_match_desc')}</p>

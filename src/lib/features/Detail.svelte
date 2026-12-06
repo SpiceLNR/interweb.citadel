@@ -9,6 +9,10 @@
   import { CalendarDays, Play } from '@lucide/svelte';
   let { l, model }: { l: Locale; model: Detail } = $props();
   let item = $derived(model.item);
+  const isPublication = $derived(model.section === 'chronicle');
+  const linkedProjects = $derived(
+    model.groups.find((group) => group.title === 'projects')?.items ?? [],
+  );
   let projectGoals = $derived(
     model.section === 'projects'
       ? (model.groups.find((group) => group.title === 'goals')?.items ?? [])
@@ -24,7 +28,7 @@
     content={item.summary}
   />
 </svelte:head>
-<div class="wrap page">
+<div class={'wrap page ' + item.direction} class:chronicle-page={isPublication}>
   <div class="crumb">
     <a href={route(l)}>{ui(l, 'citadel')}</a> / {#if model.section === 'directions'}{ui(
         l,
@@ -33,7 +37,10 @@
         {ui(l, model.section)}
       </a>{/if} / {item.title}
   </div>
-  <header class={'page-heading ' + item.direction}>
+  <header
+    class={'page-heading ' + item.direction}
+    class:plate-frame={isPublication}
+  >
     <div class="eyebrow card-tag">
       <i></i>{item.badge}{#if item.demo}<span class="demo">
           {ui(l, 'demo')}
@@ -53,6 +60,13 @@
       </time>{/if}{#if l !== item.lang}<small>
         {ui(l, 'original')} · {item.lang}
       </small>{/if}
+    {#if isPublication && linkedProjects.length}
+      <nav class="publication-projects" aria-label={ui(l, 'projects')}>
+        {#each linkedProjects as project}
+          <a class="text-link" href={route(l, project.path)}>{project.title}</a>
+        {/each}
+      </nav>
+    {/if}
     {#if item.supportUrl}<div class="actions">
         <a class="btn primary" href={item.supportUrl}>
           {ui(l, 'direct_support')}
@@ -74,11 +88,15 @@
   {#if item.image}<img
       class="detail-cover"
       class:project-cover={model.section === 'projects'}
+      class:article-cover={isPublication}
       src={item.image.src}
       alt={item.image.alt}
     />{/if}
   <div class="detail-grid">
-    <article>
+    <article
+      class:plate-frame={isPublication}
+      class:publication-body={isPublication}
+    >
       {#each model.body as p}<p class="bodycopy" lang={item.lang}>
           {p}
         </p>{/each}{#each model.media as m}{#if !m.embed}<img
@@ -103,7 +121,7 @@
               <p>{n.text}</p>
             </div>{/each}
         </section>{/if}
-      {#each model.groups.filter((g) => primary.includes(g.title) && g.items.length) as g}<section
+      {#each model.groups.filter((g) => primary.includes(g.title) && g.items.length && !(isPublication && g.title === 'projects')) as g}<section
           id={g.title === 'goals' ? 'project-goals' : undefined}
           class="sub"
         >
@@ -117,7 +135,7 @@
         </section>{/if}<Platforms {l} items={model.platforms} />
     </article>
     <aside>
-      {#each model.groups.filter((g) => !primary.includes(g.title) && g.items.length) as g}<section>
+      {#each model.groups.filter((g) => !primary.includes(g.title) && g.items.length && !(isPublication && g.title === 'projects')) as g}<section>
           <h3>{ui(l, g.title)}</h3>
           <Rows {l} items={g.items} />
         </section>{/each}{#if model.meta.length}<section>
