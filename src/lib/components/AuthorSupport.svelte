@@ -41,6 +41,7 @@
 
 <section
   class="author-support side-panel plate-frame"
+  class:single={authors.length === 1}
   id="support-authors"
   aria-labelledby="support-heading"
 >
@@ -73,20 +74,15 @@
     {/if}
   </div>
   <div class="author-list">
-    <ul
-      id="author-cards"
-      class:multiple={authors.length > 1}
-      bind:this={strip}
-      onscroll={updateScroll}
-    >
+    <ul id="author-cards" bind:this={strip} onscroll={updateScroll}>
       {#each authors as author (author.id)}
         <li class="author-card">
           <div class="author-identity">
             {#if author.avatar}<img
                 class="avatar"
                 src={author.avatar}
-                width="40"
-                height="40"
+                width="36"
+                height="36"
                 alt=""
               />{/if}
             <div>
@@ -118,6 +114,10 @@
     gap: 16px 24px;
     min-width: 0;
   }
+  .author-support.single {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 19rem);
+    justify-content: center;
+  }
   .support-heading p,
   .author-identity p {
     color: var(--soft);
@@ -142,20 +142,17 @@
     scrollbar-width: thin;
   }
   .author-card {
-    flex: 1 0 100%;
+    flex: 0 0 min(100%, 19rem);
     min-width: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px 16px;
-    padding: 12px;
+    padding: 9px 11px;
     border: 1px solid var(--fillet);
     background: rgb(13 11 17 / 38%);
     scroll-snap-align: start;
-  }
-  .multiple .author-card {
-    flex: 0 0 min(100%, 19rem);
   }
   .author-identity {
     display: flex;
@@ -189,7 +186,8 @@
     cursor: default;
   }
   @media (max-width: 650px) {
-    .author-support {
+    .author-support,
+    .author-support.single {
       grid-template-columns: minmax(0, 1fr);
     }
   }

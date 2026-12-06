@@ -62,6 +62,10 @@ test('navigation, archive text search and treasury', async ({
     const workshop = folio
       .querySelector('.window.workshop')!
       .getBoundingClientRect();
+    const motto = folio
+      .querySelector('.hero-type time')!
+      .getBoundingClientRect();
+    const author = folio.querySelector('.author-card')!.getBoundingClientRect();
     const support = folio
       .querySelector('#support-authors')!
       .getBoundingClientRect();
@@ -69,12 +73,21 @@ test('navigation, archive text search and treasury', async ({
       symmetric:
         Math.abs(development.left + workshop.right - hero.left - hero.right) <
           2 && Math.abs(development.top - workshop.top) < 2,
+      directionsBelowMotto: development.top >= motto.bottom,
+      authorIsCompact: author.width <= 305,
       supportBelow:
         support.top >= hero.bottom && Math.abs(support.width - hero.width) < 1,
     };
   });
   expect(layout.symmetric).toBe(true);
   expect(layout.supportBelow).toBe(true);
+  expect(layout.directionsBelowMotto).toBe(true);
+  expect(layout.authorIsCompact).toBe(true);
+  await expect(
+    page.locator(
+      '.hero a[href$="/projects/"], .hero a[href$="/chronicle/"], .treasury-seal',
+    ),
+  ).toHaveCount(0);
   await expect(
     page.locator('.folio-records a[href$="/chronicle/"]'),
   ).toBeVisible();

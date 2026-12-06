@@ -86,36 +86,38 @@
 
 <style>
   .windows {
+    width: min(100%, 34rem);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-    margin-top: 22px;
-    padding: 7px;
     gap: 1px;
-    background: linear-gradient(115deg, #312b39, #17151d 45%, #322b3c);
+    margin-top: 22px;
+    padding: 5px;
+    background: linear-gradient(110deg, #302838, #15131c 50%, #302838);
   }
   .window {
     --glass: color-mix(in srgb, var(--accent, #b49ae7) 50%, #100d17);
-    min-height: 48px;
-    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    gap: 3px;
-    padding: 9px 4px 10px;
+    gap: 9px;
+    min-width: 0;
+    min-height: 50px;
+    padding: 6px 8px;
     text-align: center;
     color: #e5dfea;
-    font: 500 clamp(1.1rem, 1.6vw, 1.35rem)/1.15 var(--serif);
+    font: 500 clamp(1rem, 2vw, 1.28rem)/1.15 var(--serif);
     background: radial-gradient(
-      ellipse at 50% 33%,
-      color-mix(in srgb, var(--accent) 18%, #17131d) 0%,
-      #211c28 43%,
-      #16141b 82%
+      ellipse at 50% 35%,
+      color-mix(in srgb, var(--accent) 17%, #17131d),
+      #1c1823 64%,
+      #15131b
     );
   }
+  .window:nth-child(odd) {
+    flex-direction: row-reverse;
+  }
   .window svg {
-    width: 52px;
+    width: 36px;
     height: auto;
     flex: none;
     filter: drop-shadow(0 1px 4px #060309);
@@ -124,9 +126,9 @@
   .window:focus-visible {
     color: #f0defa;
     background: radial-gradient(
-      ellipse at 50% 33%,
-      color-mix(in srgb, var(--accent) 34%, #17131d),
-      #27202e 60%,
+      ellipse at 50% 35%,
+      color-mix(in srgb, var(--accent) 32%, #17131d),
+      #282132 64%,
       #1b1622
     );
   }
@@ -135,61 +137,15 @@
     outline-offset: -3px;
     z-index: 1;
   }
-  @media (min-width: 901px) {
+  @media (max-width: 520px) {
     .windows {
-      position: absolute;
-      top: clamp(62px, 8vw, 130px);
-      inset-inline: 22px;
-      width: auto;
-      grid-template-columns: repeat(2, minmax(0, clamp(148px, 15vw, 196px)));
-      justify-content: space-between;
-      gap: 12px 0;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      box-shadow: none;
-      background: transparent;
-      pointer-events: none;
+      margin-top: 16px;
     }
-    .windows::after {
-      display: none;
-    }
-    .window {
-      flex-direction: row;
-      gap: 8px;
-      min-height: 62px;
-      padding: 7px 10px;
-      border: 1px solid var(--edge);
-      box-shadow:
-        inset 0 0 0 3px #131218,
-        inset 0 0 0 4px var(--fillet);
-      pointer-events: auto;
-    }
+    .window,
     .window:nth-child(odd) {
-      flex-direction: row-reverse;
-    }
-    .window svg {
-      width: 42px;
-    }
-  }
-  @media (max-width: 570px) {
-    .window {
-      flex-direction: row;
-      justify-content: flex-start;
-      gap: 8px;
-      padding: 7px 8px;
-      text-align: start;
-      font-size: 1.12rem;
-    }
-    .window svg {
-      width: 38px;
-    }
-  }
-  @media (max-width: 370px) {
-    .window {
-      gap: 5px;
-      padding-inline: 4px;
-      font-size: 1rem;
+      flex-direction: column;
+      gap: 3px;
+      padding: 5px 4px 8px;
     }
     .window svg {
       width: 32px;

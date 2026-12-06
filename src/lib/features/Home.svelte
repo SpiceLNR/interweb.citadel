@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BookOpen, FolderOpen, Landmark } from '@lucide/svelte';
+  import { BookOpen } from '@lucide/svelte';
   import { ui } from '../i18n/ui.ts';
   import { route, asset } from '../i18n/paths.ts';
   import type { Card } from '../types/views.ts';
@@ -55,22 +55,12 @@
           <h1>Interweb <em>Citadel</em></h1>
           <p>{ui(l, 'intro')}</p>
           <time class="date" datetime="2025-12-06">{ui(l, 'since_date')}</time>
-          <div class="actions">
-            <a class="btn primary" href={route(l, '/chronicle/')}>
-              <BookOpen size={17} />{ui(l, 'read_chronicle')}
-            </a><a class="btn ghost" href={route(l, '/projects/')}>
-              <FolderOpen size={17} />{ui(l, 'explore_projects')}
-            </a>
-          </div>
         </div>
       </div>
       <DirectionWindows {directions} {l} />
     </section>
   </div>
   {#if authors.length}<AuthorSupport {authors} {l} />{/if}
-  <a class="treasury-seal plate-frame" href={route(l, '/treasury/')}>
-    <Landmark size={19} strokeWidth={1.25} /><span>{ui(l, 'all_drives')}</span>
-  </a>
   <section class="folio-records side-panel plate-frame">
     <div class="section-head">
       <div>
