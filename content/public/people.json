@@ -1,80 +1,25 @@
 [
   {
-    "id": "mira",
-    "slug": "mira",
-    "demo": true,
-    "originalLocale": "en",
+    "id": "spicelnr",
+    "slug": "spicelnr",
+    "demo": false,
+    "originalLocale": "ru",
     "translations": {
-      "en": {
-        "title": "Mira Vale",
-        "summary": "Editor and developer"
-      },
       "ru": {
-        "title": "Mira Vale",
-        "summary": "Редактор и разработчик"
+        "title": "SpiceLNR",
+        "summary": "Автор Interweb Citadel"
       },
       "uk": {
-        "title": "Mira Vale",
-        "summary": "Редакторка й розробниця"
-      }
-    },
-    "directionIds": ["development", "media"],
-    "history": [
-      {
-        "date": "2026-02-01",
-        "type": "joined",
-        "directionIds": ["development", "media"]
-      }
-    ]
-  },
-  {
-    "id": "orin",
-    "slug": "orin",
-    "demo": true,
-    "originalLocale": "en",
-    "translations": {
+        "title": "SpiceLNR",
+        "summary": "Автор Interweb Citadel"
+      },
       "en": {
-        "title": "Orin Reed",
-        "summary": "Environment artist"
-      },
-      "ru": {
-        "title": "Orin Reed",
-        "summary": "Художник окружения"
-      },
-      "uk": {
-        "title": "Orin Reed",
-        "summary": "Художник оточення"
+        "title": "SpiceLNR",
+        "summary": "Interweb Citadel author"
       }
     },
-    "directionIds": ["workshop", "creative"],
-    "history": []
-  },
-  {
-    "id": "nell",
-    "slug": "nell",
-    "demo": true,
-    "originalLocale": "en",
-    "translations": {
-      "en": {
-        "title": "Nell Grey",
-        "summary": "Sound designer"
-      },
-      "ru": {
-        "title": "Nell Grey",
-        "summary": "Звукорежиссёр"
-      },
-      "uk": {
-        "title": "Nell Grey",
-        "summary": "Звукорежисерка"
-      }
-    },
-    "directionIds": ["media"],
-    "history": [
-      {
-        "date": "2026-02-01",
-        "type": "joined",
-        "directionIds": ["media"]
-      }
-    ]
+    "directionIds": [],
+    "history": [],
+    "links": []
   }
 ]

@@ -87,7 +87,7 @@ export function repositories(l: Locale) {
       ...basic(
         x,
         '/network/people/',
-        ui(l, !latest ? 'guest' : latest.type === 'left' ? 'former' : 'member'),
+        ui(l, !latest ? 'author' : latest.type === 'left' ? 'former' : 'member'),
       ),
     };
   };

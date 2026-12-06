@@ -77,12 +77,8 @@ content:
         type: select
         options:
           values:
-            - value: mira
-              label: Mira Vale
-            - value: orin
-              label: Orin Reed
-            - value: nell
-              label: Nell Grey
+            - value: spicelnr
+              label: SpiceLNR
           multiple: true
       - name: projectIds
         label: Связанные проекты

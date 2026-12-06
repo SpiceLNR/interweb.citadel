@@ -21,16 +21,7 @@
     "date": "2026-11-25",
     "directionIds": ["development"],
     "projectIds": ["signal-atlas"],
-    "participants": [
-      {
-        "personId": "orin",
-        "role": {
-          "en": "Contributor",
-          "ru": "Участник события",
-          "uk": "Учасник події"
-        }
-      }
-    ]
+    "participants": []
   },
   {
     "id": "hollow-reach-session",
@@ -52,18 +43,12 @@
       }
     },
     "date": "2026-11-18",
-    "directionIds": ["workshop", "creative"],
+    "directionIds": [
+      "workshop",
+      "creative"
+    ],
     "projectIds": ["hollow-reach"],
-    "participants": [
-      {
-        "personId": "orin",
-        "role": {
-          "en": "Contributor",
-          "ru": "Участник события",
-          "uk": "Учасник події"
-        }
-      }
-    ]
+    "participants": []
   },
   {
     "id": "open-frequency-session",
@@ -87,15 +72,6 @@
     "date": "2026-11-11",
     "directionIds": ["media"],
     "projectIds": ["open-frequency"],
-    "participants": [
-      {
-        "personId": "mira",
-        "role": {
-          "en": "Contributor",
-          "ru": "Участник события",
-          "uk": "Учасник події"
-        }
-      }
-    ]
+    "participants": []
   }
 ]
