@@ -1196,6 +1196,10 @@ footer {
 .treasury-seal span {
   font-size: 1.45rem;
 }
+.folio-records .chronicle-empty {
+  margin: 12px 0 0;
+  color: var(--soft);
+}
 .folio-records .card-grid {
   gap: 12px;
 }

@@ -49,6 +49,10 @@ test('navigation, archive text search and treasury', async ({
   await expect(
     page.locator('a[href$="/projects/soundbimba/"] .project-thumb'),
   ).toBeVisible();
+  await expect(page.locator('.folio-records.plate-frame')).toBeVisible();
+  await expect(
+    page.locator('.folio-records a[href$="/chronicle/"]'),
+  ).toBeVisible();
   await expect(
     page.locator('.folio-events:empty, .folio-records:empty'),
   ).toHaveCount(0);

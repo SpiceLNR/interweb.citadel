@@ -119,20 +119,24 @@
       </span>
     </a>
   </aside>
-  {#if publications.length}<section class="folio-records">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow line">{ui(l, 'recent')}</div>
-          <h2>{ui(l, 'from_chronicle')}</h2>
-        </div>
-        <a class="section-link" href={route(l, '/chronicle/')}>
-          <BookOpen size={15} />{ui(l, 'view_all')}
-        </a>
+  <section class="folio-records side-panel plate-frame">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow line">{ui(l, 'recent')}</div>
+        <h2>{ui(l, 'from_chronicle')}</h2>
       </div>
+      <a class="section-link" href={route(l, '/chronicle/')}>
+        <BookOpen size={15} />{ui(l, 'view_all')}
+      </a>
+    </div>
+    {#if publications.length}
       <div class="card-grid">
         {#each publications as item}<Story {item} {l} />{/each}
       </div>
-    </section>{/if}
+    {:else}
+      <p class="chronicle-empty">{ui(l, 'chronicle_empty')}</p>
+    {/if}
+  </section>
   {#if events.length}<section class="folio-events side-panel plate-frame">
       <div class="section-head">
         <h2>{ui(l, 'latest_events')}</h2>
