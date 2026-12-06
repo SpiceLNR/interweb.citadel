@@ -7,19 +7,27 @@
     "translations": {
       "ru": {
         "title": "SpiceLNR",
-        "summary": "Автор Interweb Citadel"
-      },
-      "uk": {
-        "title": "SpiceLNR",
-        "summary": "Автор Interweb Citadel"
+        "summary": "Основатель Interweb"
       },
       "en": {
         "title": "SpiceLNR",
-        "summary": "Interweb Citadel author"
+        "summary": "Founder of Interweb"
+      },
+      "uk": {
+        "title": "SpiceLNR",
+        "summary": "Засновник Interweb"
       }
     },
     "directionIds": [],
-    "history": [],
-    "links": []
+    "history": [
+      {
+        "type": "founded",
+        "date": "2025-12-06",
+        "directionIds": []
+      }
+    ],
+    "links": [],
+    "avatar": "media/spicelnr.webp",
+    "supportUrl": "https://boosty.to/int3rw3b"
   }
 ]

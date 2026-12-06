@@ -1274,3 +1274,15 @@ footer {
     aspect-ratio: 2.45;
   }
 }
+
+img.avatar {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 50%;
+  border: 1px solid var(--lav);
+  margin-inline-end: 0.5rem;
+}
+.hero-type time.date {
+  display: block;
+  margin-block: 0.5rem;
+}

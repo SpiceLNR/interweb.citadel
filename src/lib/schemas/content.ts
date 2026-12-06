@@ -45,6 +45,7 @@ const media = z.discriminatedUnion('kind', [
   }),
 ]);
 const project = z.strictObject({
+  created: day.optional(),
   ...base,
   directionIds: ids,
   coverId: id.optional(),
@@ -108,12 +109,16 @@ const event = z.strictObject({
 });
 const person = z.strictObject({
   ...base,
+  avatar: z
+    .string()
+    .regex(/^media\/[\w-]+\.webp$/)
+    .optional(),
   supportUrl: url.optional(),
   directionIds: ids,
   history: z.array(
     z.strictObject({
       date: day,
-      type: z.enum(['joined', 'left', 'returned', 'changed']),
+      type: z.enum(['founded', 'joined', 'left', 'returned', 'changed']),
       directionIds: ids,
     }),
   ),
@@ -126,7 +131,7 @@ const platform = z.strictObject({
   kind: id,
   owner,
   url: url.optional(),
-  opened: day,
+  opened: day.optional(),
   closed: day.optional(),
 });
 export const catalog = z.strictObject({

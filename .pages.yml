@@ -85,6 +85,12 @@ content:
         type: select
         options:
           values:
+            - value: interweb-citadel
+              label: Interweb Citadel
+            - value: soundbimba
+              label: SoundBimba
+            - value: hydra-music
+              label: Hydra Music
             - value: signal-atlas
               label: Атлас сигналов
             - value: hollow-reach
@@ -157,6 +163,14 @@ content:
         type: select
         options:
           values:
+            - value: youtube
+              label: YouTube
+            - value: telegram
+              label: Telegram
+            - value: twitch
+              label: Twitch
+            - value: boosty
+              label: Boosty
             - value: studio-notebook
               label: Студийный блокнот
           multiple: true

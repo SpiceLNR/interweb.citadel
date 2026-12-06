@@ -6,8 +6,8 @@
   "network": "Network",
   "treasury": "Treasury",
   "archives": "Archives",
-  "studio": "Independent creative studio",
-  "intro": "A home for independent software, game modifications, media and visual art. Explore the projects and people of Interweb.",
+  "studio": "We’re all in one network",
+  "intro": "A creative collective of independent creators",
   "read_chronicle": "Read the Chronicle",
   "explore_projects": "Explore projects",
   "from_chronicle": "From the Chronicle",
@@ -100,5 +100,7 @@
   "use_of_funds": "How funds are used",
   "studio_filter": "Studio",
   "official_channels": "Official channels",
-  "channel_pending": "Link coming soon"
+  "channel_pending": "Link coming soon",
+  "founded": "Interweb founded",
+  "since_date": "Since December 6, 2025"
 }

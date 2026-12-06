@@ -74,8 +74,14 @@ export function repositories(l: Locale) {
   }
   const pub = (x: Catalog['publications'][number]) =>
     basic(x, '/chronicle/', term('kinds', x.kindId));
-  const proj = (x: Catalog['projects'][number]) =>
-    basic(x, '/projects/', dirs(x.directionIds)[0]?.title ?? ui(l, 'project'));
+  const proj = (x: Catalog['projects'][number]) => ({
+    ...basic(
+      x,
+      '/projects/',
+      dirs(x.directionIds)[0]?.title ?? ui(l, 'project'),
+    ),
+    date: x.created,
+  });
   const evt = (x: Catalog['events'][number]) =>
     basic(x, '/archives/events/', ui(l, 'event'));
   const person = (x: Catalog['people'][number]) => {
@@ -83,11 +89,19 @@ export function repositories(l: Locale) {
       .filter((h) => h.type !== 'changed')
       .sort((a, b) => b.date.localeCompare(a.date))[0];
     return {
+      avatar: x.avatar ? asset(x.avatar) : undefined,
       supportUrl: x.supportUrl,
       ...basic(
         x,
         '/network/people/',
-        ui(l, !latest ? 'author' : latest.type === 'left' ? 'former' : 'member'),
+        ui(
+          l,
+          !latest || latest.type === 'founded'
+            ? 'author'
+            : latest.type === 'left'
+              ? 'former'
+              : 'member',
+        ),
       ),
     };
   };

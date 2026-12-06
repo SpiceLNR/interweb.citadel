@@ -162,7 +162,13 @@
       class="card-grid"
     >
       {#each items as p}<a class="person" href={route(l, p.path)}>
-          <Users size={25} /><small>
+          {#if p.avatar}<img
+              class="avatar"
+              src={p.avatar}
+              width="64"
+              height="64"
+              alt=""
+            />{:else}<Users size={25} />{/if}<small>
             {p.badge}
             {#if p.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
           </small>

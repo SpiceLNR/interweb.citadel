@@ -3,40 +3,41 @@ async function open(page: Page, path: string) {
   await page.goto(path);
   await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 }
-test('project, author, guest and locale-specific article links', async ({
-  page,
-}) => {
-  await open(page, './uk/projects/signal-atlas/');
+test('project, founder and locale-specific links', async ({ page }) => {
+  await open(page, './uk/projects/soundbimba/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
-  await page.getByRole('link', { name: /Як намалювати звук/ }).click();
-  await expect(page).toHaveURL(/uk\/chronicle\/signal-atlas-notes\//);
   await page.getByRole('button', { name: 'Мова' }).click();
   await page.getByRole('menuitem', { name: 'Русский' }).click();
-  await expect(page).toHaveURL(/ru\/chronicle\/signal-atlas-notes\//);
+  await expect(page).toHaveURL(/ru\/projects\/soundbimba\//);
   await page.reload();
-  await expect(page.locator('h1')).toHaveText(
-    'Как нарисовать звук в Signal Atlas',
+  await page.getByRole('link', { name: /SpiceLNR/ }).click();
+  await expect(page.locator('h1')).toHaveText('SpiceLNR');
+  await expect(page.locator('.page-heading img.avatar')).toHaveJSProperty(
+    'naturalWidth',
+    460,
   );
-  await page.getByRole('link', { name: /Orin Reed/ }).click();
-  await expect(page.locator('h1')).toHaveText('Orin Reed');
+  await expect(page.locator('.page-heading .btn.primary')).toHaveAttribute(
+    'href',
+    'https://boosty.to/int3rw3b',
+  );
+  await page.locator('a[href$="/treasury/boosty-841972/"]').click();
+  await expect(page.locator('progress')).toHaveAttribute('max', '10000000');
 });
-test('filter changes, language switch, reload and back', async ({ page }) => {
-  await open(page, './chronicle/');
-  await page.getByRole('button', { name: 'Media', exact: true }).click();
+test('project search, direction, language switch, reload and back', async ({
+  page,
+}) => {
+  await open(page, './projects/');
+  await page.getByRole('searchbox').fill('SoundBimba');
   await expect(page.locator('.story')).toHaveCount(1);
-  await expect(page).toHaveURL(/direction=media/);
+  await page.getByRole('button', { name: 'Development', exact: true }).click();
+  await expect(page).toHaveURL(/direction=development/);
   await page.reload();
   await expect(page.locator('.story')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Filters', exact: true }).click();
-  await page.getByLabel('Publication type').selectOption('field-notes');
-  await expect(
-    page.getByRole('heading', { name: 'No matching records' }),
-  ).toBeVisible();
   await page.goBack();
-  await expect(page.locator('.story')).toHaveCount(1);
+  await expect(page).not.toHaveURL(/direction=development/);
   await page.getByRole('button', { name: 'Language' }).click();
   await page.getByRole('menuitem', { name: 'Русский' }).click();
-  await expect(page).toHaveURL(/ru\/chronicle\/\?direction=media/);
+  await expect(page).toHaveURL(/ru\/projects\/\?q=SoundBimba/i);
   await expect(page.locator('.story')).toHaveCount(1);
 });
 test('navigation, archive text search and treasury', async ({
@@ -64,9 +65,8 @@ test('navigation, archive text search and treasury', async ({
       .getByRole('link', { name: 'Archives' })
       .click();
   }
-  await page.getByRole('searchbox').fill('ellipse');
-  await expect(page.locator('.record-row')).toHaveCount(1);
-  await expect(page.locator('.record-row')).toContainText('Signal Atlas');
+  await page.getByRole('searchbox').fill('no-such-archive-item');
+  await expect(page.locator('.empty')).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -74,6 +74,6 @@ test('navigation, archive text search and treasury', async ({
   ).toBe(true);
   await open(page, './treasury/');
   await expect(
-    page.getByRole('heading', { name: 'No reports published yet' }),
+    page.locator('a[href$="/treasury/boosty-841972/"]'),
   ).toBeVisible();
 });

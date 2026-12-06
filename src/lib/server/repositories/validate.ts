@@ -64,6 +64,6 @@ export function validate(d: Catalog, f: Finance) {
     )
       throw Error('Unknown owner ' + o.id);
   for (const p of d.platforms)
-    if (p.closed && p.closed < p.opened)
+    if (p.opened && p.closed && p.closed < p.opened)
       throw Error('Invalid platform dates ' + p.id);
 }

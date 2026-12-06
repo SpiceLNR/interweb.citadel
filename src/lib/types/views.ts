@@ -15,6 +15,7 @@ export type Card = {
   direction: string;
   date?: string;
   image?: { src: string; alt: string };
+  avatar?: string;
   supportUrl?: string;
   funding?: { received: number; target: number; currency: string };
   searchText?: string;
@@ -24,7 +25,7 @@ export type Platform = {
   name: string;
   url?: string;
   demo: boolean;
-  opened: string;
+  opened?: string;
   closed?: string;
   owner: { title: string; path: string };
 };

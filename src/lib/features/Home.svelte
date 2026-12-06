@@ -55,6 +55,7 @@
           <div class="eyebrow line">{ui(l, 'studio')}</div>
           <h1>Interweb <em>Citadel</em></h1>
           <p>{ui(l, 'intro')}</p>
+          <time class="date" datetime="2025-12-06">{ui(l, 'since_date')}</time>
           <div class="actions">
             <a class="btn primary" href={route(l, '/chronicle/')}>
               <BookOpen size={17} />{ui(l, 'read_chronicle')}
@@ -79,7 +80,13 @@
           <div class="author-row">
             <div>
               <a class="author-name" href={route(l, author.path)}>
-                {author.title}
+                {#if author.avatar}<img
+                    class="avatar"
+                    src={author.avatar}
+                    width="32"
+                    height="32"
+                    alt=""
+                  />{/if}{author.title}
               </a>
               {#if author.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
               <p>{author.summary}</p>

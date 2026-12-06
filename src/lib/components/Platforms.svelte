@@ -22,8 +22,7 @@
             <a class="text-link" href={route(l, p.owner.path)}>
               {p.owner.title}
             </a>
-            · {ui(l, 'opened')}
-            {date(p.opened, l)}
+            {#if p.opened}· {ui(l, 'opened')} {date(p.opened, l)}{/if}
             {#if p.closed}· {ui(l, 'closed')} {date(p.closed, l)}{/if}
           </p>
         </div>

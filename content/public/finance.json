@@ -1,4 +1,35 @@
 {
-  "goals": [],
+  "goals": [
+    {
+      "id": "boosty-841972",
+      "slug": "boosty-841972",
+      "owner": {
+        "type": "person",
+        "id": "spicelnr"
+      },
+      "title": {
+        "ru": "Переезд Спайси",
+        "en": "Spicy’s relocation",
+        "uk": "Переїзд Спайсі"
+      },
+      "purpose": {
+        "ru": "Спайси хочет уехать подальше из Донбасса и никогда туда не возвращаться.",
+        "en": "Spicy wants to move far away from Donbas and never return.",
+        "uk": "Спайсі хоче виїхати подалі з Донбасу й ніколи туди не повертатися."
+      },
+      "currency": "RUB",
+      "targetMinor": 10000000,
+      "created": "2026-11-13",
+      "reported": "2026-12-06",
+      "links": [
+        {
+          "url": "https://boosty.to/int3rw3b",
+          "label": {
+            "en": "Boosty"
+          }
+        }
+      ]
+    }
+  ],
   "operations": []
 }

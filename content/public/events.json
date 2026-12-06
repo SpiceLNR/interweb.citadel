@@ -43,10 +43,7 @@
       }
     },
     "date": "2026-11-18",
-    "directionIds": [
-      "workshop",
-      "creative"
-    ],
+    "directionIds": ["workshop", "creative"],
     "projectIds": ["hollow-reach"],
     "participants": []
   },

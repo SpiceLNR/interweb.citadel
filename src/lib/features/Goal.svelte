@@ -37,7 +37,7 @@
   {#each g.links as a}<a class="btn ghost" href={a.url}>
       {a.label}
     </a>{/each}
-  {#if g.report.known || g.report.rows.length}<details class="sub">
+  {#if g.report.rows.length}<details class="sub">
       <summary>{ui(l, 'use_of_funds')}</summary>
       {#if g.report.known}<dl class="money">
           {#each totals as k}<div>

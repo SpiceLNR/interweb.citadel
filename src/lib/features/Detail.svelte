@@ -39,6 +39,13 @@
           {ui(l, 'demo')}
         </span>{/if}
     </div>
+    {#if item.avatar}<img
+        class="avatar"
+        src={item.avatar}
+        width="104"
+        height="104"
+        alt=""
+      />{/if}
     <h1 lang={item.lang}>{item.title}</h1>
     <p lang={item.lang}>{item.summary}</p>
     {#if item.date}<time class="date">

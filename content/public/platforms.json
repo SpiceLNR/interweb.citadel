@@ -1,5 +1,57 @@
 [
   {
+    "id": "youtube",
+    "kind": "youtube",
+    "name": {
+      "en": "YouTube"
+    },
+    "url": "https://youtube.com/@INT3RW3B",
+    "demo": false,
+    "owner": {
+      "type": "studio",
+      "id": "interweb"
+    }
+  },
+  {
+    "id": "telegram",
+    "kind": "telegram",
+    "name": {
+      "en": "Telegram"
+    },
+    "url": "https://t.imem.me/INT3RW3B",
+    "demo": false,
+    "owner": {
+      "type": "studio",
+      "id": "interweb"
+    }
+  },
+  {
+    "id": "twitch",
+    "kind": "twitch",
+    "name": {
+      "en": "Twitch"
+    },
+    "url": "https://twitch.tv/INT3RW3B",
+    "demo": false,
+    "owner": {
+      "type": "studio",
+      "id": "interweb"
+    }
+  },
+  {
+    "id": "boosty",
+    "kind": "boosty",
+    "name": {
+      "en": "Boosty"
+    },
+    "url": "https://boosty.to/int3rw3b",
+    "demo": false,
+    "owner": {
+      "type": "studio",
+      "id": "interweb"
+    }
+  },
+  {
     "id": "studio-notebook",
     "demo": true,
     "name": {
