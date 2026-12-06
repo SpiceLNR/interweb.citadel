@@ -16,7 +16,6 @@ export const data = catalog.parse({
   projects: projects.map((project) => ({
     ...project,
     ...covers[project.id],
-    coverId: project.coverId ?? 'citadel',
   })),
   publications,
   directions,

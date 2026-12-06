@@ -40,23 +40,13 @@
     }
   },
   {
-    "id": "hydra-music",
-    "kind": "local",
-    "src": "media/hydra-music.webp",
-    "alt": {
-      "ru": "Серебряные змеи вокруг аметистовой пластинки",
-      "en": "Silver serpents around an amethyst record",
-      "uk": "Срібні змії навколо аметистової платівки"
-    }
-  },
-  {
     "id": "soundbimba",
     "kind": "local",
     "src": "media/soundbimba.webp",
     "alt": {
-      "ru": "Фиолетовая звуковая волна на круглом экране осциллографа",
-      "en": "Violet waveform on a round oscilloscope screen",
-      "uk": "Фіолетова звукова хвиля на круглому екрані осцилографа"
+      "en": "SoundBimba audio routing interface in the Bimba theme",
+      "ru": "Схема звука SoundBimba в теме «Бимба»",
+      "uk": "Схема звуку SoundBimba в темі «Бімба»"
     }
   }
 ]

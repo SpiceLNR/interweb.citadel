@@ -18,6 +18,11 @@ export function repositories(l: Locale) {
       (a, b) =>
         (b.date ?? '').localeCompare(a.date ?? '') || a.id.localeCompare(b.id),
     );
+  function directionCover(direction: string): Card['image'] {
+    return d.directions.some((item) => item.id === direction)
+      ? { src: asset('media/cover-' + direction + '.webp'), alt: '' }
+      : undefined;
+  }
   function basic(x: Entity, prefix: string, badge: string): Card {
     const t = translated(x.translations, l, x.originalLocale);
     const upload =
@@ -46,6 +51,9 @@ export function repositories(l: Locale) {
               src: m.kind === 'local' ? asset(m.src) : m.src,
               alt: label(m.alt, l),
             }
+          : undefined) ??
+        (prefix === '/projects/' || prefix === '/chronicle/'
+          ? directionCover(x.directionIds[0])
           : undefined),
       facets: {
         direction: x.directionIds,
@@ -69,6 +77,7 @@ export function repositories(l: Locale) {
       demo: false,
       badge: ui(l, 'direction'),
       direction: x.id,
+      image: directionCover(x.id),
       facets: { direction: [x.id] },
     };
   }

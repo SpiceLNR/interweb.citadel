@@ -73,6 +73,7 @@
   </header>
   {#if item.image}<img
       class="detail-cover"
+      class:project-cover={model.section === 'projects'}
       src={item.image.src}
       alt={item.image.alt}
     />{/if}
@@ -126,3 +127,9 @@
     </aside>
   </div>
 </div>
+
+<style>
+  .project-cover {
+    object-fit: contain;
+  }
+</style>
