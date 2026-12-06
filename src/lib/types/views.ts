@@ -44,7 +44,6 @@ export type Detail = {
 export type List = {
   section: Section;
   items: Card[];
-  chronicleProjects: Card[];
   options: Partial<Record<Facet, { id: string; title: string }[]>>;
   platforms: Platform[];
 };

@@ -160,6 +160,22 @@ export function repositories(l: Locale) {
     all: () => d.projects.map(proj),
     featured: () => d.projects.filter((p) => p.featured).map(proj),
   };
+  function chronicle(featuredOnly = false) {
+    const posts = featuredOnly
+      ? PublicationRepository.featured()
+      : PublicationRepository.all();
+    const projects = featuredOnly
+      ? ProjectRepository.featured()
+      : ProjectRepository.all();
+    const launches = projects
+      .filter((project) => project.date)
+      .map((project) => ({
+        ...project,
+        badge: ui(l, 'project') + ' · ' + project.badge,
+        facets: { ...project.facets, project: [project.id], kind: ['project'] },
+      }));
+    return newest([...posts, ...launches]);
+  }
   const EventRepository = { all: () => newest(d.events.map(evt)) };
   const ParticipantRepository = { all: () => d.people.map(person) };
   const PlatformRepository = {
@@ -200,7 +216,7 @@ export function repositories(l: Locale) {
         fields = ['direction', 'project', 'year'];
         break;
       default:
-        items = PublicationRepository.all();
+        items = chronicle();
         fields = ['direction', 'project', 'author', 'kind', 'platform', 'tag'];
     }
     const options: List['options'] = {};
@@ -213,7 +229,7 @@ export function repositories(l: Locale) {
         case 'direction':
           return dirs([id])[0].title;
         case 'kind':
-          return term('kinds', id);
+          return id === 'project' ? ui(l, 'project') : term('kinds', id);
         case 'tag':
           return term('tags', id);
         case 'platform':
@@ -241,8 +257,6 @@ export function repositories(l: Locale) {
       items,
       options,
       platforms: section === 'network' ? PlatformRepository.all() : [],
-      chronicleProjects:
-        section === 'chronicle' ? ProjectRepository.featured() : [],
     };
   }
   const people = (ids: string[]) =>
@@ -425,6 +439,7 @@ export function repositories(l: Locale) {
   }
   return {
     PublicationRepository,
+    chronicle,
     ProjectRepository,
     EventRepository,
     ParticipantRepository,

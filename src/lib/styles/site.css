@@ -387,7 +387,7 @@ select:focus-visible {
   border-color: #685975;
   transform: translateY(-2px);
 }
-.cover.publication {
+.story .cover {
   border-radius: 6px;
 }
 .cover {
@@ -1203,12 +1203,10 @@ footer {
 .folio-records .card-grid {
   gap: 12px;
 }
-.folio-records .story,
-.story.chronicle-story {
+.story.plate-frame {
   padding-top: 14px;
 }
-.folio-records .cover,
-.chronicle-story .cover {
+.story.plate-frame .cover {
   margin: 0 auto;
   width: calc(100% - 30px);
   aspect-ratio: 1.65;
@@ -1276,7 +1274,7 @@ footer {
   .folio-records .card-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .folio-records .cover {
+  .story.plate-frame .cover {
     aspect-ratio: 2.45;
   }
 }
@@ -1291,12 +1289,6 @@ img.avatar {
 .hero-type time.date {
   display: block;
   margin-block: 0.5rem;
-}
-
-.folio-records .chronicle-project-heading {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--fillet);
 }
 
 .story .story-projects {

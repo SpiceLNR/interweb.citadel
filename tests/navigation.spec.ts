@@ -87,3 +87,18 @@ test('navigation, archive text search and treasury', async ({
     page.locator('a[href$="/treasury/boosty-841972/"]'),
   ).toBeVisible();
 });
+
+test('project launches are searchable Chronicle entries', async ({ page }) => {
+  await open(page, './ru/chronicle/');
+  const card = page.locator(
+    '.story.plate-frame[href$="/projects/soundbimba/"]',
+  );
+  await expect(card).toBeVisible();
+  await page.getByRole('searchbox').fill('SoundBimba');
+  await expect(card).toBeVisible();
+  await expect(
+    page.locator('.story[href$="/projects/hydra-music/"]'),
+  ).toHaveCount(0);
+  await card.click();
+  await expect(page.locator('h1')).toHaveText('SoundBimba');
+});

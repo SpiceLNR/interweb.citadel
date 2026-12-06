@@ -8,8 +8,7 @@ export const load: PageServerLoad = ({ params }) => {
     r = repositories(l);
   return {
     l,
-    publications: r.PublicationRepository.featured(),
-    projects: r.ProjectRepository.featured(),
+    publications: r.chronicle(true),
     events: r.EventRepository.all().slice(0, 3),
     directions: r.DirectionRepository.all(),
     authors: r.ParticipantRepository.all()

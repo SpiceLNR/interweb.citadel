@@ -6,16 +6,10 @@
   import { ui } from '../i18n/ui.ts';
   import { Clock3 } from '@lucide/svelte';
   let { item, l }: { item: Card; l: Locale } = $props();
-  const chronicle = $derived(item.path.startsWith('/chronicle/'));
 </script>
 
-<a
-  class={'story ' + item.direction}
-  class:chronicle-story={chronicle}
-  class:plate-frame={chronicle}
-  href={route(l, item.path)}
->
-  {#if item.image}<div class="cover" class:publication={chronicle}>
+<a class={'story plate-frame ' + item.direction} href={route(l, item.path)}>
+  {#if item.image}<div class="cover">
       <img src={item.image.src} alt={item.image.alt} loading="lazy" />
     </div>{/if}
   <div class="story-text">

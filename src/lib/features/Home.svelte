@@ -12,7 +12,6 @@
     l,
     authors,
     publications,
-    projects,
     directions,
     events,
     socialLinks,
@@ -21,7 +20,6 @@
     l: Locale;
     authors: Card[];
     publications: Card[];
-    projects: Card[];
     directions: Card[];
     events: Card[];
     socialLinks: Record<string, string>;
@@ -124,17 +122,6 @@
       </div>
     {:else}
       <p class="chronicle-empty">{ui(l, 'chronicle_empty')}</p>
-    {/if}
-    {#if projects.length}
-      <div class="section-head chronicle-project-heading">
-        <h2>{ui(l, 'featured_projects')}</h2>
-        <a class="section-link" href={route(l, '/projects/')}>
-          {ui(l, 'projects')}
-        </a>
-      </div>
-      <div class="card-grid chronicle-projects">
-        {#each projects as item}<Story {item} {l} />{/each}
-      </div>
     {/if}
   </section>
   {#if events.length}<section class="folio-events side-panel plate-frame">

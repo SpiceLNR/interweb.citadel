@@ -15,7 +15,7 @@ export function filtered(items: Card[], p: URLSearchParams) {
   return items.filter(
     (x) =>
       (!q ||
-        [x.title, x.summary, x.badge, x.searchText]
+        [x.title, x.summary, x.badge, x.searchText, ...(x.projectTitles ?? [])]
           .join(' ')
           .toLocaleLowerCase()
           .includes(q)) &&
