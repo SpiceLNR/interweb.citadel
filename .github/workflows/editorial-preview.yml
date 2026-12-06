@@ -14,6 +14,8 @@ jobs:
           node-version: '24'
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
+      - name: Refresh public Boosty goal for preview
+        run: node scripts/sync-boosty.mjs || echo "::warning::Boosty unavailable. Preview uses the dated repository snapshot."
       - run: pnpm build
       - run: pnpm check
       - run: pnpm test

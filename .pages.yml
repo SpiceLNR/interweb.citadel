@@ -1,6 +1,6 @@
 media:
   - name: covers
-    label: Обложки Хроники
+    label: Обложки
     input: static/media/uploads
     output: /media/uploads
     extensions:
@@ -91,12 +91,6 @@ content:
               label: SoundBimba
             - value: hydra-music
               label: Hydra Music
-            - value: signal-atlas
-              label: Атлас сигналов
-            - value: hollow-reach
-              label: Холлоу-Рич
-            - value: open-frequency
-              label: Открытая частота
           multiple: true
       - name: directionIds
         label: Направления
@@ -134,18 +128,6 @@ content:
               label: Журнал студии
         required: true
         default: journal
-      - name: eventIds
-        label: События и их участники
-        type: select
-        options:
-          values:
-            - value: signal-atlas-session
-              label: Сессия рисования звуком
-            - value: hollow-reach-session
-              label: Этюд освещения долины
-            - value: open-frequency-session
-              label: Запись шума комнаты
-          multiple: true
       - name: tags
         label: Теги
         type: select
@@ -171,8 +153,6 @@ content:
               label: Twitch
             - value: boosty
               label: Boosty
-            - value: studio-notebook
-              label: Студийный блокнот
           multiple: true
       - name: coverUpload
         label: Загрузить обложку
@@ -239,6 +219,48 @@ content:
         label: Демонстрационный материал
         type: boolean
         default: false
+  - name: project-covers
+    label: Обложки проектов
+    type: file
+    path: content/public/project-covers.json
+    format: json
+    fields:
+      - name: interweb-citadel
+        label: Interweb Citadel
+        type: object
+        fields:
+          - name: coverUpload
+            type: image
+            label: Заменить шаблон
+            options:
+              media: covers
+          - name: coverDescription
+            type: string
+            label: Описание изображения
+      - name: soundbimba
+        label: SoundBimba
+        type: object
+        fields:
+          - name: coverUpload
+            type: image
+            label: Заменить шаблон
+            options:
+              media: covers
+          - name: coverDescription
+            type: string
+            label: Описание изображения
+      - name: hydra-music
+        label: Hydra Music
+        type: object
+        fields:
+          - name: coverUpload
+            type: image
+            label: Заменить шаблон
+            options:
+              media: covers
+          - name: coverDescription
+            type: string
+            label: Описание изображения
 settings:
   content:
     merge: true

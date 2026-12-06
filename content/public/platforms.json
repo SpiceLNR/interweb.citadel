@@ -50,20 +50,5 @@
       "type": "studio",
       "id": "interweb"
     }
-  },
-  {
-    "id": "studio-notebook",
-    "demo": true,
-    "name": {
-      "en": "Studio notebook",
-      "ru": "Студийный блокнот",
-      "uk": "Студійний нотатник"
-    },
-    "kind": "website",
-    "owner": {
-      "type": "project",
-      "id": "signal-atlas"
-    },
-    "opened": "2026-11-01"
   }
 ]

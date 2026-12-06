@@ -11,6 +11,14 @@
 
 <div class="rows">
   {#each items as r (r.path)}<a class="record-row" href={route(l, r.path)}>
+      {#if r.image && r.path.startsWith('/projects/')}<img
+          class="project-thumb"
+          src={r.image.src}
+          width="58"
+          height="44"
+          alt=""
+          loading="lazy"
+        />{/if}
       <div>
         <small>{r.date ? date(r.date, l) : r.badge}</small><strong
           lang={r.lang}
@@ -26,3 +34,16 @@
       </span>
     </a>{/each}
 </div>
+
+<style>
+  .project-thumb {
+    flex: none;
+    object-fit: cover;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+  }
+  .project-thumb + div {
+    flex: 1;
+    min-width: 0;
+  }
+</style>

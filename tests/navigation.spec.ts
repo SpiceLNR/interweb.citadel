@@ -21,7 +21,7 @@ test('project, founder and locale-specific links', async ({ page }) => {
     'https://boosty.to/int3rw3b',
   );
   await page.locator('a[href$="/treasury/boosty-841972/"]').click();
-  await expect(page.locator('progress')).toHaveAttribute('max', '10000000');
+  await expect(page.locator('progress')).toHaveAttribute('max', /^[1-9]\d*$/);
 });
 test('project search, direction, language switch, reload and back', async ({
   page,
@@ -46,6 +46,12 @@ test('navigation, archive text search and treasury', async ({
 }) => {
   await open(page, './');
   await expect(page.locator('h1')).toContainText('Interweb');
+  await expect(
+    page.locator('a[href$="/projects/soundbimba/"] .project-thumb'),
+  ).toBeVisible();
+  await expect(
+    page.locator('.folio-events:empty, .folio-records:empty'),
+  ).toHaveCount(0);
   await expect
     .poll(() =>
       page

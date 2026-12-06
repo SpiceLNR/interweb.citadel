@@ -28,7 +28,7 @@
   </p>
   {#if g.report.known}<FundingProgress
       {l}
-      received={g.report.receipts}
+      received={g.received}
       target={g.target}
       currency={g.currency}
     />{:else}<h2>{ui(l, 'target')} · {amount(g.target, g.currency, l)}</h2>

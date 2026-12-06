@@ -40,7 +40,7 @@ export function goals(l: Locale) {
       facets: {},
       funding: report.known
         ? {
-            received: report.receipts,
+            received: g.boostyReceivedMinor ?? report.receipts,
             target: g.targetMinor,
             currency: g.currency,
           }
@@ -59,6 +59,7 @@ export function goalDetail(l: Locale, slug: string) {
     owner: ownerView(g.owner, l),
     currency: g.currency,
     target: g.targetMinor,
+    received: g.boostyReceivedMinor ?? report.receipts,
     created: g.created,
     closed: g.closed,
     reported: g.reported,

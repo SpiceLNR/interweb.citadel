@@ -44,7 +44,18 @@ const media = z.discriminatedUnion('kind', [
     alt: label,
   }),
 ]);
+const coverFields = {
+  coverUpload: optionalField(
+    z.string().regex(/^\/media\/uploads\/[\w.-]+\.(?:avif|jpe?g|png|webp)$/i),
+  ),
+  coverDescription: optionalField(z.string()),
+};
+export const projectCovers = z.record(
+  id,
+  z.strictObject(coverFields).nullish(),
+);
 const project = z.strictObject({
+  ...coverFields,
   created: day.optional(),
   ...base,
   directionIds: ids,
@@ -81,10 +92,7 @@ const publication = z
         ),
       );
     }, translations),
-    coverUpload: optionalField(
-      z.string().regex(/^\/media\/uploads\/[\w.-]+\.(?:avif|jpe?g|png|webp)$/i),
-    ),
-    coverDescription: optionalField(z.string()),
+    ...coverFields,
     date: day,
     kindId: id,
     categoryId: id,

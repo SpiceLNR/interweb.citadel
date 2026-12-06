@@ -10,6 +10,7 @@ const goal = z.strictObject({
   purpose: label,
   currency,
   targetMinor: money,
+  boostyReceivedMinor: z.number().int().nonnegative().safe().optional(),
   created: day,
   reported: day.optional(),
   closed: day.optional(),

@@ -51,9 +51,11 @@ describe('public records', () => {
     }
   });
   it('searches full text and combines filters', () => {
-    const a = repositories('en').list('archives');
-    const x = a.items.find((x) => x.id === 'signal-atlas-notes' && x.demo);
-    if (!x) return;
+    const x = {
+      ...repositories('en').ProjectRepository.all()[0],
+      searchText: 'ellipse',
+    };
+    const a = { items: [x] };
     expect(
       filtered(
         a.items,
