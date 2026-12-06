@@ -87,7 +87,9 @@
 <style>
   .windows {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-top: 22px;
     padding: 7px;
     gap: 1px;
     background: linear-gradient(115deg, #312b39, #17151d 45%, #322b3c);
@@ -133,30 +135,44 @@
     outline-offset: -3px;
     z-index: 1;
   }
-  @media (min-width: 801px) {
+  @media (min-width: 901px) {
     .windows {
-      grid-template-columns: minmax(0, 1fr);
+      position: absolute;
+      top: clamp(62px, 8vw, 130px);
+      inset-inline: 22px;
+      width: auto;
+      grid-template-columns: repeat(2, minmax(0, clamp(148px, 15vw, 196px)));
+      justify-content: space-between;
+      gap: 12px 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+      pointer-events: none;
+    }
+    .windows::after {
+      display: none;
     }
     .window {
       flex-direction: row;
-      justify-content: flex-start;
-      gap: 14px;
-      padding: 12px 16px;
-      text-align: start;
+      gap: 8px;
+      min-height: 62px;
+      padding: 7px 10px;
+      border: 1px solid var(--edge);
+      box-shadow:
+        inset 0 0 0 3px #131218,
+        inset 0 0 0 4px var(--fillet);
+      pointer-events: auto;
+    }
+    .window:nth-child(odd) {
+      flex-direction: row-reverse;
     }
     .window svg {
-      width: 48px;
-    }
-  }
-  @media (max-width: 800px) {
-    .windows {
-      grid-column: 1 / -1;
+      width: 42px;
     }
   }
   @media (max-width: 570px) {
-    .windows {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .window {
       flex-direction: row;
       justify-content: flex-start;

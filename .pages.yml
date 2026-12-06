@@ -90,7 +90,7 @@ content:
         options:
           values:
             - value: spicelnr
-              label: SpiceLNR
+              label: Spice
           multiple: true
       - name: directionIds
         label: Направления

@@ -994,21 +994,14 @@ footer {
   padding-block: 26px 52px;
 }
 .folio-lead,
-.folio-rail,
 .folio-records,
 .folio-events {
   min-width: 0;
 }
-.folio-rail {
-  display: grid;
-  gap: 14px;
-}
-@media (min-width: 801px) {
-  .folio-rail {
-    align-self: stretch;
-    grid-template-rows: minmax(min-content, 1fr);
-    grid-auto-rows: max-content;
-  }
+.folio-lead,
+.folio > .author-support,
+.folio > .treasury-seal {
+  grid-column: 1 / -1;
 }
 .plate-frame,
 .story,
@@ -1159,35 +1152,6 @@ footer {
 .side-panel .record-row {
   padding: 10px 0;
 }
-.author-support > p,
-.author-row p {
-  color: var(--soft);
-  line-height: 1.4;
-}
-.author-support > p {
-  margin: 0.6rem 0;
-}
-.author-row {
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--fillet);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.author-name {
-  font: 1.35rem var(--serif);
-  margin-right: 0.3rem;
-}
-.author-row p {
-  font-size: 0.9rem;
-}
-.author-row .btn {
-  min-height: 36px;
-  padding: 6px 10px;
-  font-size: 0.85rem;
-}
 .treasury-seal {
   padding: 14px 18px;
   color: #e0d7e7;
@@ -1201,7 +1165,12 @@ footer {
   flex: none;
 }
 .treasury-seal span {
-  font-size: 1.45rem;
+  font-size: 1.25rem;
+}
+.folio > .treasury-seal {
+  justify-self: end;
+  padding: 8px 13px;
+  gap: 9px;
 }
 .folio-records .chronicle-empty {
   margin: 12px 0 0;
@@ -1260,15 +1229,8 @@ footer {
   .folio-events {
     grid-column: auto;
   }
-  .folio-rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (max-width: 570px) {
-  .folio-rail {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .folio .hero-inner {
     padding-top: 20px;
   }

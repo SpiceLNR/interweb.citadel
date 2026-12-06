@@ -10,8 +10,8 @@ test('project, founder and locale-specific links', async ({ page }) => {
   await page.getByRole('menuitem', { name: 'Русский' }).click();
   await expect(page).toHaveURL(/ru\/projects\/soundbimba\//);
   await page.reload();
-  await page.getByRole('link', { name: /SpiceLNR/ }).click();
-  await expect(page.locator('h1')).toHaveText('SpiceLNR');
+  await page.getByRole('link', { name: /Spice$/ }).click();
+  await expect(page.locator('h1')).toHaveText('Spice');
   await expect(page.locator('.page-heading img.avatar')).toHaveJSProperty(
     'naturalWidth',
     460,
@@ -50,28 +50,31 @@ test('navigation, archive text search and treasury', async ({
     page.locator('.folio-records a[href$="/projects/soundbimba/"] .cover img'),
   ).toBeVisible();
   await expect(page.locator('.folio-records.plate-frame')).toBeVisible();
-  await expect(page.locator('.folio-rail #directions .window')).toHaveCount(4);
-  const bounds = await page.locator('.folio').evaluate((folio) => {
-    const hero = folio.querySelector('.folio-lead')!.getBoundingClientRect();
-    const directions = folio
-      .querySelector('#directions')!
+  await expect(page.locator('.hero #directions .window')).toHaveCount(4);
+  await expect(page.locator('#support-authors .author-name')).toHaveText(
+    'Spice',
+  );
+  const layout = await page.locator('.folio').evaluate((folio) => {
+    const hero = folio.querySelector('.hero')!.getBoundingClientRect();
+    const development = folio
+      .querySelector('.window.development')!
       .getBoundingClientRect();
-    const treasury = folio
-      .querySelector('.treasury-seal')!
+    const workshop = folio
+      .querySelector('.window.workshop')!
+      .getBoundingClientRect();
+    const support = folio
+      .querySelector('#support-authors')!
       .getBoundingClientRect();
     return {
-      directionsInRail: directions.left >= hero.right,
-      directionsBelowHero: directions.top >= hero.bottom,
-      rightColumnGap: hero.bottom - treasury.bottom,
-      width: innerWidth,
+      symmetric:
+        Math.abs(development.left + workshop.right - hero.left - hero.right) <
+          2 && Math.abs(development.top - workshop.top) < 2,
+      supportBelow:
+        support.top >= hero.bottom && Math.abs(support.width - hero.width) < 1,
     };
   });
-  if (bounds.width > 800) {
-    expect(bounds.directionsInRail).toBe(true);
-    expect(bounds.rightColumnGap).toBeLessThan(100);
-  } else {
-    expect(bounds.directionsBelowHero).toBe(true);
-  }
+  expect(layout.symmetric).toBe(true);
+  expect(layout.supportBelow).toBe(true);
   await expect(
     page.locator('.folio-records a[href$="/chronicle/"]'),
   ).toBeVisible();

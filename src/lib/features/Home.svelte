@@ -5,6 +5,7 @@
   import type { Card } from '../types/views.ts';
   import type { Locale } from '../types/locale.ts';
   import SocialArc from '../components/SocialArc.svelte';
+  import AuthorSupport from '../components/AuthorSupport.svelte';
   import DirectionWindows from '../components/DirectionWindows.svelte';
   import Story from '../components/Story.svelte';
   import Rows from '../components/Rows.svelte';
@@ -63,49 +64,13 @@
           </div>
         </div>
       </div>
+      <DirectionWindows {directions} {l} />
     </section>
   </div>
-  <aside class="folio-rail">
-    <DirectionWindows {directions} {l} />
-    {#if authors.length}
-      <section
-        class="author-support side-panel plate-frame"
-        id="support-authors"
-      >
-        <h2>{ui(l, 'support_authors')}</h2>
-        <p>{ui(l, 'support_intro')}</p>
-        {#each authors as author}
-          <div class="author-row">
-            <div>
-              <a class="author-name" href={route(l, author.path)}>
-                {#if author.avatar}<img
-                    class="avatar"
-                    src={author.avatar}
-                    width="32"
-                    height="32"
-                    alt=""
-                  />{/if}{author.title}
-              </a>
-              {#if author.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
-              <p>{author.summary}</p>
-            </div>
-            <a
-              class="btn ghost"
-              href={author.supportUrl}
-              aria-label={ui(l, 'direct_support') + ' · ' + author.title}
-            >
-              {ui(l, 'direct_support')}
-            </a>
-          </div>
-        {/each}
-      </section>
-    {/if}
-    <a class="treasury-seal plate-frame" href={route(l, '/treasury/')}>
-      <Landmark size={24} strokeWidth={1.25} /><span>
-        {ui(l, 'all_drives')}
-      </span>
-    </a>
-  </aside>
+  {#if authors.length}<AuthorSupport {authors} {l} />{/if}
+  <a class="treasury-seal plate-frame" href={route(l, '/treasury/')}>
+    <Landmark size={19} strokeWidth={1.25} /><span>{ui(l, 'all_drives')}</span>
+  </a>
   <section class="folio-records side-panel plate-frame">
     <div class="section-head">
       <div>
