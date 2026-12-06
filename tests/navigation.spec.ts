@@ -50,6 +50,28 @@ test('navigation, archive text search and treasury', async ({
     page.locator('.folio-records a[href$="/projects/soundbimba/"] .cover img'),
   ).toBeVisible();
   await expect(page.locator('.folio-records.plate-frame')).toBeVisible();
+  await expect(page.locator('.folio-rail #directions .window')).toHaveCount(4);
+  const bounds = await page.locator('.folio').evaluate((folio) => {
+    const hero = folio.querySelector('.folio-lead')!.getBoundingClientRect();
+    const directions = folio
+      .querySelector('#directions')!
+      .getBoundingClientRect();
+    const treasury = folio
+      .querySelector('.treasury-seal')!
+      .getBoundingClientRect();
+    return {
+      directionsInRail: directions.left >= hero.right,
+      directionsBelowHero: directions.top >= hero.bottom,
+      rightColumnGap: hero.bottom - treasury.bottom,
+      width: innerWidth,
+    };
+  });
+  if (bounds.width > 800) {
+    expect(bounds.directionsInRail).toBe(true);
+    expect(bounds.rightColumnGap).toBeLessThan(100);
+  } else {
+    expect(bounds.directionsBelowHero).toBe(true);
+  }
   await expect(
     page.locator('.folio-records a[href$="/chronicle/"]'),
   ).toBeVisible();

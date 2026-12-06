@@ -1003,6 +1003,13 @@ footer {
   display: grid;
   gap: 14px;
 }
+@media (min-width: 801px) {
+  .folio-rail {
+    align-self: stretch;
+    grid-template-rows: minmax(min-content, 1fr);
+    grid-auto-rows: max-content;
+  }
+}
 .plate-frame,
 .story,
 .person,
@@ -1255,9 +1262,6 @@ footer {
   }
   .folio-rail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .folio-rail .treasury-seal {
-    grid-column: 1/-1;
   }
 }
 @media (max-width: 570px) {

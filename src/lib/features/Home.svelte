@@ -64,9 +64,9 @@
         </div>
       </div>
     </section>
-    <DirectionWindows {directions} {l} />
   </div>
   <aside class="folio-rail">
+    <DirectionWindows {directions} {l} />
     {#if authors.length}
       <section
         class="author-support side-panel plate-frame"

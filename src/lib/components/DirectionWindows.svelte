@@ -88,7 +88,6 @@
   .windows {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 9px;
     padding: 7px;
     gap: 1px;
     background: linear-gradient(115deg, #312b39, #17151d 45%, #322b3c);
@@ -133,6 +132,26 @@
     outline: 2px solid var(--lav);
     outline-offset: -3px;
     z-index: 1;
+  }
+  @media (min-width: 801px) {
+    .windows {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .window {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 12px 16px;
+      text-align: start;
+    }
+    .window svg {
+      width: 48px;
+    }
+  }
+  @media (max-width: 800px) {
+    .windows {
+      grid-column: 1 / -1;
+    }
   }
   @media (max-width: 570px) {
     .windows {
