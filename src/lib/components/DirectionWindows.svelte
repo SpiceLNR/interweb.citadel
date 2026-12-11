@@ -86,12 +86,11 @@
 
 <style>
   .windows {
-    width: min(100%, 34rem);
+    width: min(100%, 56rem);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-top: 22px;
-    padding: 5px;
+    padding: 3px;
     background: linear-gradient(110deg, #302838, #15131c 50%, #302838);
   }
   .window {
@@ -99,13 +98,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    flex-direction: column;
+    gap: 4px;
     min-width: 0;
-    min-height: 50px;
+    min-height: 91px;
     padding: 6px 8px;
     text-align: center;
     color: #e5dfea;
-    font: 500 clamp(1rem, 2vw, 1.28rem)/1.15 var(--serif);
+    font: 500 clamp(0.78rem, 1.9vw, 1.3rem)/1.15 var(--serif);
     background: radial-gradient(
       ellipse at 50% 35%,
       color-mix(in srgb, var(--accent) 17%, #17131d),
@@ -113,11 +113,11 @@
       #15131b
     );
   }
-  .window:nth-child(odd) {
-    flex-direction: row-reverse;
+  .window + .window {
+    border-inline-start: 1px solid var(--fillet);
   }
   .window svg {
-    width: 36px;
+    width: 49px;
     height: auto;
     flex: none;
     filter: drop-shadow(0 1px 4px #060309);
@@ -141,14 +141,12 @@
     .windows {
       margin-top: 16px;
     }
-    .window,
-    .window:nth-child(odd) {
-      flex-direction: column;
-      gap: 3px;
-      padding: 5px 4px 8px;
+    .window {
+      min-height: 61px;
+      padding: 5px 1px 7px;
     }
     .window svg {
-      width: 32px;
+      width: 31px;
     }
   }
 </style>

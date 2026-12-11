@@ -51,17 +51,15 @@ test('navigation, archive text search and treasury', async ({
   ).toBeVisible();
   await expect(page.locator('.folio-records.plate-frame')).toBeVisible();
   await expect(page.locator('.hero #directions .window')).toHaveCount(4);
-  await expect(page.locator('#support-authors .author-name')).toHaveText(
-    'Spice',
-  );
+  await expect(
+    page.locator('#author-cards ul:not(.copy) li:first-child .author-name'),
+  ).toHaveText('Spice');
   const layout = await page.locator('.folio').evaluate((folio) => {
     const hero = folio.querySelector('.hero')!.getBoundingClientRect();
-    const development = folio
-      .querySelector('.window.development')!
-      .getBoundingClientRect();
-    const workshop = folio
-      .querySelector('.window.workshop')!
-      .getBoundingClientRect();
+    const windows = [...folio.querySelectorAll('.window')].map((window) =>
+      window.getBoundingClientRect(),
+    );
+    const development = windows[0];
     const motto = folio
       .querySelector('.hero-type time')!
       .getBoundingClientRect();
@@ -70,19 +68,33 @@ test('navigation, archive text search and treasury', async ({
       .querySelector('#support-authors')!
       .getBoundingClientRect();
     return {
-      symmetric:
-        Math.abs(development.left + workshop.right - hero.left - hero.right) <
-          2 && Math.abs(development.top - workshop.top) < 2,
+      sameRow: windows.every(
+        (window) => Math.abs(window.top - development.top) < 2,
+      ),
       directionsBelowMotto: development.top >= motto.bottom,
-      authorIsCompact: author.width <= 305,
+      authorIsCompact: author.width <= 210,
       supportBelow:
         support.top >= hero.bottom && Math.abs(support.width - hero.width) < 1,
     };
   });
-  expect(layout.symmetric).toBe(true);
+  expect(layout.sameRow).toBe(true);
   expect(layout.supportBelow).toBe(true);
   expect(layout.directionsBelowMotto).toBe(true);
   expect(layout.authorIsCompact).toBe(true);
+  const authorStrip = page.locator('#author-cards');
+  if ((await authorStrip.locator('ul:not(.copy) li').count()) > 1) {
+    await expect(authorStrip).toHaveClass(/moving/);
+    const track = authorStrip.locator('.author-track');
+    const start = await track.evaluate((el) => el.getBoundingClientRect().left);
+    await expect
+      .poll(() => track.evaluate((el) => el.getBoundingClientRect().left))
+      .toBeLessThan(start - 2);
+    await page.getByRole('button', { name: 'Pause author animation' }).click();
+    await expect(authorStrip).not.toHaveClass(/moving/);
+    await expect(authorStrip.locator('ul.copy')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Resume author animation' }).click();
+    await expect(authorStrip).toHaveClass(/moving/);
+  }
   await expect(
     page.locator(
       '.hero a[href$="/projects/"], .hero a[href$="/chronicle/"], .treasury-seal',
