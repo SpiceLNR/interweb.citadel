@@ -13,6 +13,11 @@ if (process.env.CI && args.some((arg) => /update-snapshots|^-u$/.test(arg))) {
 if (process.platform !== 'linux' || process.arch !== 'x64') {
   throw Error('Visual baselines use the pinned Linux x64 Chromium runtime');
 }
+if (process.version !== 'v24.24.0') {
+  throw Error(
+    'Visual baselines require Node.js 24.24.0 (stable Intl formatting)',
+  );
+}
 const temp = join(root, '.sites-runtime');
 mkdirSync(temp, { recursive: true });
 const fixture = mkdtempSync(join(temp, 'visual-fixture-'));
