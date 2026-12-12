@@ -59,7 +59,7 @@ for (const [lang, label] of Object.entries({
     });
     expect(layout.overflow).toBeLessThanOrEqual(0);
     expect(layout.separate).toBe(true);
-    expect(layout.gaps).toHaveLength(5);
+    expect(layout.gaps).toHaveLength(7);
     for (const gap of layout.gaps) expect(Math.abs(gap - 10)).toBeLessThan(2);
     for (const project of projects.filter((p) => p.created && p.featured)) {
       const card = page.locator(
@@ -91,3 +91,75 @@ for (const [lang, label] of Object.entries({
     }
   });
 }
+
+test('seven official medallions are ordered, symmetric and clear of the rose', async ({
+  page,
+}) => {
+  const channels = [
+    ['Patreon', 'https://www.patreon.com/cw/INT3RW3B'],
+    ['Boosty', 'https://boosty.to/int3rw3b'],
+    ['YouTube', 'https://youtube.com/@INT3RW3B'],
+    ['Telegram', 'https://t.me/INT3RW3B'],
+    ['Twitch', 'https://twitch.tv/INT3RW3B'],
+    ['donate.stream', 'https://donate.stream/interweb'],
+    ['DonationAlerts', 'https://dalink.to/interweb'],
+  ];
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+  const links = page.locator('.arc a.disc');
+  await expect(links).toHaveCount(7);
+  for (const [i, [name, url]] of channels.entries()) {
+    await expect(links.nth(i)).toHaveAttribute('aria-label', name);
+    await expect(links.nth(i)).toHaveAttribute('href', url);
+  }
+  for (const width of [320, 390, 640, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const result = await links.evaluateAll((els) => {
+      const hero = document.querySelector('.hero')!.getBoundingClientRect();
+      const rose = document
+        .querySelector('.hero-photo')!
+        .getBoundingClientRect();
+      const center = rose.x + rose.width / 2;
+      const boxes = els.map((el) => el.getBoundingClientRect());
+      const centers = boxes.map((b) => [b.x + b.width / 2, b.y + b.height / 2]);
+      return {
+        fits: boxes.every(
+          (b) => b.left >= hero.left + 1 && b.right <= hero.right - 1,
+        ),
+        sorted: centers.every((p, i) => i === 0 || p[0] > centers[i - 1][0]),
+        symmetric: centers.every(
+          (p, i) =>
+            Math.abs(p[0] + centers[6 - i][0] - 2 * center) < 1 &&
+            Math.abs(p[1] - centers[6 - i][1]) < 1,
+        ),
+        clearance: boxes.every(
+          (b, i) =>
+            Math.hypot(
+              centers[i][0] - center,
+              centers[i][1] - rose.y - rose.height / 2,
+            ) -
+              rose.width / 2 -
+              b.width / 2 -
+              9 >=
+            8,
+        ),
+        spacing: boxes.every(
+          (b, i) =>
+            i === 0 ||
+            Math.hypot(
+              centers[i][0] - centers[i - 1][0],
+              centers[i][1] - centers[i - 1][1],
+            ) >=
+              (b.width + boxes[i - 1].width) / 2 + 2,
+        ),
+      };
+    });
+    expect(result, `medallion geometry at ${width}px`).toEqual({
+      fits: true,
+      sorted: true,
+      symmetric: true,
+      clearance: true,
+      spacing: true,
+    });
+  }
+});

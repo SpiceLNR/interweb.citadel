@@ -50,6 +50,12 @@ for (const { width, locale, path, name } of cases) {
           motion.pause();
           await motion.ready;
           motion.currentTime = 0;
+          // Keep the snapshot at the same phase if ResizeObserver restarts motion.
+          (el as HTMLElement).style.setProperty(
+            'transform',
+            'translateX(0)',
+            'important',
+          );
         });
       }
       await expect(page).toHaveScreenshot(`${width}-${locale}-${name}.png`, {

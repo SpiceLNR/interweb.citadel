@@ -1,5 +1,31 @@
 [
   {
+    "id": "patreon",
+    "kind": "patreon",
+    "name": {
+      "en": "Patreon"
+    },
+    "url": "https://www.patreon.com/cw/INT3RW3B",
+    "demo": false,
+    "owner": {
+      "type": "studio",
+      "id": "interweb"
+    }
+  },
+  {
+    "id": "boosty",
+    "kind": "boosty",
+    "name": {
+      "en": "Boosty"
+    },
+    "url": "https://boosty.to/int3rw3b",
+    "demo": false,
+    "owner": {
+      "type": "studio",
+      "id": "interweb"
+    }
+  },
+  {
     "id": "youtube",
     "kind": "youtube",
     "name": {
@@ -18,7 +44,7 @@
     "name": {
       "en": "Telegram"
     },
-    "url": "https://t.imem.me/INT3RW3B",
+    "url": "https://t.me/INT3RW3B",
     "demo": false,
     "owner": {
       "type": "studio",
@@ -39,12 +65,25 @@
     }
   },
   {
-    "id": "boosty",
-    "kind": "boosty",
+    "id": "donate-stream",
+    "kind": "donate-stream",
     "name": {
-      "en": "Boosty"
+      "en": "donate.stream"
     },
-    "url": "https://boosty.to/int3rw3b",
+    "url": "https://donate.stream/interweb",
+    "demo": false,
+    "owner": {
+      "type": "studio",
+      "id": "interweb"
+    }
+  },
+  {
+    "id": "donationalerts",
+    "kind": "donationalerts",
+    "name": {
+      "en": "DonationAlerts"
+    },
+    "url": "https://dalink.to/interweb",
     "demo": false,
     "owner": {
       "type": "studio",
