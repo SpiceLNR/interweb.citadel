@@ -1,0 +1,7 @@
+{
+  "name": "citadel-visual-runtime",
+  "private": true,
+  "dependencies": {
+    "@sparticuz/chromium": "158.0.1"
+  }
+}

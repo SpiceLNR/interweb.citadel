@@ -82,7 +82,11 @@ test('navigation, archive text search and treasury', async ({
   expect(layout.directionsBelowMotto).toBe(true);
   expect(layout.authorIsCompact).toBe(true);
   const authorStrip = page.locator('#author-cards');
-  if ((await authorStrip.locator('ul:not(.copy) li').count()) > 1) {
+  const overflowing = await authorStrip.evaluate(
+    (el) => el.querySelector('ul')!.offsetWidth > el.clientWidth + 1,
+  );
+  if (process.env.VITE_DEMO_AUTHORS === 'true') expect(overflowing).toBe(true);
+  if (overflowing) {
     await expect(authorStrip).toHaveClass(/moving/);
     const track = authorStrip.locator('.author-track');
     const start = await track.evaluate((el) => el.getBoundingClientRect().left);
@@ -94,6 +98,14 @@ test('navigation, archive text search and treasury', async ({
     await expect(authorStrip.locator('ul.copy')).toHaveCount(0);
     await page.getByRole('button', { name: 'Resume author animation' }).click();
     await expect(authorStrip).toHaveClass(/moving/);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(track).toHaveCSS('animation-name', 'none');
+    await expect(authorStrip).toHaveCSS('overflow-x', 'auto');
+    await expect(authorStrip.locator('ul.copy')).toBeHidden();
+    await expect(page.locator('.author-playback')).toBeHidden();
+  } else {
+    await expect(authorStrip).not.toHaveClass(/moving/);
+    await expect(page.locator('.author-playback')).toHaveCount(0);
   }
   await expect(
     page.locator(

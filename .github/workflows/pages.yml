@@ -45,6 +45,18 @@ jobs:
       - run: node scripts/check-static.mjs
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - name: Install pinned visual comparison browser
+        run: npm ci --prefix tests/visual-runtime --ignore-scripts --no-audit --no-fund
+      - name: Compare approved design
+        run: pnpm test:visual
+      - name: Save visual differences on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: citadel-visual-diff
+          path: test-results/visual
+          if-no-files-found: ignore
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build
