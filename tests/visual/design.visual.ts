@@ -41,6 +41,16 @@ for (const { width, locale, path, name } of cases) {
         await expect(
           page.locator('#author-cards ul:not(.copy) li'),
         ).toHaveCount(7);
+        const track = page.locator('#author-cards .author-track');
+        await expect
+          .poll(() => track.evaluate((el) => el.getAnimations().length))
+          .toBe(1);
+        await track.evaluate(async (el) => {
+          const motion = el.getAnimations()[0];
+          motion.pause();
+          await motion.ready;
+          motion.currentTime = 0;
+        });
       }
       await expect(page).toHaveScreenshot(`${width}-${locale}-${name}.png`, {
         fullPage: true,

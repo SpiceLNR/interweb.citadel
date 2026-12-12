@@ -93,19 +93,8 @@ test('navigation, archive text search and treasury', async ({
     await expect
       .poll(() => track.evaluate((el) => el.getBoundingClientRect().left))
       .toBeLessThan(start - 2);
-    await page.getByRole('button', { name: 'Pause author animation' }).click();
-    await expect(authorStrip).not.toHaveClass(/moving/);
     await expect(authorStrip.locator('ul.copy')).toHaveCount(1);
-    await expect(authorStrip).toHaveCSS('overflow-x', 'auto');
-    await page.getByRole('button', { name: 'Resume author animation' }).click();
-    await expect(authorStrip).toHaveClass(/moving/);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(track).toHaveCSS('animation-name', 'none');
-    await expect(authorStrip).toHaveCSS('overflow-x', 'auto');
-    await expect(authorStrip.locator('ul.copy')).toBeHidden();
-    await expect(
-      page.getByRole('button', { name: 'Start author animation' }),
-    ).toBeVisible();
+    await expect(authorStrip).not.toHaveClass(/show-scrollbar/);
   } else {
     await expect(authorStrip).not.toHaveClass(/moving/);
     await expect(page.locator('.author-playback')).toHaveCount(0);

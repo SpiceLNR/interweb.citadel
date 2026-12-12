@@ -54,7 +54,7 @@ test('author strip has fixed speed and a seamless join', async ({ page }) => {
   );
 });
 
-test('author strip pauses, scrolls and resumes from the current position', async ({
+test('author strip shows the scrollbar on interaction and resumes from the same position', async ({
   page,
   isMobile,
   browserName,
@@ -64,7 +64,7 @@ test('author strip pauses, scrolls and resumes from the current position', async
   const rail = page.locator('#author-cards');
   const track = rail.locator('.author-track');
   await rail.scrollIntoViewIfNeeded();
-  const pause = page.getByRole('button', { name: 'Pause author animation' });
+  await expect(page.locator('.author-playback')).toHaveCount(0);
   if (
     !(await rail.evaluate(
       (el) =>
@@ -72,30 +72,14 @@ test('author strip pauses, scrolls and resumes from the current position', async
         el.querySelector('ul')!.scrollWidth > el.clientWidth,
     ))
   ) {
-    await expect(pause).toHaveCount(0);
+    await expect(rail).not.toHaveClass(/moving/);
     return;
   }
-  await expect(pause).toBeVisible();
+  await expect(rail).toHaveClass(/moving/);
+  await expect(rail).not.toHaveClass(/show-scrollbar/);
   await expect
     .poll(() => track.evaluate((el) => el.getAnimations().length))
     .toBe(1);
-  if (!isMobile) {
-    await rail.hover();
-    await expect
-      .poll(() => track.evaluate((el) => el.getAnimations()[0].playState))
-      .toBe('paused');
-    const start = await track.evaluate(
-      (el) => el.getAnimations()[0].currentTime,
-    );
-    await page.waitForTimeout(120);
-    expect(
-      await track.evaluate((el) => el.getAnimations()[0].currentTime),
-    ).toEqual(start);
-    await page.mouse.move(0, 0);
-    await expect
-      .poll(() => track.evaluate((el) => el.getAnimations()[0].playState))
-      .toBe('running');
-  }
   const before = await track.evaluate(async (el) => {
     const animation = el.getAnimations()[0];
     animation.pause();
@@ -107,40 +91,40 @@ test('author strip pauses, scrolls and resumes from the current position', async
       el.parentElement!.getBoundingClientRect().left
     );
   });
-  await pause.click();
-  const resume = page.getByRole('button', { name: 'Resume author animation' });
-  await expect(resume).toBeVisible();
-  await expect(rail).not.toHaveClass(/moving/);
-  await expect(rail).toHaveCSS('overflow-x', 'auto');
-  const after = await rail
-    .locator('ul.copy li')
-    .first()
-    .evaluate(
-      (el) =>
-        el.getBoundingClientRect().left -
-        el.closest('#author-cards')!.getBoundingClientRect().left,
+  if (!isMobile) {
+    await rail.hover();
+    await expect(rail).not.toHaveClass(/moving/);
+    await expect(rail).toHaveClass(/show-scrollbar/);
+    const after = await rail
+      .locator('ul.copy li')
+      .first()
+      .evaluate(
+        (el) =>
+          el.getBoundingClientRect().left -
+          el.closest('#author-cards')!.getBoundingClientRect().left,
+      );
+    expect(Math.abs(before - after)).toBeLessThan(2);
+    const scroll = await rail.evaluate((el) => {
+      el.scrollLeft += 80;
+      return {
+        left: el.scrollLeft,
+        width: el.querySelector('ul')!.getBoundingClientRect().width,
+      };
+    });
+    await page.mouse.move(0, 0);
+    await expect(rail).toHaveClass(/moving/);
+    await expect(rail).not.toHaveClass(/show-scrollbar/);
+    await expect
+      .poll(() => track.evaluate((el) => el.getAnimations().length))
+      .toBe(1);
+    const offset = await track.evaluate(
+      (el) => (Number(el.getAnimations()[0].currentTime) * 34) / 1000,
     );
-  expect(Math.abs(before - after)).toBeLessThan(2);
-  const scroll = await rail.evaluate((el) => {
-    el.scrollLeft += 80;
-    return {
-      left: el.scrollLeft,
-      width: el.querySelector('ul')!.getBoundingClientRect().width,
-    };
-  });
-  await resume.click();
-  await expect(rail).toHaveClass(/moving/);
-  await expect
-    .poll(() => track.evaluate((el) => el.getAnimations().length))
-    .toBe(1);
-  const offset = await track.evaluate(
-    (el) => (Number(el.getAnimations()[0].currentTime) * 34) / 1000,
-  );
-  expect(Math.abs(offset - (scroll.left % scroll.width))).toBeLessThan(15);
-  if (isMobile) {
+    expect(Math.abs(offset - (scroll.left % scroll.width))).toBeLessThan(15);
+  } else {
     const box = (await rail.boundingBox())!;
     const x = box.x + box.width * 0.8;
-    const y = box.y + box.height / 2;
+    const y = box.y + 5;
     const initial = await track.evaluate(
       (el) =>
         ((Number(el.getAnimations()[0].currentTime) * 34) / 1000) %
@@ -168,30 +152,18 @@ test('author strip pauses, scrolls and resumes from the current position', async
         .toBeGreaterThan(initial + 20);
       await session.detach();
     } else {
-      // WebKit's touch API supports tapping, with native scroll checked separately.
       await page.touchscreen.tap(x, y);
     }
-    await expect(resume).toBeVisible();
     await expect(rail).not.toHaveClass(/moving/);
+    await expect(rail).toHaveClass(/show-scrollbar/);
+    await expect(rail).toHaveClass(/moving/, { timeout: 12000 });
+    await expect(rail).not.toHaveClass(/show-scrollbar/);
   }
-  if (!isMobile) {
-    await page.keyboard.press('Tab');
-    const authorLink = rail.locator('ul:not(.copy) .author-name').first();
-    await authorLink.focus();
-    await expect(resume).toBeVisible();
-    await expect(authorLink).toBeFocused();
-    await expect(rail).not.toHaveClass(/moving/);
-  }
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect
-    .poll(() => track.evaluate((el) => el.getAnimations().length))
-    .toBe(0);
-  await expect(rail.locator('ul.copy')).toHaveCount(0);
-  await expect(rail).toHaveCSS('overflow-x', 'auto');
 });
 
-test('reduced-motion users can deliberately enable author animation', async ({
+test('author strip autoplays with reduced motion and can be stopped by keyboard', async ({
   page,
+  isMobile,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
@@ -209,11 +181,6 @@ test('reduced-motion users can deliberately enable author animation', async ({
     expect(await track.evaluate((el) => el.getAnimations().length)).toBe(0);
     return;
   }
-  const start = page.getByRole('button', { name: 'Start author animation' });
-  await expect(start).toBeVisible();
-  await expect(rail).not.toHaveClass(/moving/);
-  expect(await track.evaluate((el) => el.getAnimations().length)).toBe(0);
-  await start.click();
   await expect(rail).toHaveClass(/moving/);
   await expect
     .poll(() => track.evaluate((el) => el.getAnimations().length))
@@ -227,17 +194,18 @@ test('reduced-motion users can deliberately enable author animation', async ({
       () => matchMedia('(prefers-reduced-motion: reduce)').matches,
     ),
   ).toBe(true);
-  await page.reload();
-  await expect(rail).toHaveClass(/moving/);
-  await page.getByRole('button', { name: 'Pause author animation' }).click();
-  await expect(
-    page.getByRole('button', { name: 'Resume author animation' }),
-  ).toBeVisible();
-  await expect(rail).not.toHaveClass(/moving/);
-  await expect
-    .poll(() => track.evaluate((el) => el.getAnimations().length))
-    .toBe(0);
-  await page.reload();
-  await expect(start).toBeVisible();
-  await expect(rail).not.toHaveClass(/moving/);
+  if (!isMobile) {
+    await page.keyboard.press('Tab');
+    await rail.focus();
+    await expect(rail).toBeFocused();
+    await expect(rail).not.toHaveClass(/moving/);
+    await page.keyboard.press('Space');
+    await page.locator('.brand').first().focus();
+    await expect(rail).not.toHaveClass(/moving/);
+    await expect(rail).not.toHaveClass(/show-scrollbar/);
+    await rail.focus();
+    await page.keyboard.press('Space');
+    await page.locator('.brand').first().focus();
+    await expect(rail).toHaveClass(/moving/);
+  }
 });

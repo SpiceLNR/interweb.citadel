@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { Pause, Play } from '@lucide/svelte';
-  import { tick, untrack } from 'svelte';
+  import { tick } from 'svelte';
   import { route } from '../i18n/paths.ts';
   import { ui } from '../i18n/ui.ts';
   import type { Locale } from '../types/locale.ts';
@@ -11,10 +10,11 @@
   const speed = 34;
   let paused = $state(false);
   let hovered = $state(false);
-  let reducedMotion = $state(false);
-  let motionOptIn = $state(false);
-  const motionKey = 'citadel-author-motion';
-  const motionAllowed = $derived(!reducedMotion || motionOptIn);
+  let focused = $state(false);
+  let touchMode = $state(false);
+  let locked = $state(false);
+  let pointerHeld = false;
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
   let track = $state<HTMLDivElement>();
   let animation: Animation | undefined;
   let phase = 0;
@@ -56,40 +56,12 @@
     return () => observer.disconnect();
   });
 
-  function rememberMotion(enabled: boolean) {
-    motionOptIn = enabled;
-    try {
-      if (enabled) sessionStorage.setItem(motionKey, 'on');
-      else sessionStorage.removeItem(motionKey);
-    } catch {
-      // Animation remains controllable if browser storage is unavailable.
-    }
-  }
-
-  $effect(() => {
-    const media = matchMedia('(prefers-reduced-motion: reduce)');
-    reducedMotion = media.matches;
-    try {
-      motionOptIn = media.matches && sessionStorage.getItem(motionKey) === 'on';
-    } catch {
-      motionOptIn = false;
-    }
-    const update = () => {
-      reducedMotion = media.matches;
-      // A new operating-system preference takes precedence over an old opt-in.
-      if (media.matches) {
-        rememberMotion(false);
-        if (viewport) viewport.scrollLeft = 0;
-      }
-    };
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  });
+  $effect(() => () => clearTimeout(idleTimer));
 
   $effect(() => {
     const element = track;
     const width = groupWidth;
-    if (!element || !overflow || paused || !motionAllowed || width <= 0) return;
+    if (!element || !overflow || paused || width <= 0) return;
     const next = element.animate(
       [
         { transform: 'translateX(0)' },
@@ -103,7 +75,6 @@
     );
     animation = next;
     next.currentTime = (wrap(phase, width) / speed) * 1000;
-    if (untrack(() => hovered)) next.pause();
     return () => {
       if (animation === next) {
         phase = animationOffset(next, width);
@@ -113,68 +84,120 @@
     };
   });
 
-  $effect(() => {
-    const hold = hovered;
-    if (animation) {
-      if (hold) animation.pause();
-      else animation.play();
-    }
-  });
-
   function enterManual() {
-    if (!viewport || !overflow || paused || !motionAllowed) return;
+    if (!viewport || !overflow || paused) return;
     if (animation) {
       phase = animationOffset(animation, groupWidth);
       animation.cancel();
       animation = undefined;
     }
-    // Both copies remain present, so pausing near the seam does not jump.
     viewport.scrollLeft = phase;
     paused = true;
   }
 
-  function resume() {
-    if (!viewport) return;
-    if (reducedMotion) rememberMotion(true);
+  $effect(() => {
+    if (overflow && (hovered || focused || touchMode || locked) && !paused) {
+      enterManual();
+    }
+  });
+
+  function resumeIfIdle() {
+    if (
+      !viewport ||
+      !paused ||
+      hovered ||
+      focused ||
+      touchMode ||
+      locked ||
+      pointerHeld
+    )
+      return;
     phase = wrap(viewport.scrollLeft, groupWidth);
     viewport.scrollLeft = 0;
     paused = false;
   }
 
-  function togglePlayback() {
-    if (paused || !motionAllowed) resume();
-    else {
-      enterManual();
-      if (reducedMotion) {
-        // Keep the clone for a seamless manual pause, but do not auto-play after reload.
-        try {
-          sessionStorage.removeItem(motionKey);
-        } catch {
-          // The current pause still works without browser storage.
-        }
-      }
-    }
+  function pointerEnter(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    hovered = true;
+    enterManual();
+  }
+
+  function pointerLeave(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    hovered = false;
+    resumeIfIdle();
   }
 
   function pointerDown(event: PointerEvent) {
-    if (event.pointerType === 'touch' || event.pointerType === 'pen')
+    if (!overflow) return;
+    pointerHeld = true;
+    if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+      clearTimeout(idleTimer);
+      touchMode = true;
       enterManual();
+    }
+  }
+
+  function releasePointer() {
+    if (!pointerHeld) return;
+    pointerHeld = false;
+    if (touchMode) scheduleResume();
+    else resumeIfIdle();
+  }
+
+  function scheduleResume() {
+    if (!touchMode || pointerHeld) return;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      touchMode = false;
+      resumeIfIdle();
+    }, 1500);
   }
 
   function wheel(event: WheelEvent) {
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey)
-      enterManual();
+    if (
+      !overflow ||
+      (!event.shiftKey && Math.abs(event.deltaX) <= Math.abs(event.deltaY))
+    )
+      return;
+    if (!hovered && !focused) touchMode = true;
+    enterManual();
+    scheduleResume();
   }
 
   async function focusIn(event: FocusEvent) {
     const target = event.target;
     if (!(target instanceof HTMLElement) || !target.matches(':focus-visible'))
       return;
+    focused = true;
     enterManual();
     await tick();
-    target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (target !== viewport)
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+  function focusOut(event: FocusEvent) {
+    if (
+      event.relatedTarget instanceof Node &&
+      viewport?.contains(event.relatedTarget)
+    )
+      return;
+    focused = false;
+    resumeIfIdle();
+  }
+
+  function keyDown(event: KeyboardEvent) {
+    if (!overflow || event.target !== viewport || event.code !== 'Space')
+      return;
+    event.preventDefault();
+    locked = !locked;
+    if (locked) enterManual();
+    else resumeIfIdle();
   }
 </script>
+
+<svelte:window onpointerup={releasePointer} onpointercancel={releasePointer} />
 
 {#snippet cards(copy: boolean)}
   {#each authors as author (author.id)}
@@ -233,59 +256,36 @@
     <h2 id="support-heading">{ui(l, 'support_authors')}</h2>
     <p>{ui(l, 'support_intro')}</p>
   </div>
+  <span id="author-scroll-hint" hidden>{ui(l, 'author_scroll_hint')}</span>
   <div class="author-list">
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (The scrollable region needs keyboard focus and controls.) -->
     <div
       class="author-viewport"
       id="author-cards"
       role="region"
       aria-labelledby="support-heading"
       bind:this={viewport}
-      class:moving={overflow && !paused && motionAllowed}
-      onpointerenter={(event) => {
-        if (event.pointerType === 'mouse') hovered = true;
-      }}
-      onpointerleave={(event) => {
-        if (event.pointerType === 'mouse') hovered = false;
-      }}
+      aria-describedby={overflow ? 'author-scroll-hint' : undefined}
+      aria-keyshortcuts={overflow ? 'Space' : undefined}
+      tabindex={overflow ? 0 : undefined}
+      class:moving={overflow && !paused}
+      class:show-scrollbar={overflow && (hovered || focused || touchMode)}
+      onpointerenter={pointerEnter}
+      onpointerleave={pointerLeave}
       onpointerdown={pointerDown}
       onwheel={wheel}
+      onscroll={scheduleResume}
       onfocusin={focusIn}
+      onfocusout={focusOut}
+      onkeydown={keyDown}
     >
       <div class="author-track" bind:this={track}>
         <ul bind:this={group}>{@render cards(false)}</ul>
-        {#if overflow && motionAllowed}<ul class="copy" aria-hidden="true">
+        {#if overflow}<ul class="copy" aria-hidden="true">
             {@render cards(true)}
           </ul>{/if}
       </div>
     </div>
-    {#if overflow}
-      <button
-        class="btn ghost author-playback"
-        type="button"
-        aria-label={ui(
-          l,
-          !motionAllowed
-            ? 'start_authors'
-            : paused
-              ? 'resume_authors'
-              : 'pause_authors',
-        )}
-        title={ui(
-          l,
-          !motionAllowed
-            ? 'start_authors'
-            : paused
-              ? 'resume_authors'
-              : 'pause_authors',
-        )}
-        aria-controls="author-cards"
-        onclick={togglePlayback}
-      >
-        {#if paused || !motionAllowed}<Play size={15} />{:else}<Pause
-            size={15}
-          />{/if}
-      </button>
-    {/if}
   </div>
 </section>
 
@@ -316,10 +316,26 @@
     flex: 1;
     overflow-x: auto;
     scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
     container: author-rail / inline-size;
   }
+  .author-viewport.show-scrollbar {
+    scrollbar-color: #82708e #211a2b;
+  }
+  .author-viewport::-webkit-scrollbar {
+    height: 6px;
+  }
+  .author-viewport::-webkit-scrollbar-thumb,
+  .author-viewport::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .author-viewport.show-scrollbar::-webkit-scrollbar-thumb {
+    background: #82708e;
+  }
+  .author-viewport.show-scrollbar::-webkit-scrollbar-track {
+    background: #211a2b;
+  }
   .author-viewport.moving {
-    scrollbar-width: none;
     mask-image: linear-gradient(
       to right,
       transparent,
@@ -379,9 +395,6 @@
   }
   .btn:disabled {
     opacity: 0.44;
-  }
-  .author-playback {
-    flex: none;
   }
   @media (max-width: 650px) {
     .author-support {
