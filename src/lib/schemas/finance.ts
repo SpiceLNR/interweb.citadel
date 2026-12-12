@@ -55,6 +55,8 @@ export const finance = z
         (g.reported && g.reported < g.created)
       )
         issue('Invalid goal dates');
+      if (g.boostyReceivedMinor !== undefined && !g.reported)
+        issue('Boosty progress must have a report date');
       if (g.relatedGoalIds.some((x) => x === g.id || !gs.has(x)))
         issue('Unresolved related goal');
     }
@@ -92,11 +94,42 @@ export function ledger(data: Finance, goalId: string) {
   return {
     rows,
     known: Boolean(
-      g.reported || rows.some((r) => r.verification === 'confirmed'),
+      rows.some((r) => r.verification === 'confirmed') ||
+      (g.reported && g.boostyReceivedMinor === undefined),
     ),
     receipts,
     expenses,
     balance: receipts - expenses,
     remaining: Math.max(0, g.targetMinor - receipts),
   };
+}
+
+/** Progress and the separately published ledger describe different sources.
+ * Never add Boosty totals to individual operations, which may overlap. */
+export function goalProgress(data: Finance, goalId: string) {
+  const g = data.goals.find((x) => x.id === goalId);
+  if (!g) return;
+  const report = ledger(data, goalId)!;
+  const receipts = report.rows.filter(
+    (r) => r.type === 'receipt' && r.verification === 'confirmed',
+  );
+  const base = { target: g.targetMinor, currency: g.currency };
+  if (g.boostyReceivedMinor !== undefined)
+    return {
+      ...base,
+      received: g.boostyReceivedMinor,
+      source: 'boosty' as const,
+      asOf: g.reported,
+    };
+  if (receipts.length || g.reported)
+    return {
+      ...base,
+      received: report.receipts,
+      source: 'ledger' as const,
+      asOf: [g.reported, ...receipts.map((r) => r.date)]
+        .filter(Boolean)
+        .sort()
+        .at(-1),
+    };
+  return base;
 }

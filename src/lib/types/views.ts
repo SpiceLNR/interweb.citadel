@@ -4,6 +4,13 @@ export type Section =
   'chronicle' | 'projects' | 'network' | 'archives' | 'treasury' | 'directions';
 export type Facet =
   'direction' | 'project' | 'author' | 'tag' | 'platform' | 'kind' | 'year';
+export type Funding = {
+  target: number;
+  currency: string;
+  received?: number;
+  source?: 'boosty' | 'ledger';
+  asOf?: string;
+};
 export type Card = {
   id: string;
   path: string;
@@ -17,7 +24,7 @@ export type Card = {
   image?: { src: string; alt: string };
   avatar?: string;
   supportUrl?: string;
-  funding?: { received: number; target: number; currency: string };
+  funding?: Funding;
   searchText?: string;
   projectTitles?: string[];
   facets: Partial<Record<Facet, string[]>>;

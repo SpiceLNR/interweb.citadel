@@ -28,12 +28,12 @@ function minorUnits(amount) {
  * @param {string} today
  */
 export function syncBoosty(finance, html, today) {
+  const goal = finance.goals.find((g) => g.id === 'boosty-841972');
+  if (!goal || goal.closed) return false;
   const state = html.match(
     /<script\b[^>]*\bid=["']initial-state["'][^>]*>([\s\S]*?)<\/script>/i,
   );
   if (!state) throw new Error('Boosty public data unavailable');
-  const goal = finance.goals.find((g) => g.id === 'boosty-841972');
-  if (!goal || goal.closed) return;
   const targets = z
     .array(z.looseObject({ id: z.number() }))
     .parse(JSON.parse(state[1]).target.targets.data);
@@ -55,6 +55,7 @@ export function syncBoosty(finance, html, today) {
   goal.targetMinor = total;
   goal.boostyReceivedMinor = received;
   goal.reported = today;
+  return true;
 }
 
 if (
@@ -62,7 +63,12 @@ if (
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   const file = 'content/public/finance.json';
+  /** @type {Parameters<typeof syncBoosty>[0]} */
   const finance = JSON.parse(await readFile(file, 'utf8'));
+  if (!finance.goals.some((g) => g.id === 'boosty-841972' && !g.closed)) {
+    console.log('No active Boosty integration; no network request needed.');
+    process.exit(0);
+  }
   const html = execFileSync(
     'curl',
     [

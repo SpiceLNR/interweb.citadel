@@ -8,7 +8,7 @@
   import Rows from '../components/Rows.svelte';
   let { l, g }: { l: Locale; g: NonNullable<ReturnType<typeof goalDetail>> } =
     $props();
-  const totals = ['receipts', 'expenses', 'balance', 'remaining'] as const;
+  const totals = ['receipts', 'expenses', 'ledger_balance'] as const;
 </script>
 
 <svelte:head><title>{g.title} · {ui(l, 'treasury')}</title></svelte:head>
@@ -26,23 +26,23 @@
     {#if g.closed}
       · {ui(l, 'closed')} {date(g.closed, l)}{/if}
   </p>
-  {#if g.report.known}<FundingProgress
-      {l}
-      received={g.received}
-      target={g.target}
-      currency={g.currency}
-    />{:else}<h2>{ui(l, 'target')} · {amount(g.target, g.currency, l)}</h2>
-    <p>{ui(l, 'no_finance')}</p>{/if}
-  {#if g.reported}<p>{ui(l, 'as_of')} · {date(g.reported, l)}</p>{/if}
+  <FundingProgress {l} {...g.progress} showRemaining />
   {#each g.links as a}<a class="btn ghost" href={a.url}>
       {a.label}
     </a>{/each}
   {#if g.report.rows.length}<details class="sub">
       <summary>{ui(l, 'use_of_funds')}</summary>
+      <p class="ledger-note">{ui(l, 'ledger_separate')}</p>
       {#if g.report.known}<dl class="money">
           {#each totals as k}<div>
               <dt>{ui(l, k)}</dt>
-              <dd>{amount(g.report[k], g.currency, l)}</dd>
+              <dd>
+                {amount(
+                  k === 'ledger_balance' ? g.report.balance : g.report[k],
+                  g.currency,
+                  l,
+                )}
+              </dd>
             </div>{/each}
         </dl>{/if}
       {#if g.report.rows.length}<section class="sub">

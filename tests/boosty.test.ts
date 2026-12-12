@@ -45,3 +45,12 @@ it('leaves the snapshot intact on invalid, missing, closed or mismatched targets
     expect(copy).toEqual(finance);
   }
 });
+
+it('skips closed or removed goals without requiring a live page', () => {
+  const closed = {
+    ...finance,
+    goals: finance.goals.map((g) => ({ ...g, closed: '2099-01-01' })),
+  };
+  expect(syncBoosty(closed, '', '2099-01-02')).toBe(false);
+  expect(syncBoosty({ goals: [] }, '', '2099-01-02')).toBe(false);
+});
