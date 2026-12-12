@@ -4,6 +4,9 @@
   import '@fontsource/cormorant-garamond/latin-500.css';
   import '@fontsource/cormorant-garamond/cyrillic-500.css';
   import '@fontsource/pt-serif/cyrillic-400.css';
+  // Currency glyphs (₽, ₴) are in the extended subset, not the basic ones.
+  import '@fontsource/source-sans-3/latin-ext-400.css';
+  import '@fontsource/source-sans-3/latin-ext-600.css';
   import '@fontsource/source-sans-3/latin-400.css';
   import '@fontsource/source-sans-3/latin-600.css';
   import '@fontsource/source-sans-3/cyrillic-400.css';
