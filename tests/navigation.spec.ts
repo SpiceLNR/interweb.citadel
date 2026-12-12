@@ -95,7 +95,8 @@ test('navigation, archive text search and treasury', async ({
       .toBeLessThan(start - 2);
     await page.getByRole('button', { name: 'Pause author animation' }).click();
     await expect(authorStrip).not.toHaveClass(/moving/);
-    await expect(authorStrip.locator('ul.copy')).toHaveCount(0);
+    await expect(authorStrip.locator('ul.copy')).toHaveCount(1);
+    await expect(authorStrip).toHaveCSS('overflow-x', 'auto');
     await page.getByRole('button', { name: 'Resume author animation' }).click();
     await expect(authorStrip).toHaveClass(/moving/);
     await page.emulateMedia({ reducedMotion: 'reduce' });

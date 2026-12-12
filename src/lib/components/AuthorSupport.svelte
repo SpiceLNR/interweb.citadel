@@ -1,12 +1,20 @@
 <script lang="ts">
   import { Pause, Play } from '@lucide/svelte';
+  import { tick, untrack } from 'svelte';
   import { route } from '../i18n/paths.ts';
   import { ui } from '../i18n/ui.ts';
   import type { Locale } from '../types/locale.ts';
   import type { Card } from '../types/views.ts';
 
   let { authors, l }: { authors: Card[]; l: Locale } = $props();
+  // The animation moves at a fixed number of CSS pixels per second.
+  const speed = 34;
   let paused = $state(false);
+  let hovered = $state(false);
+  let reducedMotion = $state(false);
+  let track = $state<HTMLDivElement>();
+  let animation: Animation | undefined;
+  let phase = 0;
   let viewport = $state<HTMLDivElement>();
   let group = $state<HTMLUListElement>();
   let groupWidth = $state(0);
@@ -17,17 +25,117 @@
       ? samples.slice(0, Math.max(0, 7 - authors.length))
       : [],
   );
+  const wrap = (offset: number, width: number) =>
+    width > 0 ? ((offset % width) + width) % width : 0;
+
+  function animationOffset(active: Animation, width: number) {
+    const elapsed = active.currentTime;
+    return wrap(
+      typeof elapsed === 'number' ? (elapsed / 1000) * speed : phase,
+      width,
+    );
+  }
+
   $effect(() => {
-    if (!viewport || !group) return;
-    const observer = new ResizeObserver(() => {
-      if (!viewport || !group) return;
-      groupWidth = group.offsetWidth;
-      overflow = groupWidth > viewport.clientWidth + 1;
-    });
-    observer.observe(viewport);
-    observer.observe(group);
+    const view = viewport;
+    const list = group;
+    const count = authors.length + demoNames.length;
+    if (!view || !list) return;
+    const measure = () => {
+      groupWidth = list.getBoundingClientRect().width;
+      // A single card must stay still even when its trailing gap overflows.
+      overflow = count > 1 && groupWidth > view.clientWidth + 1;
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(view);
+    observer.observe(list);
     return () => observer.disconnect();
   });
+
+  $effect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      reducedMotion = media.matches;
+      if (media.matches && viewport) viewport.scrollLeft = 0;
+    };
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  });
+
+  $effect(() => {
+    const element = track;
+    const width = groupWidth;
+    if (!element || !overflow || paused || reducedMotion || width <= 0) return;
+    const next = element.animate(
+      [
+        { transform: 'translateX(0)' },
+        { transform: `translateX(-${width}px)` },
+      ],
+      {
+        duration: (width / speed) * 1000,
+        iterations: Infinity,
+        easing: 'linear',
+      },
+    );
+    animation = next;
+    next.currentTime = (wrap(phase, width) / speed) * 1000;
+    if (untrack(() => hovered)) next.pause();
+    return () => {
+      if (animation === next) {
+        phase = animationOffset(next, width);
+        next.cancel();
+        animation = undefined;
+      }
+    };
+  });
+
+  $effect(() => {
+    const hold = hovered;
+    if (animation) {
+      if (hold) animation.pause();
+      else animation.play();
+    }
+  });
+
+  function enterManual() {
+    if (!viewport || !overflow || paused || reducedMotion) return;
+    if (animation) {
+      phase = animationOffset(animation, groupWidth);
+      animation.cancel();
+      animation = undefined;
+    }
+    // Both copies remain present, so pausing near the seam does not jump.
+    viewport.scrollLeft = phase;
+    paused = true;
+  }
+
+  function resume() {
+    if (!viewport) return;
+    phase = wrap(viewport.scrollLeft, groupWidth);
+    viewport.scrollLeft = 0;
+    paused = false;
+  }
+
+  function pointerDown(event: PointerEvent) {
+    if (event.pointerType === 'touch' || event.pointerType === 'pen')
+      enterManual();
+  }
+
+  function wheel(event: WheelEvent) {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey)
+      enterManual();
+  }
+
+  async function focusIn(event: FocusEvent) {
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.matches(':focus-visible'))
+      return;
+    enterManual();
+    await tick();
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
 </script>
 
 {#snippet cards(copy: boolean)}
@@ -91,27 +199,35 @@
     <div
       class="author-viewport"
       id="author-cards"
+      role="region"
+      aria-labelledby="support-heading"
       bind:this={viewport}
-      class:moving={overflow && !paused}
+      class:moving={overflow && !paused && !reducedMotion}
+      onpointerenter={(event) => {
+        if (event.pointerType === 'mouse') hovered = true;
+      }}
+      onpointerleave={(event) => {
+        if (event.pointerType === 'mouse') hovered = false;
+      }}
+      onpointerdown={pointerDown}
+      onwheel={wheel}
+      onfocusin={focusIn}
     >
-      <div
-        class="author-track"
-        style:--duration={Math.max(20, groupWidth / 34) + 's'}
-      >
+      <div class="author-track" bind:this={track}>
         <ul bind:this={group}>{@render cards(false)}</ul>
-        {#if overflow && !paused}<ul class="copy" aria-hidden="true">
+        {#if overflow && !reducedMotion}<ul class="copy" aria-hidden="true">
             {@render cards(true)}
           </ul>{/if}
       </div>
     </div>
-    {#if overflow}
+    {#if overflow && !reducedMotion}
       <button
         class="btn ghost author-playback"
         type="button"
         aria-label={ui(l, paused ? 'resume_authors' : 'pause_authors')}
         title={ui(l, paused ? 'resume_authors' : 'pause_authors')}
         aria-controls="author-cards"
-        onclick={() => (paused = !paused)}
+        onclick={() => (paused ? resume() : enterManual())}
       >
         {#if paused}<Play size={15} />{:else}<Pause size={15} />{/if}
       </button>
@@ -149,7 +265,7 @@
     container: author-rail / inline-size;
   }
   .author-viewport.moving {
-    overflow: clip;
+    scrollbar-width: none;
     mask-image: linear-gradient(
       to right,
       transparent,
@@ -163,15 +279,7 @@
     width: max-content;
   }
   .moving .author-track {
-    animation: drift var(--duration, 35s) linear infinite;
-  }
-  @keyframes drift {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  .moving:hover .author-track {
-    animation-play-state: paused;
+    will-change: transform;
   }
   ul {
     display: flex;
@@ -220,16 +328,6 @@
   }
   .author-playback {
     flex: none;
-  }
-  .moving:has(:focus-visible) {
-    overflow-x: auto;
-    mask-image: none;
-  }
-  .moving:has(:focus-visible) .author-track {
-    animation: none;
-  }
-  .moving:has(:focus-visible) .copy {
-    display: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .author-viewport.moving {

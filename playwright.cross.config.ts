@@ -3,7 +3,11 @@ import config from './playwright.config';
 
 export default defineConfig({
   ...config,
-  testMatch: ['**/directions.spec.ts', '**/reflow.spec.ts'],
+  testMatch: [
+    '**/directions.spec.ts',
+    '**/reflow.spec.ts',
+    '**/authors.spec.ts',
+  ],
   projects: [
     {
       name: 'firefox-narrow',

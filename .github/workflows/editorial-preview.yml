@@ -35,6 +35,7 @@ jobs:
         run: |
           pnpm build
           pnpm test:e2e
+          pnpm test:cross tests/authors.spec.ts
       - name: Install pinned visual comparison browser
         run: npm ci --prefix tests/visual-runtime --ignore-scripts --no-audit --no-fund
       - name: Compare approved design
