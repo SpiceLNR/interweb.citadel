@@ -189,3 +189,55 @@ test('author strip pauses, scrolls and resumes from the current position', async
   await expect(rail.locator('ul.copy')).toHaveCount(0);
   await expect(rail).toHaveCSS('overflow-x', 'auto');
 });
+
+test('reduced-motion users can deliberately enable author animation', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+  const rail = page.locator('#author-cards');
+  const track = rail.locator('.author-track');
+  if (
+    !(await rail.evaluate(
+      (el) =>
+        el.querySelector('ul')!.children.length > 1 &&
+        el.querySelector('ul')!.scrollWidth > el.clientWidth,
+    ))
+  ) {
+    await expect(rail).not.toHaveClass(/moving/);
+    expect(await track.evaluate((el) => el.getAnimations().length)).toBe(0);
+    return;
+  }
+  const start = page.getByRole('button', { name: 'Start author animation' });
+  await expect(start).toBeVisible();
+  await expect(rail).not.toHaveClass(/moving/);
+  expect(await track.evaluate((el) => el.getAnimations().length)).toBe(0);
+  await start.click();
+  await expect(rail).toHaveClass(/moving/);
+  await expect
+    .poll(() => track.evaluate((el) => el.getAnimations().length))
+    .toBe(1);
+  const before = await track.evaluate((el) => el.getBoundingClientRect().left);
+  await expect
+    .poll(() => track.evaluate((el) => el.getBoundingClientRect().left))
+    .toBeLessThan(before - 2);
+  expect(
+    await page.evaluate(
+      () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+    ),
+  ).toBe(true);
+  await page.reload();
+  await expect(rail).toHaveClass(/moving/);
+  await page.getByRole('button', { name: 'Pause author animation' }).click();
+  await expect(
+    page.getByRole('button', { name: 'Resume author animation' }),
+  ).toBeVisible();
+  await expect(rail).not.toHaveClass(/moving/);
+  await expect
+    .poll(() => track.evaluate((el) => el.getAnimations().length))
+    .toBe(0);
+  await page.reload();
+  await expect(start).toBeVisible();
+  await expect(rail).not.toHaveClass(/moving/);
+});

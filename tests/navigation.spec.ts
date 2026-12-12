@@ -103,7 +103,9 @@ test('navigation, archive text search and treasury', async ({
     await expect(track).toHaveCSS('animation-name', 'none');
     await expect(authorStrip).toHaveCSS('overflow-x', 'auto');
     await expect(authorStrip.locator('ul.copy')).toBeHidden();
-    await expect(page.locator('.author-playback')).toBeHidden();
+    await expect(
+      page.getByRole('button', { name: 'Start author animation' }),
+    ).toBeVisible();
   } else {
     await expect(authorStrip).not.toHaveClass(/moving/);
     await expect(page.locator('.author-playback')).toHaveCount(0);

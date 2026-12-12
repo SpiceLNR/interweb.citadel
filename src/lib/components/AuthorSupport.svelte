@@ -12,6 +12,9 @@
   let paused = $state(false);
   let hovered = $state(false);
   let reducedMotion = $state(false);
+  let motionOptIn = $state(false);
+  const motionKey = 'citadel-author-motion';
+  const motionAllowed = $derived(!reducedMotion || motionOptIn);
   let track = $state<HTMLDivElement>();
   let animation: Animation | undefined;
   let phase = 0;
@@ -53,13 +56,32 @@
     return () => observer.disconnect();
   });
 
+  function rememberMotion(enabled: boolean) {
+    motionOptIn = enabled;
+    try {
+      if (enabled) sessionStorage.setItem(motionKey, 'on');
+      else sessionStorage.removeItem(motionKey);
+    } catch {
+      // Animation remains controllable if browser storage is unavailable.
+    }
+  }
+
   $effect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion = media.matches;
+    try {
+      motionOptIn = media.matches && sessionStorage.getItem(motionKey) === 'on';
+    } catch {
+      motionOptIn = false;
+    }
     const update = () => {
       reducedMotion = media.matches;
-      if (media.matches && viewport) viewport.scrollLeft = 0;
+      // A new operating-system preference takes precedence over an old opt-in.
+      if (media.matches) {
+        rememberMotion(false);
+        if (viewport) viewport.scrollLeft = 0;
+      }
     };
-    update();
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   });
@@ -67,7 +89,7 @@
   $effect(() => {
     const element = track;
     const width = groupWidth;
-    if (!element || !overflow || paused || reducedMotion || width <= 0) return;
+    if (!element || !overflow || paused || !motionAllowed || width <= 0) return;
     const next = element.animate(
       [
         { transform: 'translateX(0)' },
@@ -100,7 +122,7 @@
   });
 
   function enterManual() {
-    if (!viewport || !overflow || paused || reducedMotion) return;
+    if (!viewport || !overflow || paused || !motionAllowed) return;
     if (animation) {
       phase = animationOffset(animation, groupWidth);
       animation.cancel();
@@ -113,9 +135,25 @@
 
   function resume() {
     if (!viewport) return;
+    if (reducedMotion) rememberMotion(true);
     phase = wrap(viewport.scrollLeft, groupWidth);
     viewport.scrollLeft = 0;
     paused = false;
+  }
+
+  function togglePlayback() {
+    if (paused || !motionAllowed) resume();
+    else {
+      enterManual();
+      if (reducedMotion) {
+        // Keep the clone for a seamless manual pause, but do not auto-play after reload.
+        try {
+          sessionStorage.removeItem(motionKey);
+        } catch {
+          // The current pause still works without browser storage.
+        }
+      }
+    }
   }
 
   function pointerDown(event: PointerEvent) {
@@ -202,7 +240,7 @@
       role="region"
       aria-labelledby="support-heading"
       bind:this={viewport}
-      class:moving={overflow && !paused && !reducedMotion}
+      class:moving={overflow && !paused && motionAllowed}
       onpointerenter={(event) => {
         if (event.pointerType === 'mouse') hovered = true;
       }}
@@ -215,21 +253,37 @@
     >
       <div class="author-track" bind:this={track}>
         <ul bind:this={group}>{@render cards(false)}</ul>
-        {#if overflow && !reducedMotion}<ul class="copy" aria-hidden="true">
+        {#if overflow && motionAllowed}<ul class="copy" aria-hidden="true">
             {@render cards(true)}
           </ul>{/if}
       </div>
     </div>
-    {#if overflow && !reducedMotion}
+    {#if overflow}
       <button
         class="btn ghost author-playback"
         type="button"
-        aria-label={ui(l, paused ? 'resume_authors' : 'pause_authors')}
-        title={ui(l, paused ? 'resume_authors' : 'pause_authors')}
+        aria-label={ui(
+          l,
+          !motionAllowed
+            ? 'start_authors'
+            : paused
+              ? 'resume_authors'
+              : 'pause_authors',
+        )}
+        title={ui(
+          l,
+          !motionAllowed
+            ? 'start_authors'
+            : paused
+              ? 'resume_authors'
+              : 'pause_authors',
+        )}
         aria-controls="author-cards"
-        onclick={() => (paused ? resume() : enterManual())}
+        onclick={togglePlayback}
       >
-        {#if paused}<Play size={15} />{:else}<Pause size={15} />{/if}
+        {#if paused || !motionAllowed}<Play size={15} />{:else}<Pause
+            size={15}
+          />{/if}
       </button>
     {/if}
   </div>
@@ -328,19 +382,6 @@
   }
   .author-playback {
     flex: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .author-viewport.moving {
-      overflow-x: auto;
-      mask-image: none;
-    }
-    .moving .author-track {
-      animation: none;
-    }
-    .copy,
-    .author-playback {
-      display: none;
-    }
   }
   @media (max-width: 650px) {
     .author-support {
