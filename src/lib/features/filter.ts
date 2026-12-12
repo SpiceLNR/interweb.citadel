@@ -7,6 +7,7 @@ const facets: Facet[] = [
   'kind',
   'tag',
   'year',
+  'role',
 ];
 export function filtered(items: Card[], p: URLSearchParams) {
   const q = p.get('q')?.trim().toLocaleLowerCase() || '';

@@ -25,6 +25,9 @@
         >
           {r.title}
         </strong>
+        {#if r.relation?.length}<small class="relationship">
+            {r.relation.join(' · ')}
+          </small>{/if}
         {#if r.funding}<FundingProgress {l} {...r.funding} />{/if}
       </div>
       <span class="end">
@@ -36,6 +39,9 @@
 </div>
 
 <style>
+  .relationship {
+    margin-top: 3px;
+  }
   .project-thumb {
     flex: none;
     object-fit: cover;

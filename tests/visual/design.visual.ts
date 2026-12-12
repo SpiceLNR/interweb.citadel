@@ -11,6 +11,7 @@ const cases = [
       ['chronicle/', 'chronicle'],
       ['projects/', 'projects'],
       ['projects/soundbimba/', 'project'],
+      ['network/', 'community'],
       ['network/people/spicelnr/', 'profile'],
       ['treasury/', 'treasury'],
       ['treasury/boosty-841972/', 'fundraiser'],

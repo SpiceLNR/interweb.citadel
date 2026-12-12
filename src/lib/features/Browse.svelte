@@ -46,6 +46,7 @@
           'platform',
           'tag',
           'year',
+          'role',
           'q',
           'from',
           'to',
@@ -89,7 +90,10 @@
         bind:this={input}
         value={params.get('q') || ''}
         aria-label={ui(l, 'search')}
-        placeholder={ui(l, 'search_hint')}
+        placeholder={ui(
+          l,
+          model.section === 'network' ? 'network_search_hint' : 'search_hint',
+        )}
         oninput={(e) => change('q', e.currentTarget.value)}
       />
     </label>{#if fields.length || model.section === 'chronicle'}<button
@@ -167,7 +171,7 @@
       </section>{/each}{:else if model.section === 'network'}<div
       class="card-grid"
     >
-      {#each items as p}<a class="person" href={route(l, p.path)}>
+      {#each items as p}<a class="person plate-frame" href={route(l, p.path)}>
           {#if p.avatar}<img
               class="avatar"
               src={p.avatar}
@@ -178,10 +182,36 @@
             {p.badge}
             {#if p.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
           </small>
-          <h2>{p.title}</h2>
-          <p>{p.summary}</p>
+          <h2 lang={p.lang}>{p.title}</h2>
+          <p lang={p.lang}>{p.summary}</p>
+          {#if p.directionLabels?.length}<div class="person-directions">
+              {#each p.directionLabels as d}<span
+                  class={'direction-chip ' + d.id}
+                >
+                  {d.title}
+                </span>{/each}
+            </div>{/if}
         </a>{/each}
     </div>{:else}<div class="card-grid">
       {#each items as item}<Story {l} {item} />{/each}
-    </div>{/if}<Platforms {l} items={model.platforms} />
+    </div>{/if}<Platforms
+    {l}
+    items={model.platforms}
+    heading={model.section === 'network' ? 'official_channels' : 'platforms'}
+  />
 </div>
+
+<style>
+  .person-directions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .direction-chip {
+    color: var(--accent, var(--lav));
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    font-size: 0.8rem;
+  }
+</style>

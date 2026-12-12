@@ -97,6 +97,9 @@
       class:plate-frame={isPublication}
       class:publication-body={isPublication}
     >
+      {#if model.section === 'network' && model.body.length}<h2>
+          {ui(l, 'biography')}
+        </h2>{/if}
       {#each model.body as p}<p class="bodycopy" lang={item.lang}>
           {p}
         </p>{/each}{#each model.media as m}{#if !m.embed}<img
@@ -128,11 +131,19 @@
           <h2>{ui(l, g.title)}</h2>
           <Rows {l} items={g.items} />
         </section>{/each}{#if model.links.length}<section class="sub">
-          <h2>{ui(l, 'sources')}</h2>
+          <h2>
+            {ui(l, model.section === 'network' ? 'personal_links' : 'sources')}
+          </h2>
           {#each model.links as a}<p>
               <a href={a.url} class="text-link">{a.label}</a>
             </p>{/each}
-        </section>{/if}<Platforms {l} items={model.platforms} />
+        </section>{/if}<Platforms
+        {l}
+        items={model.platforms}
+        heading={model.section === 'network'
+          ? 'personal_platforms'
+          : 'platforms'}
+      />
     </article>
     <aside>
       {#each model.groups.filter((g) => !primary.includes(g.title) && g.items.length && !(isPublication && g.title === 'projects')) as g}<section>

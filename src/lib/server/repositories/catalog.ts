@@ -6,6 +6,7 @@ import type { Card, Detail, Facet, List, Section } from '../../types/views.ts';
 import { label, translated } from '../../i18n/content.ts';
 import { asset } from '../../i18n/paths.ts';
 import { ui } from '../../i18n/ui.ts';
+import { memberRole, projectRoles } from '../../features/community.ts';
 type Entity = Catalog[
   'projects' | 'people' | 'events' | 'publications'][number];
 export function repositories(l: Locale) {
@@ -108,28 +109,31 @@ export function repositories(l: Locale) {
   const evt = (x: Catalog['events'][number]) =>
     basic(x, '/archives/events/', ui(l, 'event'));
   const person = (x: Catalog['people'][number]) => {
-    const latest = x.history
-      .filter((h) => h.type !== 'changed')
-      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    const role = memberRole(x.history);
+    const card = basic(x, '/network/people/', ui(l, role));
+    const directionLabels = dirs(x.directionIds).map((d) => ({
+      id: d.id,
+      title: d.title,
+    }));
     return {
+      ...card,
       avatar: x.avatarUpload
         ? asset(x.avatarUpload.slice(1))
         : x.avatar
           ? asset(x.avatar)
           : undefined,
       supportUrl: x.supportUrl,
-      ...basic(
-        x,
-        '/network/people/',
-        ui(
-          l,
-          !latest || latest.type === 'founded'
-            ? 'author'
-            : latest.type === 'left'
-              ? 'former'
-              : 'member',
-        ),
-      ),
+      directionLabels,
+      projectTitles: d.projects
+        .filter((p) => projectRoles(p, x.id).length)
+        .map((p) => proj(p).title),
+      searchText: [
+        translated(x.translations, l, x.originalLocale).body?.join(' '),
+        ...directionLabels.map((d) => d.title),
+      ]
+        .filter(Boolean)
+        .join(' '),
+      facets: { ...card.facets, role: [role] },
     };
   };
   const platform = (x: Catalog['platforms'][number]) => ({
@@ -203,7 +207,7 @@ export function repositories(l: Locale) {
         break;
       case 'network':
         items = ParticipantRepository.all();
-        fields = ['direction'];
+        fields = ['direction', 'role'];
         break;
       case 'archives':
         items = newest([
@@ -232,6 +236,8 @@ export function repositories(l: Locale) {
           return person(d.people.find((x) => x.id === id)!).title;
         case 'direction':
           return dirs([id])[0].title;
+        case 'role':
+          return ui(l, id as ReturnType<typeof memberRole>);
         case 'kind':
           return id === 'project' ? ui(l, 'project') : term('kinds', id);
         case 'tag':
@@ -260,11 +266,21 @@ export function repositories(l: Locale) {
       section,
       items,
       options,
-      platforms: section === 'network' ? PlatformRepository.all() : [],
+      platforms:
+        section === 'network'
+          ? d.platforms
+              .filter((p) => p.owner.type === 'studio' && !p.demo)
+              .map(platform)
+          : [],
     };
   }
-  const people = (ids: string[]) =>
-    d.people.filter((x) => ids.includes(x.id)).map(person);
+  const people = (
+    ids: string[],
+    role: 'author' | 'event_participant' | 'project_member' = 'author',
+  ) =>
+    d.people
+      .filter((x) => ids.includes(x.id))
+      .map((x) => ({ ...person(x), badge: ui(l, role) }));
   const projects = (ids: string[]) =>
     d.projects.filter((x) => ids.includes(x.id)).map(proj);
   function detail(section: Section, slug: string): Detail | undefined {
@@ -290,6 +306,7 @@ export function repositories(l: Locale) {
           title: 'participants',
           items: people(
             events.flatMap((e) => e.participants.map((a) => a.personId)),
+            'event_participant',
           ),
         },
         { title: 'projects', items: projects(p.projectIds) },
@@ -331,7 +348,7 @@ export function repositories(l: Locale) {
       v.groups = [
         { title: 'related', items: PublicationRepository.forProject(p.id) },
         { title: 'authors', items: people(p.authorIds) },
-        { title: 'team', items: people(p.memberIds) },
+        { title: 'team', items: people(p.memberIds, 'project_member') },
         { title: 'directions', items: dirs(p.directionIds) },
         {
           title: 'goals',
@@ -355,8 +372,28 @@ export function repositories(l: Locale) {
       const p = d.people.find((x) => x.slug === slug);
       if (!p) return;
       const v = base(person(p));
+      v.body = translated(p.translations, l, p.originalLocale).body ?? [];
       v.groups = [
-        { title: 'related', items: PublicationRepository.forPerson(p.id) },
+        {
+          title: 'related',
+          items: PublicationRepository.forPerson(p.id).map((card) => {
+            const publication = d.publications.find((x) => x.id === card.id)!;
+            const relatedEvent = d.events.some(
+              (e) =>
+                publication.eventIds.includes(e.id) &&
+                e.participants.some((a) => a.personId === p.id),
+            );
+            return {
+              ...card,
+              relation: [
+                ...(publication.authorIds.includes(p.id)
+                  ? [ui(l, 'publication_author')]
+                  : []),
+                ...(relatedEvent ? [ui(l, 'event_participant')] : []),
+              ],
+            };
+          }),
+        },
         {
           title: 'events',
           items: d.events
@@ -369,7 +406,10 @@ export function repositories(l: Locale) {
             .filter(
               (x) => x.memberIds.includes(p.id) || x.authorIds.includes(p.id),
             )
-            .map(proj),
+            .map((project) => ({
+              ...proj(project),
+              relation: projectRoles(project, p.id).map((role) => ui(l, role)),
+            })),
         },
         { title: 'directions', items: dirs(p.directionIds) },
         {
@@ -379,12 +419,15 @@ export function repositories(l: Locale) {
             .map((g) => g.item),
         },
       ];
-      v.notes = p.history.map((h) => ({
-        date: h.date,
-        text: [ui(l, h.type), ...dirs(h.directionIds).map((x) => x.title)].join(
-          ' · ',
-        ),
-      }));
+      v.notes = [...p.history]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map((h) => ({
+          date: h.date,
+          text: [
+            ui(l, h.type),
+            ...dirs(h.directionIds).map((x) => x.title),
+          ].join(' · '),
+        }));
       v.links = p.links.map((a) => ({ url: a.url, label: label(a.label, l) }));
       v.platforms = d.platforms
         .filter((x) => x.owner.type === 'person' && x.owner.id === p.id)

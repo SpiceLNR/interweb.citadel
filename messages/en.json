@@ -40,6 +40,7 @@
   "year": "Year",
   "search": "Search",
   "search_hint": "Search titles and text",
+  "network_search_hint": "Name, role, project",
   "filters": "Filters",
   "reset": "Reset filters",
   "no_match": "No matching records",
@@ -114,5 +115,14 @@
   "ledger_balance": "Net recorded transactions",
   "ledger_separate": "This ledger contains only published transactions; its totals are not added to external fundraising progress.",
   "treasury_direct_support": "Support without a specific goal",
-  "treasury_direct_note": "Choose an official platform or support an author directly. Contributions are not automatically assigned to individual fundraisers."
+  "treasury_direct_note": "Choose an official platform or support an author directly. Contributions are not automatically assigned to individual fundraisers.",
+  "role": "Role",
+  "founder": "Founder",
+  "project_author": "Project creator",
+  "project_member": "Team member",
+  "publication_author": "Publication author",
+  "event_participant": "Event participant",
+  "personal_links": "Personal links",
+  "personal_platforms": "Personal platforms",
+  "biography": "Biography"
 }
