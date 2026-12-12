@@ -65,12 +65,12 @@
     }
   },
   {
-    "id": "donate-stream",
-    "kind": "donate-stream",
+    "id": "donationalerts",
+    "kind": "donationalerts",
     "name": {
-      "en": "donate.stream"
+      "en": "DonationAlerts"
     },
-    "url": "https://donate.stream/interweb",
+    "url": "https://dalink.to/interweb",
     "demo": false,
     "owner": {
       "type": "studio",
@@ -78,12 +78,12 @@
     }
   },
   {
-    "id": "donationalerts",
-    "kind": "donationalerts",
+    "id": "donate-stream",
+    "kind": "donate-stream",
     "name": {
-      "en": "DonationAlerts"
+      "en": "donate.stream"
     },
-    "url": "https://dalink.to/interweb",
+    "url": "https://donate.stream/interweb",
     "demo": false,
     "owner": {
       "type": "studio",

@@ -30,17 +30,17 @@
       path: 'M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z',
     },
     {
-      name: 'donate.stream',
-      key: 'donate-stream',
-      // Three-dot mark inspired by the service name; not an official logo.
-      path: 'M4 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6zm8 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6zm8 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6z',
-    },
-    {
       name: 'DonationAlerts',
       // Vector interpretation of the supplied DonationAlerts mark, in the medallion's silver.
       viewBox: '8 14 176 204',
       fillRule: 'evenodd' as const,
       path: 'M33 17H140Q144 17 148 22L179 59Q182 62 182 68L177 128Q177 133 173 137L131 178H79L37 216L40 179H22Q10 179 11 168L24 28Q25 17 33 17ZM58 47Q51 47 50 54L44 140Q43 148 51 148H115Q119 148 122 145L145 121Q149 117 149 112L151 81Q151 77 147 73L124 50Q121 47 116 47ZM91 67H103Q106 67 106 71L103 106Q103 110 99 110H89Q86 110 86 106L88 71Q88 67 91 67ZM88 116H99Q102 116 102 119L101 130Q101 134 97 134H87Q83 134 83 130L84 119Q84 116 88 116Z',
+    },
+    {
+      name: 'donate.stream',
+      key: 'donate-stream',
+      // Three-dot mark inspired by the service name; not an official logo.
+      path: 'M4 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6zm8 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6zm8 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6z',
     },
   ];
 </script>

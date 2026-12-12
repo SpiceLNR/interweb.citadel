@@ -19,6 +19,12 @@ for (const [lang, label] of Object.entries({
     await page.goto(prefix);
     await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
     await page.evaluate(() => document.fonts.ready.then(() => true));
+    const slogan = {
+      en: 'We’re all woven into one web',
+      ru: 'Мы все в одной сети',
+      uk: 'Ми всі сплетені в одну мережу',
+    }[lang];
+    await expect(page.locator('.hero-type .eyebrow')).toHaveText(slogan!);
     const cards = page.locator('#author-cards ul:not(.copy)');
     await expect(cards.locator('li')).toHaveCount(
       demo ? Math.max(7, authors.length) : authors.length,
@@ -101,8 +107,8 @@ test('seven official medallions are ordered, symmetric and clear of the rose', a
     ['YouTube', 'https://youtube.com/@INT3RW3B'],
     ['Telegram', 'https://t.me/INT3RW3B'],
     ['Twitch', 'https://twitch.tv/INT3RW3B'],
-    ['donate.stream', 'https://donate.stream/interweb'],
     ['DonationAlerts', 'https://dalink.to/interweb'],
+    ['donate.stream', 'https://donate.stream/interweb'],
   ];
   await page.goto('./');
   await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
@@ -112,11 +118,11 @@ test('seven official medallions are ordered, symmetric and clear of the rose', a
     await expect(links.nth(i)).toHaveAttribute('aria-label', name);
     await expect(links.nth(i)).toHaveAttribute('href', url);
   }
-  await expect(links.last().locator('svg')).toHaveAttribute(
+  await expect(links.nth(5).locator('svg')).toHaveAttribute(
     'viewBox',
     '8 14 176 204',
   );
-  await expect(links.last().locator('path')).toHaveAttribute(
+  await expect(links.nth(5).locator('path')).toHaveAttribute(
     'fill-rule',
     'evenodd',
   );
