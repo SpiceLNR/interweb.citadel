@@ -45,6 +45,12 @@ jobs:
       - run: node scripts/check-static.mjs
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - name: Install Firefox and WebKit for responsive checks
+        if: github.event_name != 'schedule'
+        run: pnpm exec playwright install --with-deps firefox webkit
+      - name: Check narrow layouts in Firefox and WebKit
+        if: github.event_name != 'schedule'
+        run: pnpm test:cross
       - name: Install pinned visual comparison browser
         run: npm ci --prefix tests/visual-runtime --ignore-scripts --no-audit --no-fund
       - name: Compare approved design

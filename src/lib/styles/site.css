@@ -11,7 +11,7 @@
   --sans: 'Source Sans 3', Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.5 var(--sans);
+  font: 100%/1.5 var(--sans);
 }
 * {
   box-sizing: border-box;
@@ -22,6 +22,7 @@ html {
 }
 body {
   margin: 0;
+  container: viewport / inline-size;
 }
 a {
   color: inherit;
@@ -1268,5 +1269,104 @@ img.avatar {
 @media (min-width: 1051px) {
   .folio-records:last-child {
     grid-column: 1 / -1;
+  }
+}
+
+/* Reflow against the available width in text units, including text-only zoom. */
+@container viewport (max-width: 51.875rem) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu {
+    display: inline-flex;
+  }
+}
+
+@container viewport (max-width: 40rem) {
+  .footer {
+    flex-wrap: wrap;
+  }
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drawer {
+    overflow-y: auto;
+  }
+}
+
+@container viewport (max-width: 19.99rem) {
+  .navinner {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
+  .brand {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .brand img {
+    flex: none;
+  }
+  .tools {
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-inline-start: auto;
+  }
+  .footlinks {
+    flex-wrap: wrap;
+  }
+  .folio .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  h1,
+  h2,
+  h3,
+  .hero-type,
+  .page-heading,
+  .story-text,
+  .record-row,
+  .section-head,
+  .filter-panel,
+  .bodycopy {
+    overflow-wrap: anywhere;
+  }
+  .eyebrow {
+    max-width: 100%;
+  }
+  .eyebrow.line:before {
+    flex: 0 0 16px;
+  }
+  .section-head,
+  .record-row,
+  .browse-bar {
+    flex-wrap: wrap;
+  }
+  .section-link {
+    white-space: normal;
+    max-width: 100%;
+  }
+  .searchbox {
+    width: 100%;
+  }
+  .filter-panel,
+  .money {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filter-panel label,
+  .filter-panel select,
+  .filter-panel input {
+    min-width: 0;
+  }
+  .card-grid,
+  .home .card-grid,
+  .detail-grid,
+  .lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .btn {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 }

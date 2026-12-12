@@ -155,4 +155,19 @@
       width: calc(100% + 24px);
     }
   }
+  @container viewport (max-width: 19.99rem) {
+    .windows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .window {
+      min-height: 4.5rem;
+      overflow-wrap: anywhere;
+    }
+    .window:nth-child(3) {
+      border-inline-start: 0;
+    }
+    .window:nth-child(n + 3) {
+      border-block-start: 1px solid var(--fillet);
+    }
+  }
 </style>

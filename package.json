@@ -19,7 +19,8 @@
     "test:e2e": "playwright test",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "test:visual": "node scripts/visual-qa.mjs"
+    "test:visual": "node scripts/visual-qa.mjs",
+    "test:cross": "playwright test --config playwright.cross.config.ts"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

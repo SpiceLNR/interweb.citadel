@@ -146,6 +146,7 @@
     flex: 1;
     overflow-x: auto;
     scrollbar-width: thin;
+    container: author-rail / inline-size;
   }
   .author-viewport.moving {
     overflow: clip;
@@ -181,7 +182,7 @@
   }
   .author-card {
     box-sizing: border-box;
-    width: 13rem;
+    width: min(13rem, 100cqw);
     flex: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -246,6 +247,17 @@
   @media (max-width: 650px) {
     .author-support {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container author-rail (max-width: 13rem) {
+    .author-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .author-card .btn {
+      justify-self: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      max-width: 100%;
     }
   }
 </style>

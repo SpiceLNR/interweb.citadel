@@ -24,6 +24,10 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - name: Check real content on desktop and mobile
         run: pnpm test:e2e
+      - name: Install Firefox and WebKit for responsive checks
+        run: pnpm exec playwright install --with-deps firefox webkit
+      - name: Check narrow layouts in Firefox and WebKit
+        run: pnpm test:cross
       - run: python3 scripts/editorial-preview.py build "$RUNNER_TEMP/citadel-preview"
       - name: Check overflowing author strip in an isolated demo build
         env:
