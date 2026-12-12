@@ -112,6 +112,14 @@ test('seven official medallions are ordered, symmetric and clear of the rose', a
     await expect(links.nth(i)).toHaveAttribute('aria-label', name);
     await expect(links.nth(i)).toHaveAttribute('href', url);
   }
+  await expect(links.last().locator('svg')).toHaveAttribute(
+    'viewBox',
+    '8 14 176 204',
+  );
+  await expect(links.last().locator('path')).toHaveAttribute(
+    'fill-rule',
+    'evenodd',
+  );
   for (const width of [320, 390, 640, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     const result = await links.evaluateAll((els) => {
@@ -150,7 +158,7 @@ test('seven official medallions are ordered, symmetric and clear of the rose', a
               centers[i][0] - centers[i - 1][0],
               centers[i][1] - centers[i - 1][1],
             ) >=
-              (b.width + boxes[i - 1].width) / 2 + 2,
+              (b.width + boxes[i - 1].width) / 2 + 10,
         ),
       };
     });

@@ -37,8 +37,10 @@
     },
     {
       name: 'DonationAlerts',
-      // Small custom DA monogram, matching the silver medallions.
-      path: 'M1 5h4.4C9.9 5 12 7.8 12 12s-2.1 7-6.6 7H1zm3 3v8h1.4C8 16 9 14.5 9 12S8 8 5.4 8zM16.6 5h3L24 19h-3.2l-.9-3h-4l-.9 3H12zm.1 8h2.4l-1.2-4.3z',
+      // Vector interpretation of the supplied DonationAlerts mark, in the medallion's silver.
+      viewBox: '8 14 176 204',
+      fillRule: 'evenodd' as const,
+      path: 'M33 17H140Q144 17 148 22L179 59Q182 62 182 68L177 128Q177 133 173 137L131 178H79L37 216L40 179H22Q10 179 11 168L24 28Q25 17 33 17ZM58 47Q51 47 50 54L44 140Q43 148 51 148H115Q119 148 122 145L145 121Q149 117 149 112L151 81Q151 77 147 73L124 50Q121 47 116 47ZM91 67H103Q106 67 106 71L103 106Q103 110 99 110H89Q86 110 86 106L88 71Q88 67 91 67ZM88 116H99Q102 116 102 119L101 130Q101 134 97 134H87Q83 134 83 130L84 119Q84 116 88 116Z',
     },
   ];
 </script>
@@ -48,7 +50,14 @@
   <div class="arc" role="group" aria-label={ui(l, 'official_channels')}>
     <svg class="rail" viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <path
-        d="M6.699 75 A50 50 0 0 0 93.301 75"
+        class="wide-rail"
+        d="M1.704 62.941 A50 50 0 0 0 98.296 62.941"
+        stroke="#92869d"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        class="narrow-rail"
+        d="M3.806 69.134 A50 50 0 0 0 96.194 69.134"
         stroke="#92869d"
         vector-effect="non-scaling-stroke"
       />
@@ -56,9 +65,16 @@
 
     {#each brands as brand, i}
       {@const url = links[brand.key ?? brand.name.toLowerCase()]}
-      <div class="socket" style:--angle={60 - i * 20 + 'deg'}>
-        {#snippet glyph()}<svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={brand.path} fill="currentColor" />
+      <div class="socket" style:--position={3 - i}>
+        {#snippet glyph()}<svg
+            viewBox={brand.viewBox ?? '0 0 24 24'}
+            aria-hidden="true"
+          >
+            <path
+              d={brand.path}
+              fill="currentColor"
+              fill-rule={brand.fillRule ?? 'nonzero'}
+            />
           </svg>{/snippet}
         {#if url}<a
             class="disc"
@@ -90,6 +106,7 @@
     --diameter: clamp(200px, 21vw, 315px);
     /* Preserve the 10px clearance around the rose frame at every size. */
     --disc-size: 44px;
+    --step: 25deg;
     --disc-radius: calc(var(--disc-size) / 2);
     --gap: calc(9px + 10px + var(--disc-radius));
     position: relative;
@@ -109,7 +126,11 @@
     height: 100%;
     overflow: visible;
   }
+  .narrow-rail {
+    display: none;
+  }
   .socket {
+    --angle: calc(var(--position) * var(--step));
     position: absolute;
     top: 50%;
     left: 50%;
@@ -166,6 +187,13 @@
     .rose-mount {
       --diameter: min(56vw, 230px);
       --disc-size: clamp(38px, 11.875vw, 44px);
+      --step: 22.5deg;
+    }
+    .wide-rail {
+      display: none;
+    }
+    .narrow-rail {
+      display: block;
     }
   }
 </style>
