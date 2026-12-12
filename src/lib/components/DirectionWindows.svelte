@@ -149,4 +149,10 @@
       width: 31px;
     }
   }
+  @media (max-width: 360px) {
+    .windows {
+      /* Use 12px of the hero's 18px padding on either side. */
+      width: calc(100% + 24px);
+    }
+  }
 </style>
