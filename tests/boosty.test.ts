@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { syncBoosty } from '../scripts/sync-boosty.mjs';
-import finance from '../content/public/finance.json';
+import finance from './visual/fixtures/public/finance.json';
 import { finance as schema } from '../src/lib/schemas/finance.ts';
 
 function page(overrides = {}) {

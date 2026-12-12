@@ -1,8 +1,9 @@
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { prepareFixture } from './citadel-fixture.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const runtime = join(root, 'tests/visual-runtime');
@@ -40,30 +41,7 @@ function run(script, scriptArgs, cwd, overrides = {}) {
   return result.status ?? 1;
 }
 try {
-  // A separate checkout of the current UI with frozen, public fixture data.
-  for (const name of [
-    'src',
-    'static',
-    'messages',
-    'project.inlang',
-    'package.json',
-    'vite.config.ts',
-    'tsconfig.json',
-  ]) {
-    cpSync(join(root, name), join(fixture, name), {
-      recursive: true,
-      filter: (path) =>
-        !path.includes('/project.inlang/cache') &&
-        !path.includes('/src/lib/paraglide'),
-    });
-  }
-  mkdirSync(join(fixture, 'content'), { recursive: true });
-  cpSync(
-    join(root, 'tests/visual/fixtures/public'),
-    join(fixture, 'content/public'),
-    { recursive: true },
-  );
-  symlinkSync(join(root, 'node_modules'), join(fixture, 'node_modules'), 'dir');
+  prepareFixture(root, fixture);
 
   // Use the same reviewed browser artifact locally and in CI.
   process.env.TMPDIR = browserTmp;

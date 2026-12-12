@@ -1,23 +1,28 @@
 import { z } from 'zod';
-import { id, day, owner, label, link } from './content.ts';
+import { id, day, owner, label, link, optionalField } from './content.ts';
+function list<T extends z.ZodType>(schema: T) {
+  return z.preprocess((value) => (value == null ? [] : value), z.array(schema));
+}
 const money = z.number().int().positive().safe();
 const currency = z.string().regex(/^[A-Z]{3}$/);
-const goal = z.strictObject({
-  id,
-  slug: id,
-  owner,
-  title: label,
-  purpose: label,
-  currency,
-  targetMinor: money,
-  boostyReceivedMinor: z.number().int().nonnegative().safe().optional(),
-  created: day,
-  reported: day.optional(),
-  closed: day.optional(),
-  links: z.array(link).default([]),
-  relatedGoalIds: z.array(id).default([]),
-  history: z.array(z.strictObject({ date: day, note: label })).default([]),
-});
+const goal = z
+  .strictObject({
+    id,
+    slug: optionalField(id),
+    owner,
+    title: label,
+    purpose: label,
+    currency,
+    targetMinor: money,
+    boostyReceivedMinor: optionalField(z.number().int().nonnegative().safe()),
+    created: day,
+    reported: optionalField(day),
+    closed: optionalField(day),
+    links: list(link),
+    relatedGoalIds: list(id),
+    history: list(z.strictObject({ date: day, note: label })),
+  })
+  .transform((row) => ({ ...row, slug: row.slug ?? row.id }));
 const operation = z.strictObject({
   id,
   date: day,

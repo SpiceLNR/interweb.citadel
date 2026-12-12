@@ -14,8 +14,8 @@ import funding from '../../../../content/public/finance.json';
 const covers = projectCovers.parse(projectImages);
 export const data = catalog.parse({
   projects: projects.map((project) => ({
-    ...project,
     ...covers[project.id],
+    ...project,
   })),
   publications,
   directions,

@@ -1,6 +1,6 @@
 media:
   - name: covers
-    label: Обложки
+    label: Изображения и аватары
     input: static/media/uploads
     output: /media/uploads
     extensions:
@@ -15,252 +15,1120 @@ components:
     type: object
     fields:
       - name: title
-        label: Заголовок
+        label: Заголовок / имя
         type: string
+        required: true
       - name: summary
-        label: Анонс
+        label: Анонс / должность
         type: text
+        required: true
       - name: body
-        label: Абзацы полного текста
+        label: Абзацы полного текста / биографии
         type: text
         list: true
-content:
-  - name: chronicle
-    label: Хроника
-    type: file
-    path: content/public/publications.json
-    format: json
-    list: true
+  localized-label:
+    type: object
     fields:
-      - name: id
-        type: uuid
-        hidden: true
-        options:
-          generate: false
-      - name: slug
-        type: string
-        hidden: true
-      - name: date
-        label: Дата публикации
-        type: date
-        required: true
-        options:
-          format: yyyy-MM-dd
-      - name: originalLocale
-        label: Язык оригинала
-        type: select
-        required: true
-        default: ru
-        options:
-          values:
-            - value: ru
-              label: Русский
-            - value: uk
-              label: Українська
-            - value: en
-              label: English
-      - name: projectIds
-        label: Связанные проекты
-        type: select
-        options:
-          values:
-            - value: interweb-citadel
-              label: Interweb Citadel
-            - value: soundbimba
-              label: SoundBimba
-            - value: hydra-music
-              label: Hydra Music
-          multiple: true
-      - name: translations
-        type: object
-        label: Текст и переводы
-        fields:
-          - name: ru
-            component: translation
-            label: Русский
-          - name: uk
-            component: translation
-            label: Українська
-          - name: en
-            component: translation
-            label: English
-      - name: authorIds
-        label: Авторы текста
-        type: select
-        options:
-          values:
-            - value: spicelnr
-              label: Spice
-          multiple: true
-      - name: directionIds
-        label: Направления
-        type: select
-        options:
-          values:
-            - value: development
-              label: Разработка
-            - value: workshop
-              label: Мастерская
-            - value: media
-              label: Медиа
-            - value: creative
-              label: Творчество
-          multiple: true
-      - name: kindId
-        label: Вид публикации
-        type: select
-        options:
-          values:
-            - value: field-notes
-              label: Полевые заметки
-            - value: mod-update
-              label: Обновление мода
-            - value: studio-session
-              label: Студийная сессия
-        required: true
-        default: field-notes
-      - name: categoryId
-        label: Категория
-        type: select
-        options:
-          values:
-            - value: journal
-              label: Журнал студии
-        required: true
-        default: journal
-      - name: tags
-        label: Теги
-        type: select
-        options:
-          values:
-            - value: process
-              label: Процесс
-            - value: worldbuilding
-              label: Миростроение
-            - value: audio
-              label: Аудио
-          multiple: true
-      - name: platformIds
-        label: Площадки
-        type: select
-        options:
-          values:
-            - value: youtube
-              label: YouTube
-            - value: telegram
-              label: Telegram
-            - value: twitch
-              label: Twitch
-            - value: boosty
-              label: Boosty
-          multiple: true
-      - name: coverUpload
-        label: Загрузить обложку
-        type: image
-        options:
-          media: covers
-      - name: coverDescription
-        label: Описание загруженной обложки
-        type: string
-      - name: coverId
-        label: Или выбрать обложку из каталога
-        type: select
-        options:
-          values:
-            - value: signal
-              label: Фиолетовый сигнал на аналоговом мониторе
-            - value: hollow
-              label: Каменная башня над туманной долиной
-            - value: frequency
-              label: Янтарный индикатор на микшере
-            - value: citadel
-              label: Готический витраж с фиолетовой бабочкой и черепом
-      - name: mediaIds
-        label: Дополнительные медиа
-        type: select
-        options:
-          values:
-            - value: signal
-              label: Фиолетовый сигнал на аналоговом мониторе
-            - value: hollow
-              label: Каменная башня над туманной долиной
-            - value: frequency
-              label: Янтарный индикатор на микшере
-            - value: citadel
-              label: Готический витраж с фиолетовой бабочкой и черепом
-          multiple: true
-      - name: sources
-        label: Источники
-        type: object
+      - name: ru
+        label: Русский
+        type: text
+      - name: uk
+        label: Українська
+        type: text
+      - name: en
+        label: English
+        type: text
+content:
+  - name: editorial
+    label: Редакция
+    type: group
+    items:
+      - name: chronicle
+        label: Хроника
+        type: file
+        path: content/public/publications.json
+        format: json
         list: true
+        operations:
+          delete: false
         fields:
-          - name: url
-            label: HTTPS-ссылка
+          - name: id
+            label: ID публикации
+            type: uuid
+            options:
+              editable: false
+              generate: false
+          - name: slug
+            label: Адрес страницы (slug)
             type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            description: 'Необязательно: по умолчанию используется ID. Не меняйте уже опубликованные адреса.'
+          - name: date
+            label: Дата публикации
+            type: date
+            options:
+              format: yyyy-MM-dd
             required: true
-          - name: label
-            label: Название ссылки
+          - name: originalLocale
+            label: Язык оригинала
+            type: select
+            options:
+              values:
+                - name: ru
+                  label: Русский
+                - name: uk
+                  label: Українська
+                - name: en
+                  label: English
+            default: ru
+            required: true
+          - name: translations
+            label: Текст и переводы
             type: object
             fields:
               - name: ru
                 label: Русский
-                type: string
+                component: translation
               - name: uk
                 label: Українська
-                type: string
+                component: translation
               - name: en
                 label: English
+                component: translation
+            required: true
+            description: Обязателен полный текст на языке оригинала. Другие языки можно оставить пустыми.
+          - name: projectIds
+            label: Связанные проекты (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `soundbimba`. Не меняйте ID уже связанных записей.'
+          - name: authorIds
+            label: Авторы (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `spicelnr`. Не меняйте ID уже связанных записей.'
+          - name: directionIds
+            label: Направления
+            type: select
+            options:
+              values:
+                - name: development
+                  label: Разработка
+                - name: workshop
+                  label: Мастерская
+                - name: media
+                  label: Медиа
+                - name: creative
+                  label: Творчество
+              multiple: true
+            default: []
+          - name: kindId
+            label: Вид публикации (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            required: true
+            default: field-notes
+            description: ID из справочника «Рубрики и теги».
+          - name: categoryId
+            label: Категория (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            required: true
+            default: journal
+          - name: tags
+            label: Теги (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `process`. Не меняйте ID уже связанных записей.'
+          - name: platformIds
+            label: Связанные площадки (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `youtube`. Не меняйте ID уже связанных записей.'
+          - name: eventIds
+            label: Связанные события (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `event-id`. Не меняйте ID уже связанных записей.'
+          - name: coverUpload
+            label: Загрузить или выбрать обложку
+            type: image
+            options:
+              media: covers
+          - name: coverDescription
+            label: Описание обложки
+            type: string
+          - name: coverId
+            label: ID обложки из медиакаталога
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            description: Если не задана загрузка, можно указать существующий ID; иначе используется шаблон направления.
+          - name: mediaIds
+            label: Дополнительные медиа (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `soundbimba`. Не меняйте ID уже связанных записей.'
+          - name: sources
+            label: Источники
+            type: object
+            fields:
+              - name: url
+                label: Адрес
                 type: string
-      - name: featured
-        label: Показывать на главной
-        type: boolean
-        default: false
-      - name: demo
-        label: Демонстрационный материал
-        type: boolean
-        default: false
-  - name: project-covers
-    label: Обложки проектов
-    type: file
-    path: content/public/project-covers.json
-    format: json
-    fields:
-      - name: interweb-citadel
-        label: Interweb Citadel
-        type: object
+                pattern:
+                  regex: ^https://[^\s]+$
+                  message: Введите полный HTTPS-адрес.
+                required: true
+              - name: label
+                label: Название
+                component: localized-label
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{url}'
+          - name: featured
+            label: Показывать на главной
+            type: boolean
+            default: false
+          - name: demo
+            label: Демонстрационная запись
+            type: boolean
+            hidden: true
+            default: false
+      - name: projects
+        label: Проекты
+        type: file
+        path: content/public/projects.json
+        format: json
+        list: true
+        operations:
+          delete: false
         fields:
+          - name: id
+            label: ID
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            required: true
+            description: Уникальный постоянный ID, например new-project. После создания не меняйте.
+          - name: slug
+            label: Адрес страницы (slug)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            description: 'Необязательно: по умолчанию используется ID. Не меняйте уже опубликованные адреса.'
+          - name: originalLocale
+            label: Язык оригинала
+            type: select
+            options:
+              values:
+                - name: ru
+                  label: Русский
+                - name: uk
+                  label: Українська
+                - name: en
+                  label: English
+            default: ru
+            required: true
+          - name: translations
+            label: Текст и переводы
+            type: object
+            fields:
+              - name: ru
+                label: Русский
+                component: translation
+              - name: uk
+                label: Українська
+                component: translation
+              - name: en
+                label: English
+                component: translation
+            required: true
+            description: Обязателен полный текст на языке оригинала. Другие языки можно оставить пустыми.
+          - name: demo
+            label: Демонстрационная запись
+            type: boolean
+            hidden: true
+            default: false
+          - name: created
+            label: Дата начала проекта
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: directionIds
+            label: Направления
+            type: select
+            options:
+              values:
+                - name: development
+                  label: Разработка
+                - name: workshop
+                  label: Мастерская
+                - name: media
+                  label: Медиа
+                - name: creative
+                  label: Творчество
+              multiple: true
+            default: []
+          - name: authorIds
+            label: Авторы (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `spicelnr`. Не меняйте ID уже связанных записей.'
+          - name: memberIds
+            label: Участники (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `spicelnr`. Не меняйте ID уже связанных записей.'
+          - name: platformIds
+            label: Связанные площадки (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `youtube`. Не меняйте ID уже связанных записей.'
           - name: coverUpload
+            label: Загрузить или выбрать обложку
             type: image
-            label: Заменить шаблон
             options:
               media: covers
           - name: coverDescription
+            label: Описание обложки
             type: string
-            label: Описание изображения
-      - name: soundbimba
-        label: SoundBimba
-        type: object
+          - name: coverId
+            label: ID обложки из медиакаталога
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            description: Если не задана загрузка, можно указать существующий ID; иначе используется шаблон направления.
+          - name: featured
+            label: Показывать на главной
+            type: boolean
+            default: false
+          - name: notes
+            label: История проекта
+            type: object
+            fields:
+              - name: date
+                label: Дата
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                required: true
+              - name: text
+                label: Описание события
+                component: localized-label
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{date}'
+          - name: links
+            label: Ссылки
+            type: object
+            fields:
+              - name: url
+                label: Адрес
+                type: string
+                pattern:
+                  regex: ^https://[^\s]+$
+                  message: Введите полный HTTPS-адрес.
+                required: true
+              - name: label
+                label: Название
+                component: localized-label
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{url}'
+      - name: events
+        label: Архив событий
+        type: file
+        path: content/public/events.json
+        format: json
+        list: true
+        operations:
+          delete: false
         fields:
-          - name: coverUpload
+          - name: id
+            label: ID
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            required: true
+            description: Уникальный постоянный ID, например new-project. После создания не меняйте.
+          - name: slug
+            label: Адрес страницы (slug)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            description: 'Необязательно: по умолчанию используется ID. Не меняйте уже опубликованные адреса.'
+          - name: originalLocale
+            label: Язык оригинала
+            type: select
+            options:
+              values:
+                - name: ru
+                  label: Русский
+                - name: uk
+                  label: Українська
+                - name: en
+                  label: English
+            default: ru
+            required: true
+          - name: translations
+            label: Текст и переводы
+            type: object
+            fields:
+              - name: ru
+                label: Русский
+                component: translation
+              - name: uk
+                label: Українська
+                component: translation
+              - name: en
+                label: English
+                component: translation
+            required: true
+            description: Обязателен полный текст на языке оригинала. Другие языки можно оставить пустыми.
+          - name: demo
+            label: Демонстрационная запись
+            type: boolean
+            hidden: true
+            default: false
+          - name: date
+            label: Дата события
+            type: date
+            options:
+              format: yyyy-MM-dd
+            required: true
+          - name: directionIds
+            label: Направления
+            type: select
+            options:
+              values:
+                - name: development
+                  label: Разработка
+                - name: workshop
+                  label: Мастерская
+                - name: media
+                  label: Медиа
+                - name: creative
+                  label: Творчество
+              multiple: true
+            default: []
+          - name: projectIds
+            label: Связанные проекты (ID)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            list: true
+            description: 'Добавляйте ID существующих записей. Например: `soundbimba`. Не меняйте ID уже связанных записей.'
+          - name: participants
+            label: Участники события
+            type: object
+            fields:
+              - name: personId
+                label: ID участника
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                required: true
+              - name: role
+                label: Роль
+                component: localized-label
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{personId}'
+  - name: community
+    label: Сообщество
+    type: group
+    items:
+      - name: people
+        label: Авторы и участники
+        type: file
+        path: content/public/people.json
+        format: json
+        list: true
+        operations:
+          delete: false
+        fields:
+          - name: id
+            label: ID
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            required: true
+            description: Уникальный постоянный ID, например new-project. После создания не меняйте.
+          - name: slug
+            label: Адрес страницы (slug)
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            description: 'Необязательно: по умолчанию используется ID. Не меняйте уже опубликованные адреса.'
+          - name: originalLocale
+            label: Язык оригинала
+            type: select
+            options:
+              values:
+                - name: ru
+                  label: Русский
+                - name: uk
+                  label: Українська
+                - name: en
+                  label: English
+            default: ru
+            required: true
+          - name: translations
+            label: Текст и переводы
+            type: object
+            fields:
+              - name: ru
+                label: Русский
+                component: translation
+              - name: uk
+                label: Українська
+                component: translation
+              - name: en
+                label: English
+                component: translation
+            required: true
+            description: Обязателен полный текст на языке оригинала. Другие языки можно оставить пустыми.
+          - name: demo
+            label: Демонстрационная запись
+            type: boolean
+            hidden: true
+            default: false
+          - name: avatar
+            label: Прежний аватар (путь)
+            type: string
+            readonly: true
+          - name: avatarUpload
+            label: Загрузить новый аватар
             type: image
-            label: Заменить шаблон
             options:
               media: covers
-          - name: coverDescription
+          - name: supportUrl
+            label: Постоянная ссылка поддержки автора
             type: string
-            label: Описание изображения
-      - name: hydra-music
-        label: Hydra Music
-        type: object
+            pattern:
+              regex: ^https://[^\s]+$
+              message: Введите полный HTTPS-адрес.
+          - name: directionIds
+            label: Направления
+            type: select
+            options:
+              values:
+                - name: development
+                  label: Разработка
+                - name: workshop
+                  label: Мастерская
+                - name: media
+                  label: Медиа
+                - name: creative
+                  label: Творчество
+              multiple: true
+            default: []
+          - name: history
+            label: История участия
+            type: object
+            fields:
+              - name: date
+                label: Дата
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                required: true
+              - name: type
+                label: Событие
+                type: select
+                options:
+                  values:
+                    - name: founded
+                      label: Основал
+                    - name: joined
+                      label: Вступил
+                    - name: left
+                      label: Вышел
+                    - name: returned
+                      label: Вернулся
+                    - name: changed
+                      label: Изменил направления
+                required: true
+              - name: directionIds
+                label: Направления
+                type: select
+                options:
+                  values:
+                    - name: development
+                      label: Разработка
+                    - name: workshop
+                      label: Мастерская
+                    - name: media
+                      label: Медиа
+                    - name: creative
+                      label: Творчество
+                  multiple: true
+                default: []
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{date} · {type}'
+          - name: links
+            label: Личные ссылки
+            type: object
+            fields:
+              - name: url
+                label: Адрес
+                type: string
+                pattern:
+                  regex: ^https://[^\s]+$
+                  message: Введите полный HTTPS-адрес.
+                required: true
+              - name: label
+                label: Название
+                component: localized-label
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{url}'
+      - name: platforms
+        label: Площадки и ссылки
+        type: file
+        path: content/public/platforms.json
+        format: json
+        list: true
+        operations:
+          delete: false
         fields:
-          - name: coverUpload
+          - name: id
+            label: ID
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            required: true
+          - name: name
+            label: Название площадки
+            component: localized-label
+            required: true
+          - name: kind
+            label: Тип площадки
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            required: true
+            description:
+              'Для медальонов главной: patreon, boosty, youtube, telegram, twitch, donationalerts, donate-stream.
+              Для других площадок — отдельный ID.'
+          - name: owner
+            label: Владелец
+            type: object
+            fields:
+              - name: type
+                label: Тип владельца
+                type: select
+                options:
+                  values:
+                    - name: studio
+                      label: Interweb
+                    - name: person
+                      label: Автор
+                    - name: project
+                      label: Проект
+                required: true
+              - name: id
+                label: ID владельца
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                required: true
+                description: interweb для объединения; ID автора или проекта для остальных.
+            required: true
+          - name: url
+            label: Адрес площадки
+            type: string
+            pattern:
+              regex: ^https://[^\s]+$
+              message: Введите полный HTTPS-адрес.
+          - name: opened
+            label: Дата открытия
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: closed
+            label: Дата закрытия
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: demo
+            label: Демонстрационная запись
+            type: boolean
+            hidden: true
+            default: false
+  - name: finances
+    label: Казна
+    type: group
+    items:
+      - name: treasury
+        label: Казна
+        type: file
+        path: content/public/finance.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: goals
+            label: Сборы
+            type: object
+            fields:
+              - name: id
+                label: ID
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                required: true
+              - name: slug
+                label: Адрес страницы (slug)
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                description: 'Необязательно: по умолчанию используется ID. Не меняйте уже опубликованные адреса.'
+              - name: owner
+                label: Владелец
+                type: object
+                fields:
+                  - name: type
+                    label: Тип владельца
+                    type: select
+                    options:
+                      values:
+                        - name: studio
+                          label: Interweb
+                        - name: person
+                          label: Автор
+                        - name: project
+                          label: Проект
+                    required: true
+                  - name: id
+                    label: ID владельца
+                    type: string
+                    pattern:
+                      regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                      message: Латиница в нижнем регистре, цифры, дефисы.
+                    required: true
+                    description: interweb для объединения; ID автора или проекта для остальных.
+                required: true
+              - name: title
+                label: Название сбора
+                component: localized-label
+                required: true
+              - name: purpose
+                label: Цель сбора
+                component: localized-label
+                required: true
+              - name: currency
+                label: Код валюты
+                type: string
+                pattern: ^[A-Z]{3}$
+                required: true
+                default: RUB
+              - name: targetMinor
+                label: Целевая сумма
+                type: number
+                options:
+                  min: 1
+                description: 'Целое число в минимальных единицах валюты. Для RUB: 100 ₽ = 10000 копеек.'
+                required: true
+              - name: created
+                label: Дата открытия
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                required: true
+              - name: reported
+                label: Дата отчёта
+                type: date
+                options:
+                  format: yyyy-MM-dd
+              - name: closed
+                label: Дата закрытия
+                type: date
+                options:
+                  format: yyyy-MM-dd
+              - name: boostyReceivedMinor
+                label: Прогресс Boosty (автоматически)
+                type: number
+                options:
+                  min: 0
+                description: 'Целое число в минимальных единицах валюты. Для RUB: 100 ₽ = 10000 копеек.'
+                readonly: true
+              - name: links
+                label: Ссылки
+                type: object
+                fields:
+                  - name: url
+                    label: Адрес
+                    type: string
+                    pattern:
+                      regex: ^https://[^\s]+$
+                      message: Введите полный HTTPS-адрес.
+                    required: true
+                  - name: label
+                    label: Название
+                    component: localized-label
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{url}'
+              - name: relatedGoalIds
+                label: Связанные сборы (ID)
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                list: true
+                description:
+                  'Добавляйте ID существующих записей. Например: `boosty-841972`. Не меняйте ID уже связанных
+                  записей.'
+              - name: history
+                label: История сборов
+                type: object
+                fields:
+                  - name: date
+                    label: Дата
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+                  - name: note
+                    label: Запись
+                    component: localized-label
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{date}'
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{id}'
+          - name: operations
+            label: Журнал поступлений и расходов — только публичные подтверждённые сведения
+            type: object
+            fields:
+              - name: id
+                label: ID
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                required: true
+              - name: date
+                label: Дата
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                required: true
+              - name: currency
+                label: Код валюты
+                type: string
+                pattern: ^[A-Z]{3}$
+                required: true
+                default: RUB
+              - name: amountMinor
+                label: Сумма операции
+                type: number
+                options:
+                  min: 1
+                description: 'Целое число в минимальных единицах валюты. Для RUB: 100 ₽ = 10000 копеек.'
+                required: true
+              - name: type
+                label: Тип
+                type: select
+                options:
+                  values:
+                    - name: receipt
+                      label: Поступление
+                    - name: expense
+                      label: Расход
+                required: true
+              - name: origin
+                label: Источник
+                type: select
+                options:
+                  values:
+                    - name: manual
+                      label: Вручную
+                    - name: integration
+                      label: Интеграция
+                required: true
+                default: manual
+              - name: verification
+                label: Статус
+                type: select
+                options:
+                  values:
+                    - name: confirmed
+                      label: Подтверждено
+                    - name: estimate
+                      label: Оценка
+                required: true
+              - name: purpose
+                label: Назначение (без личных данных)
+                component: localized-label
+                required: true
+              - name: allocations
+                label: Распределение по сборам
+                type: object
+                fields:
+                  - name: goalId
+                    label: ID сбора
+                    type: string
+                    pattern:
+                      regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                      message: Латиница в нижнем регистре, цифры, дефисы.
+                    required: true
+                  - name: amountMinor
+                    label: Выделенная сумма
+                    type: number
+                    options:
+                      min: 1
+                    description: 'Целое число в минимальных единицах валюты. Для RUB: 100 ₽ = 10000 копеек.'
+                    required: true
+                list:
+                  min: 1
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{date} · {type}'
+  - name: library
+    label: Медиа и справочники
+    type: group
+    items:
+      - name: media-catalog
+        label: Медиакаталог
+        type: file
+        path: content/public/media.json
+        format: json
+        list: true
+        operations:
+          delete: false
+        fields:
+          - name: id
+            label: ID
+            type: string
+            pattern:
+              regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+              message: Латиница в нижнем регистре, цифры, дефисы.
+            required: true
+          - name: kind
+            label: Тип
+            type: select
+            options:
+              values:
+                - name: local
+                  label: Изображение из репозитория
+                - name: remote
+                  label: Изображение по HTTPS
+                - name: embed
+                  label: Видео
+            required: true
+          - name: src
+            label: Путь / URL изображения
+            type: string
+            description: 'Для local: media/имя.webp или media/uploads/имя.png. Для remote: HTTPS. Для embed оставьте пустым.'
+          - name: upload
+            label: Загрузить локальное изображение
             type: image
-            label: Заменить шаблон
             options:
               media: covers
-          - name: coverDescription
+            description: Для типа local. Если задано, оно используется вместо пути.
+          - name: provider
+            label: Видеоплощадка
+            type: select
+            options:
+              values:
+                - name: youtube
+                  label: YouTube
+                - name: vimeo
+                  label: Vimeo
+          - name: videoId
+            label: ID видео
             type: string
-            label: Описание изображения
+          - name: alt
+            label: Описание медиа
+            component: localized-label
+            required: true
+      - name: taxonomy
+        label: Рубрики и теги
+        type: file
+        path: content/public/taxonomy.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: kinds
+            label: Виды публикаций
+            type: object
+            fields:
+              - name: id
+                label: ID
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                required: true
+              - name: label
+                label: Название
+                component: localized-label
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{id}'
+          - name: categories
+            label: Категории
+            type: object
+            fields:
+              - name: id
+                label: ID
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                required: true
+              - name: label
+                label: Название
+                component: localized-label
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{id}'
+          - name: tags
+            label: Теги
+            type: object
+            fields:
+              - name: id
+                label: ID
+                type: string
+                pattern:
+                  regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                  message: Латиница в нижнем регистре, цифры, дефисы.
+                required: true
+              - name: label
+                label: Название
+                component: localized-label
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{id}'
+  - name: homepage
+    label: Главная — тексты
+    type: group
+    items:
+      - name: home-ru
+        label: Русский
+        type: file
+        path: messages/ru.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: studio
+            label: Слоган
+            type: string
+            required: true
+          - name: intro
+            label: Описание объединения
+            type: text
+            required: true
+      - name: home-uk
+        label: Українська
+        type: file
+        path: messages/uk.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: studio
+            label: Слоган
+            type: string
+            required: true
+          - name: intro
+            label: Описание объединения
+            type: text
+            required: true
+      - name: home-en
+        label: English
+        type: file
+        path: messages/en.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: studio
+            label: Слоган
+            type: string
+            required: true
+          - name: intro
+            label: Описание объединения
+            type: text
+            required: true
 settings:
   content:
     merge: true

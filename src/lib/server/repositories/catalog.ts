@@ -112,7 +112,11 @@ export function repositories(l: Locale) {
       .filter((h) => h.type !== 'changed')
       .sort((a, b) => b.date.localeCompare(a.date))[0];
     return {
-      avatar: x.avatar ? asset(x.avatar) : undefined,
+      avatar: x.avatarUpload
+        ? asset(x.avatarUpload.slice(1))
+        : x.avatar
+          ? asset(x.avatar)
+          : undefined,
       supportUrl: x.supportUrl,
       ...basic(
         x,

@@ -7,6 +7,7 @@ export default defineConfig({
     '**/directions.spec.ts',
     '**/reflow.spec.ts',
     '**/authors.spec.ts',
+    '**/editorial-content.spec.ts',
   ],
   projects: [
     {
