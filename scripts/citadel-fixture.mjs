@@ -18,7 +18,12 @@ export function prepareFixture(root, fixture, includeTests = false) {
     'vite.config.ts',
     'tsconfig.json',
     ...(includeTests
-      ? ['tests', 'playwright.config.ts', 'playwright.cross.config.ts']
+      ? [
+          'scripts',
+          'tests',
+          'playwright.config.ts',
+          'playwright.cross.config.ts',
+        ]
       : []),
   ]) {
     cpSync(join(root, name), join(fixture, name), {

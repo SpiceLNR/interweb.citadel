@@ -719,6 +719,13 @@ content:
     label: Казна
     type: group
     items:
+      - name: donate-stream-ranking
+        label: Рейтинг donate.stream — готовый публичный JSON
+        type: file
+        path: content/public/donate-stream-ranking.json
+        format: code
+        operations:
+          delete: false
       - name: boosty-ranking
         label: Рейтинг Boosty — готовый публичный JSON
         type: file

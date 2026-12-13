@@ -1,0 +1,36 @@
+name: Donate.Stream ranking preview
+on:
+  push:
+    branches: [editorial]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: donate-stream-ranking-preview
+  cancel-in-progress: false
+jobs:
+  read-widget:
+    if: github.ref == 'refs/heads/editorial' && vars.DONATE_STREAM_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Read restricted widget and prepare approved public ranking
+        env:
+          DONATE_STREAM_WIDGET_URL: ${{ secrets.DONATE_STREAM_WIDGET_URL }}
+          DONATE_STREAM_APPROVED_NAMES: ${{ secrets.DONATE_STREAM_APPROVED_NAMES }}
+          DONATE_STREAM_TOP_CONFIRMED: ${{ vars.DONATE_STREAM_TOP_CONFIRMED }}
+          DONATE_STREAM_OUTPUT_DIR: ${{ runner.temp }}/donate-stream-public
+        run: node scripts/sync-donate-stream.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: donate-stream-public-ranking
+          path: ${{ runner.temp }}/donate-stream-public/donate-stream-ranking.json
+          if-no-files-found: ignore
+          retention-days: 7
