@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { day } from './content.ts';
-function ranking<const S extends 'boosty' | 'donate-stream'>(source: S) {
+function ranking<const S extends 'boosty' | 'donate-stream' | 'donationalerts'>(
+  source: S,
+) {
   return z
     .strictObject({
       source: z.literal(source),
@@ -45,3 +47,4 @@ function ranking<const S extends 'boosty' | 'donate-stream'>(source: S) {
 }
 export const boostyRanking = ranking('boosty');
 export const donateStreamRanking = ranking('donate-stream');
+export const donationAlertsRanking = ranking('donationalerts');

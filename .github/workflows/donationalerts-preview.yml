@@ -1,0 +1,34 @@
+name: DonationAlerts ranking preview
+on:
+  push:
+    branches: [editorial]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: donationalerts-ranking-preview
+  cancel-in-progress: false
+jobs:
+  read-api:
+    if: github.ref == 'refs/heads/editorial' && vars.DONATIONALERTS_SYNC_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Verify API access and prepare approved ranking
+        env:
+          DONATIONALERTS_ACCESS_TOKEN: ${{ secrets.DONATIONALERTS_ACCESS_TOKEN }}
+          DONATIONALERTS_HISTORY_CONFIRMED: ${{ vars.DONATIONALERTS_HISTORY_CONFIRMED }}
+          DONATIONALERTS_APPROVED_NAMES: ${{ secrets.DONATIONALERTS_APPROVED_NAMES }}
+          DONATIONALERTS_EXCLUDED_IDS: ${{ secrets.DONATIONALERTS_EXCLUDED_IDS }}
+          DONATIONALERTS_OUTPUT_DIR: ${{ runner.temp }}/donationalerts-public
+        run: node scripts/sync-donationalerts.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: donationalerts-public-ranking
+          path: ${{ runner.temp }}/donationalerts-public/donationalerts-ranking.json
+          if-no-files-found: ignore
+          retention-days: 7

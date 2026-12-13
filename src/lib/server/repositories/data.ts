@@ -4,7 +4,9 @@ import { finance } from '../../schemas/finance.ts';
 import {
   boostyRanking,
   donateStreamRanking,
+  donationAlertsRanking,
 } from '../../schemas/support-ranking.ts';
+import alertsRank from '../../../../content/public/donationalerts-ranking.json';
 import donateRank from '../../../../content/public/donate-stream-ranking.json';
 import boostyRank from '../../../../content/public/boosty-ranking.json';
 import { validate } from './validate.ts';
@@ -37,3 +39,6 @@ export const verifiedBoostyRanking = boostyRanking.parse(boostyRank);
 
 export const verifiedDonateStreamRanking =
   donateStreamRanking.parse(donateRank);
+
+export const verifiedDonationAlertsRanking =
+  donationAlertsRanking.parse(alertsRank);

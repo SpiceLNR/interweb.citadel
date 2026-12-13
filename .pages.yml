@@ -719,6 +719,13 @@ content:
     label: Казна
     type: group
     items:
+      - name: donationalerts-ranking
+        label: Рейтинг DonationAlerts — готовый публичный JSON
+        type: file
+        path: content/public/donationalerts-ranking.json
+        format: code
+        operations:
+          delete: false
       - name: donate-stream-ranking
         label: Рейтинг donate.stream — готовый публичный JSON
         type: file
