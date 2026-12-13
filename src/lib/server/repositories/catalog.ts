@@ -41,6 +41,7 @@ export function repositories(l: Locale) {
       path: prefix + x.slug + '/',
       title: t.title,
       summary: t.summary,
+      searchText: t.body?.join(' '),
       lang: t.lang,
       demo: x.demo,
       badge,
@@ -221,7 +222,9 @@ export function repositories(l: Locale) {
         {
           ...card,
           badge: ui(l, 'archive_project'),
-          searchText: names(authors).join(' '),
+          searchText: [card.searchText, ...names(authors)]
+            .filter(Boolean)
+            .join(' '),
           facets: { ...card.facets, project: [p.id], author: authors },
         },
         'project',
@@ -440,6 +443,7 @@ export function repositories(l: Locale) {
       const p = d.projects.find((x) => x.slug === slug);
       if (!p) return;
       const v = base(proj(p));
+      v.body = translated(p.translations, l, p.originalLocale).body ?? [];
       v.groups = [
         { title: 'related', items: PublicationRepository.forProject(p.id) },
         {
