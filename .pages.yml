@@ -719,6 +719,13 @@ content:
     label: Казна
     type: group
     items:
+      - name: boosty-ranking
+        label: Рейтинг Boosty — готовый публичный JSON
+        type: file
+        path: content/public/boosty-ranking.json
+        format: code
+        operations:
+          delete: false
       - name: treasury
         label: Казна
         type: file

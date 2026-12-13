@@ -1,6 +1,8 @@
 import projectImages from '../../../../content/public/project-covers.json';
 import { catalog, projectCovers } from '../../schemas/content.ts';
 import { finance } from '../../schemas/finance.ts';
+import { boostyRanking } from '../../schemas/support-ranking.ts';
+import boostyRank from '../../../../content/public/boosty-ranking.json';
 import { validate } from './validate.ts';
 import projects from '../../../../content/public/projects.json';
 import publications from '../../../../content/public/publications.json';
@@ -27,3 +29,4 @@ export const data = catalog.parse({
 });
 export const accounts = finance.parse(funding);
 validate(data, accounts);
+export const verifiedBoostyRanking = boostyRanking.parse(boostyRank);

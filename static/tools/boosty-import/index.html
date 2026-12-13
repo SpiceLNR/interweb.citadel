@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <title>Импорт Boosty · Interweb Citadel</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="seal">INTERWEB CITADEL · РЕДАКТОР</p>
+        <h1>Импорт Boosty</h1>
+        <p>
+          Подготовка рейтинга меценатов для Казны. Исходный файл обрабатывается
+          только в памяти браузера. Ничего не отправляется на сервер и не
+          сохраняется автоматически.
+        </p>
+      </header>
+      <section aria-labelledby="load-title">
+        <h2 id="load-title">1. Полный отчёт</h2>
+        <p>
+          Boosty → Мои доходы → Полная статистика блога. Выберите отчёт за всё
+          время.
+        </p>
+        <label for="file">Файл stat-all.csv (до 10 МБ)</label>
+        <input id="file" type="file" accept=".csv,text/csv" />
+        <button id="clear" type="button">Очистить данные</button>
+        <p role="status" id="status" aria-live="polite">Отчёт не выбран.</p>
+      </section>
+      <section id="mapping" hidden aria-labelledby="mapping-title">
+        <h2 id="mapping-title">2. Правила расчёта</h2>
+        <p>
+          В первом непустом отчёте проверьте значения по кабинету Boosty. Не
+          угадывайте назначение операции или комиссии.
+        </p>
+        <label for="amount">Поле фактической суммы в рублях</label>
+        <select id="amount">
+          <option value="">Выберите после сверки</option>
+          <option value="money">money</option>
+          <option value="money_without_fee">money_without_fee</option>
+        </select>
+        <div id="types"></div>
+        <label class="check"
+          ><input id="confirmed" type="checkbox" /> Я подтвердил, что отчёт за
+          всё время в рублях, поле суммы и назначение каждого типа
+          проверены.</label
+        >
+        <button id="calculate" type="button">Рассчитать рейтинг</button>
+        <p id="calc-status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="results" hidden aria-labelledby="results-title">
+        <h2 id="results-title">3. Допуск к публикации</h2>
+        <p id="summary"></p>
+        <p>
+          В рейтинг попадут первые пять по сумме среди участников, чьи
+          псевдонимы вы подтвердили для публикации. Суммы видны только здесь.
+        </p>
+        <div id="candidates"></div>
+        <button type="button" id="more" hidden>Показать ещё</button>
+        <label for="date">Дата выгрузки отчёта</label
+        ><input id="date" type="date" />
+        <label class="check"
+          ><input id="approval" type="checkbox" /> Я проверил неполные /
+          повторяющиеся строки (если есть), разрешение на публикацию псевдонимов
+          и итоговый список.</label
+        >
+        <button id="prepare" type="button">Подготовить публичный JSON</button>
+        <p id="output-status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="output" hidden aria-labelledby="output-title">
+        <h2 id="output-title">4. Сохранение в панели</h2>
+        <p>
+          Скопируйте только этот JSON в Pages CMS → editorial → Казна → Рейтинг
+          Boosty. Сохраните и дождитесь проверки. Старый список заменяется
+          целиком. Исходный CSV не загружайте в репозиторий.
+        </p>
+        <label for="json">Публичный JSON без контактных данных и сумм</label>
+        <textarea id="json" readonly rows="12" spellcheck="false"></textarea>
+        <div class="actions">
+          <button type="button" id="copy">Скопировать JSON</button
+          ><button type="button" id="download">
+            Скачать boosty-ranking.json
+          </button>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </section>
+      <footer>
+        Инструмент не выполняет платежи и не подключается к аккаунту Boosty.
+        Закройте страницу или нажмите «Очистить данные», чтобы удалить
+        загруженные данные из памяти интерфейса.
+      </footer>
+    </main>
+  </body>
+</html>
