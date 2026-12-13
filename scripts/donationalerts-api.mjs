@@ -5,6 +5,35 @@ export const endpoint =
 const MAX_PAGES = 100;
 const MAX_BYTES = 2_000_000;
 
+const safeMessages = Object.freeze({
+  TOKEN_FORMAT: 'Stored token has an invalid format.',
+  NETWORK: 'Network failure, timeout or unexpected redirect.',
+  HTTP_401: 'HTTP 401: access token rejected or expired.',
+  HTTP_403: 'HTTP 403: access denied by API.',
+  HTTP_429: 'HTTP 429: request rate limited.',
+  HTTP_OTHER: 'API returned another unsuccessful HTTP status.',
+  RESPONSE_SIZE: 'API response exceeded the safety limit.',
+  JSON: 'API response is not valid JSON.',
+  DATA_SHAPE: 'API returned an unexpected data list.',
+  META_SHAPE: 'API pagination metadata is missing or invalid.',
+  META_INCONSISTENT:
+    'Pagination changed during the request or exceeded the limit.',
+  ROW: 'API record shape was unexpected or repeated.',
+  INCOMPLETE: 'History is incomplete.',
+});
+export class ApiDiagnostic extends Error {
+  /** @param {keyof typeof safeMessages} code */
+  constructor(code) {
+    super(safeMessages[code]);
+    this.code = code;
+  }
+}
+export function diagnosticMessage(error) {
+  return error instanceof ApiDiagnostic
+    ? safeMessages[error.code]
+    : 'Unexpected local error.';
+}
+
 /** @param {unknown} value */
 function safeInteger(value) {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
@@ -12,38 +41,71 @@ function safeInteger(value) {
 
 /** @param {string} token @param {typeof fetch} request */
 export async function readHistory(token, request = fetch) {
-  if (!token || !/^[\x21-\x7e]+$/.test(token)) throw Error('Invalid token');
+  if (!token || !/^[\x21-\x7e]+$/.test(token))
+    throw new ApiDiagnostic('TOKEN_FORMAT');
   const seen = new Set();
   const rows = [];
   let total = null;
   let last = null;
   for (let page = 1; page <= MAX_PAGES; page++) {
     // Do not follow API-provided URLs or redirects with a bearer credential.
-    const response = await request(endpoint + '?page=' + page, {
-      method: 'GET',
-      headers: { Authorization: 'Bearer ' + token, Accept: 'application/json' },
-      redirect: 'error',
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!response.ok) throw Error('API request failed');
-    const body = await response.text();
-    if (body.length > MAX_BYTES) throw Error('Response too large');
-    const result = JSON.parse(body);
+    let response;
+    try {
+      response = await request(endpoint + '?page=' + page, {
+        method: 'GET',
+        headers: {
+          Authorization: 'Bearer ' + token,
+          Accept: 'application/json',
+        },
+        redirect: 'error',
+        signal: AbortSignal.timeout(20000),
+      });
+    } catch {
+      throw new ApiDiagnostic('NETWORK');
+    }
+    if (!response.ok) {
+      const code =
+        response.status === 401
+          ? 'HTTP_401'
+          : response.status === 403
+            ? 'HTTP_403'
+            : response.status === 429
+              ? 'HTTP_429'
+              : 'HTTP_OTHER';
+      throw new ApiDiagnostic(code);
+    }
+    let body;
+    try {
+      body = await response.text();
+    } catch {
+      throw new ApiDiagnostic('NETWORK');
+    }
+    if (body.length > MAX_BYTES) throw new ApiDiagnostic('RESPONSE_SIZE');
+    let result;
+    try {
+      result = JSON.parse(body);
+    } catch {
+      throw new ApiDiagnostic('JSON');
+    }
+    if (!Array.isArray(result?.data)) throw new ApiDiagnostic('DATA_SHAPE');
     const meta = result?.meta;
     if (
-      !Array.isArray(result?.data) ||
       !safeInteger(meta?.total) ||
       !safeInteger(meta?.last_page) ||
       meta.last_page < 1 ||
+      !safeInteger(meta.current_page) ||
+      !safeInteger(meta.per_page) ||
+      meta.per_page < 1
+    )
+      throw new ApiDiagnostic('META_SHAPE');
+    if (
       meta.last_page > MAX_PAGES ||
       meta.current_page !== page ||
-      !safeInteger(meta.per_page) ||
-      meta.per_page < 1 ||
       result.data.length > meta.per_page ||
       (last !== null && last !== meta.last_page) ||
       (total !== null && total !== meta.total)
     )
-      throw Error('Unknown or inconsistent API pagination');
+      throw new ApiDiagnostic('META_INCONSISTENT');
     total = meta.total;
     last = meta.last_page;
     for (const row of result.data) {
@@ -56,7 +118,7 @@ export async function readHistory(token, request = fetch) {
         typeof row.currency !== 'string' ||
         !(typeof row.amount === 'number' || typeof row.amount === 'string')
       )
-        throw Error('Unknown or duplicate record');
+        throw new ApiDiagnostic('ROW');
       seen.add(row.id);
       // Drop messages, times, profile details and all unused fields immediately.
       rows.push({
@@ -68,12 +130,12 @@ export async function readHistory(token, request = fetch) {
       });
     }
     if (page === last) {
-      if (rows.length !== total) throw Error('Incomplete history');
+      if (rows.length !== total) throw new ApiDiagnostic('INCOMPLETE');
       return rows;
     }
-    if (!result.data.length) throw Error('Unexpected empty page');
+    if (!result.data.length) throw new ApiDiagnostic('INCOMPLETE');
   }
-  throw Error('Too many pages');
+  throw new ApiDiagnostic('META_INCONSISTENT');
 }
 
 /** @param {string} name */

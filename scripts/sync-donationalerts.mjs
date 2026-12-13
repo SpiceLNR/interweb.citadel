@@ -1,5 +1,6 @@
 import {
   readHistory,
+  diagnosticMessage,
   aggregateRub,
   excludedIds,
   publicRanking,
@@ -8,7 +9,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 async function run() {
-  const token = process.env.DONATIONALERTS_ACCESS_TOKEN ?? '';
+  const token = (process.env.DONATIONALERTS_ACCESS_TOKEN ?? '').trim();
   if (!token) {
     console.log('DonationAlerts: secret not configured; skipped.');
     return;
@@ -51,10 +52,12 @@ async function run() {
     'DonationAlerts: approved rank-only preview prepared; no content files changed.',
   );
 }
-run().catch(() => {
+run().catch((error) => {
   // Never log response bodies, raw names, amounts, credentials, or exceptions.
   console.error(
-    'DonationAlerts: check failed safely; last approved ranking unchanged.',
+    'DonationAlerts: ' +
+      diagnosticMessage(error) +
+      ' Last approved ranking unchanged.',
   );
   process.exitCode = 1;
 });

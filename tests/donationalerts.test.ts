@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   readHistory,
+  diagnosticMessage,
   endpoint,
   aggregateRub,
   excludedIds,
@@ -37,6 +38,32 @@ const page = (
   );
 
 describe('DonationAlerts read-only integration', () => {
+  it('uses fixed safe diagnostics and does not print response bodies or arbitrary exceptions', async () => {
+    for (const [status, expected] of [
+      [401, 'HTTP 401'],
+      [403, 'HTTP 403'],
+      [429, 'HTTP 429'],
+    ] as const) {
+      try {
+        await readHistory(
+          'fixture',
+          vi
+            .fn<typeof fetch>()
+            .mockResolvedValue(
+              new Response('confidential test body', { status }),
+            ),
+        );
+        throw Error('Expected failure');
+      } catch (error) {
+        expect(diagnosticMessage(error)).toContain(expected);
+        expect(diagnosticMessage(error)).not.toContain('confidential');
+      }
+    }
+    expect(diagnosticMessage(new Error('private-token'))).toBe(
+      'Unexpected local error.',
+    );
+  });
+
   it('requests only official paginated endpoint and discards unneeded data', async () => {
     const mock = vi
       .fn<typeof fetch>()
