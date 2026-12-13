@@ -10,7 +10,8 @@ export type Facet =
   | 'platform'
   | 'kind'
   | 'year'
-  | 'role';
+  | 'role'
+  | 'archive_type';
 export type Funding = {
   target: number;
   currency: string;

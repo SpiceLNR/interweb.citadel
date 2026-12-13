@@ -19,7 +19,7 @@
   "chronicle_intro": "Field notes, releases and work in progress from across the studio.",
   "projects_intro": "Explore the tools, worlds and creative experiments taking shape at Interweb.",
   "network_intro": "People, collaborators and platforms connected to the studio.",
-  "archives_intro": "Search publications and events by year, direction or project.",
+  "archives_intro": "The history of Interweb: founding, project creation, membership milestones, events and publications.",
   "treasury_intro": "Dedicated fundraisers and ongoing support for creators, projects and the collective.",
   "open_treasury": "Open Treasury",
   "demo": "Demo",
@@ -124,5 +124,13 @@
   "event_participant": "Event participant",
   "personal_links": "Personal links",
   "personal_platforms": "Personal platforms",
-  "biography": "Biography"
+  "biography": "Biography",
+  "archive_search_hint": "Name, project",
+  "archive_type": "Record type",
+  "archive_project": "Project creation",
+  "archive_membership": "Membership history",
+  "archive_event": "Event",
+  "archive_publication": "Publication",
+  "archive_person": "Person",
+  "archive_empty": "No archival records yet."
 }

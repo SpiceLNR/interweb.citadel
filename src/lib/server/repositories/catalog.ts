@@ -198,6 +198,102 @@ export function repositories(l: Locale) {
       ),
   };
   const DirectionRepository = { all: () => d.directions.map(direction) };
+  function archive(): Card[] {
+    const entries: Card[] = [];
+    const add = (card: Card, type: string, suffix = card.id) => {
+      if (!card.date || card.demo) return;
+      entries.push({
+        ...card,
+        id: type + ':' + suffix,
+        facets: {
+          ...card.facets,
+          year: [card.date.slice(0, 4)],
+          archive_type: [type],
+        },
+      });
+    };
+    const names = (ids: string[]) =>
+      d.people.filter((p) => ids.includes(p.id)).map((p) => person(p).title);
+    for (const p of d.projects) {
+      const card = proj(p);
+      const authors = [...new Set([...p.authorIds, ...p.memberIds])];
+      add(
+        {
+          ...card,
+          badge: ui(l, 'archive_project'),
+          searchText: names(authors).join(' '),
+          facets: { ...card.facets, project: [p.id], author: authors },
+        },
+        'project',
+      );
+    }
+    for (const p of d.people) {
+      const card = person(p);
+      for (const [i, h] of p.history.entries()) {
+        add(
+          {
+            ...card,
+            title: ui(l, h.type),
+            summary: [
+              card.title,
+              ...dirs(h.directionIds).map((d) => d.title),
+            ].join(' · '),
+            lang: l,
+            date: h.date,
+            badge: ui(l, 'archive_membership'),
+            direction: h.directionIds[0] ?? '',
+            projectTitles: [],
+            searchText: card.title,
+            facets: { direction: h.directionIds, author: [p.id] },
+          },
+          'membership',
+          p.id + ':' + i,
+        );
+      }
+    }
+    for (const e of d.events) {
+      const card = evt(e);
+      const authors = [...new Set(e.participants.map((p) => p.personId))];
+      add(
+        {
+          ...card,
+          searchText: [
+            translated(e.translations, l, e.originalLocale).body?.join(' '),
+            ...names(authors),
+          ]
+            .filter(Boolean)
+            .join(' '),
+          projectTitles: e.projectIds.map(
+            (id) => proj(d.projects.find((p) => p.id === id)!).title,
+          ),
+          facets: { ...card.facets, author: authors },
+        },
+        'event',
+      );
+    }
+    for (const p of d.publications) {
+      const card = pub(p);
+      const participants = d.events
+        .filter((e) => p.eventIds.includes(e.id))
+        .flatMap((e) => e.participants.map((p) => p.personId));
+      const authors = [...new Set([...p.authorIds, ...participants])];
+      add(
+        {
+          ...card,
+          badge: ui(l, 'archive_publication') + ' · ' + card.badge,
+          searchText: [
+            translated(p.translations, l, p.originalLocale).body?.join(' '),
+            ...names(authors),
+          ]
+            .filter(Boolean)
+            .join(' '),
+          facets: { ...card.facets, author: authors },
+        },
+        'publication',
+      );
+    }
+    return newest(entries);
+  }
   function list(section: Section): List {
     let items: Card[], fields: Facet[];
     switch (section) {
@@ -210,18 +306,8 @@ export function repositories(l: Locale) {
         fields = ['direction', 'role'];
         break;
       case 'archives':
-        items = newest([
-          ...d.publications.map((x) => ({
-            ...pub(x),
-            searchText: translated(
-              x.translations,
-              l,
-              x.originalLocale,
-            ).body?.join(' '),
-          })),
-          ...EventRepository.all(),
-        ]);
-        fields = ['direction', 'project', 'year'];
+        items = archive();
+        fields = ['archive_type', 'direction', 'project', 'author', 'year'];
         break;
       default:
         items = chronicle();
@@ -236,6 +322,15 @@ export function repositories(l: Locale) {
           return person(d.people.find((x) => x.id === id)!).title;
         case 'direction':
           return dirs([id])[0].title;
+        case 'archive_type':
+          return ui(
+            l,
+            ('archive_' + id) as
+              | 'archive_project'
+              | 'archive_membership'
+              | 'archive_event'
+              | 'archive_publication',
+          );
         case 'role':
           return ui(l, id as ReturnType<typeof memberRole>);
         case 'kind':
@@ -347,6 +442,12 @@ export function repositories(l: Locale) {
       const v = base(proj(p));
       v.groups = [
         { title: 'related', items: PublicationRepository.forProject(p.id) },
+        {
+          title: 'events',
+          items: newest(
+            d.events.filter((e) => e.projectIds.includes(p.id)).map(evt),
+          ),
+        },
         { title: 'authors', items: people(p.authorIds) },
         { title: 'team', items: people(p.memberIds, 'project_member') },
         { title: 'directions', items: dirs(p.directionIds) },
@@ -438,6 +539,7 @@ export function repositories(l: Locale) {
       const e = d.events.find((x) => x.slug === slug);
       if (!e) return;
       const v = base(evt(e));
+      v.body = translated(e.translations, l, e.originalLocale).body ?? [];
       v.groups = [
         {
           title: 'participants',

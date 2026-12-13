@@ -10,6 +10,7 @@
     ChevronDown,
     Users,
     Info,
+    Archive,
   } from '@lucide/svelte';
   import { ui, type Key } from '../i18n/ui.ts';
   import { route } from '../i18n/paths.ts';
@@ -17,7 +18,7 @@
   import type { Locale } from '../types/locale.ts';
   import { filtered } from './filter.ts';
   import Story from '../components/Story.svelte';
-  import Rows from '../components/Rows.svelte';
+  import ArchiveTimeline from '../components/ArchiveTimeline.svelte';
   import Platforms from '../components/Platforms.svelte';
   let { l, model }: { l: Locale; model: List } = $props();
   let ready = $state(false),
@@ -32,7 +33,11 @@
   );
   let items = $derived(filtered(model.items, params));
   let fields = $derived(
-    Object.keys(model.options).filter((k) => k !== 'direction') as Facet[],
+    Object.keys(model.options).filter((k) =>
+      model.section === 'archives'
+        ? k !== 'archive_type' && model.options[k as Facet]?.length
+        : k !== 'direction',
+    ) as Facet[],
   );
   let current = $derived(
     [...params].filter(
@@ -47,6 +52,7 @@
           'tag',
           'year',
           'role',
+          'archive_type',
           'q',
           'from',
           'to',
@@ -92,11 +98,15 @@
         aria-label={ui(l, 'search')}
         placeholder={ui(
           l,
-          model.section === 'network' ? 'network_search_hint' : 'search_hint',
+          model.section === 'network'
+            ? 'network_search_hint'
+            : model.section === 'archives'
+              ? 'archive_search_hint'
+              : 'search_hint',
         )}
         oninput={(e) => change('q', e.currentTarget.value)}
       />
-    </label>{#if fields.length || model.section === 'chronicle'}<button
+    </label>{#if fields.length || model.section === 'chronicle' || model.section === 'archives'}<button
         class="btn ghost"
         aria-expanded={expanded}
         onclick={() => (expanded = !expanded)}
@@ -106,7 +116,26 @@
         />
       </button>{/if}
   </div>
-  {#if model.options.direction?.length}<div class="tabs">
+  {#if model.section === 'archives' && model.options.archive_type?.length}
+    <div class="tabs" role="group" aria-label={ui(l, 'archive_type')}>
+      <button
+        aria-pressed={!params.get('archive_type')}
+        onclick={() => change('archive_type', '')}
+      >
+        {ui(l, 'all')}
+      </button>
+      {#each model.options.archive_type as opt}
+        <button
+          aria-pressed={params.get('archive_type') === opt.id}
+          onclick={() => change('archive_type', opt.id)}
+        >
+          {opt.title}
+        </button>
+      {/each}
+    </div>
+  {:else if model.section !== 'archives' && model.options.direction?.length}<div
+      class="tabs"
+    >
       <button
         aria-pressed={!params.get('direction')}
         onclick={() => change('direction', '')}
@@ -121,7 +150,12 @@
     </div>{/if}
   {#if expanded}<div class="filter-panel">
       {#each fields as k}<label>
-          {ui(l, k)}<select
+          {ui(
+            l,
+            model.section === 'archives' && k === 'author'
+              ? 'archive_person'
+              : k,
+          )}<select
             value={params.get(k) || ''}
             onchange={(e) => change(k, e.currentTarget.value)}
           >
@@ -131,7 +165,7 @@
                 {o.title}
               </option>{/each}
           </select>
-        </label>{/each}{#if model.section === 'chronicle'}{#each ['from', 'to'] as k}<label>
+        </label>{/each}{#if model.section === 'chronicle' || model.section === 'archives'}{#each ['from', 'to'] as k}<label>
             {ui(l, k as Key)}<input
               type="date"
               value={params.get(k) || ''}
@@ -141,9 +175,14 @@
     </div>{/if}
   {#if current.length}<div class="chips">
       {#each current as [k, v]}<button onclick={() => change(k, '')}>
-          {ui(l, k === 'q' ? 'search' : (k as Key))} · {model.options[
-            k as Facet
-          ]?.find((o) => o.id === v)?.title ?? v} ×
+          {ui(
+            l,
+            k === 'q'
+              ? 'search'
+              : model.section === 'archives' && k === 'author'
+                ? 'archive_person'
+                : (k as Key),
+          )} · {model.options[k as Facet]?.find((o) => o.id === v)?.title ?? v} ×
         </button>{/each}<button onclick={reset}>{ui(l, 'reset')}</button>
     </div>{/if}
   <div class="result">
@@ -158,19 +197,20 @@
       <BookOpen size={22} />
       <h2>{ui(l, 'chronicle_empty')}</h2>
     </div>
+  {:else if model.section === 'archives' && !model.items.length && !current.length}
+    <div class="empty">
+      <Archive size={22} />
+      <h2>{ui(l, 'archive_empty')}</h2>
+    </div>
   {:else if !items.length}<div class="empty">
       <Search />
       <h2>{ui(l, 'no_match')}</h2>
       <p>{ui(l, 'no_match_desc')}</p>
       <button class="btn ghost" onclick={reset}>{ui(l, 'reset')}</button>
-    </div>{:else if model.section === 'archives'}{#each [...new Set(items.map( (x) => x.date?.slice(0, 4) ))] as year}<section
-        class="sub"
-      >
-        <h2>{year}</h2>
-        <Rows {l} items={items.filter((x) => x.date?.slice(0, 4) === year)} />
-      </section>{/each}{:else if model.section === 'network'}<div
-      class="card-grid"
-    >
+    </div>{:else if model.section === 'archives'}<ArchiveTimeline
+      {l}
+      {items}
+    />{:else if model.section === 'network'}<div class="card-grid">
       {#each items as p}<a class="person plate-frame" href={route(l, p.path)}>
           {#if p.avatar}<img
               class="avatar"
