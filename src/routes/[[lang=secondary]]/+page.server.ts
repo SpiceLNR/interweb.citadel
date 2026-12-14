@@ -1,5 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { language, locales } from '#lib/types/locale.ts';
+import { verifiedHonours } from '#lib/server/repositories/data.ts';
 import { repositories } from '#lib/server/repositories/catalog.ts';
 export const entries = () =>
   locales.map((l) => (l === 'en' ? {} : { lang: l }));
@@ -14,5 +15,6 @@ export const load: PageServerLoad = ({ params }) => {
     authors: r.ParticipantRepository.all().filter((p) => p.supportUrl),
     socialLinks: r.PlatformRepository.officialLinks(),
     heroAlt: r.heroAlt,
+    honours: verifiedHonours,
   };
 };

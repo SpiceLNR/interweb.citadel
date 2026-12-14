@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import { day } from './content.ts';
-function ranking<const S extends 'boosty' | 'donate-stream' | 'donationalerts'>(
-  source: S,
-) {
+function ranking<
+  const S extends
+    'boosty' | 'donate-stream' | 'donationalerts' | 'patrons' | 'donors',
+>(source: S) {
   return z
     .strictObject({
       source: z.literal(source),
@@ -48,3 +49,10 @@ function ranking<const S extends 'boosty' | 'donate-stream' | 'donationalerts'>(
 export const boostyRanking = ranking('boosty');
 export const donateStreamRanking = ranking('donate-stream');
 export const donationAlertsRanking = ranking('donationalerts');
+
+export const supportHonours = z.strictObject({
+  patrons: ranking('patrons'),
+  donors: ranking('donors'),
+});
+export type SupportHonours = z.infer<typeof supportHonours>;
+export type HonourSnapshot = SupportHonours['patrons' | 'donors'];

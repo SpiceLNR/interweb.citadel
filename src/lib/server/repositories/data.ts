@@ -5,7 +5,9 @@ import {
   boostyRanking,
   donateStreamRanking,
   donationAlertsRanking,
+  supportHonours,
 } from '../../schemas/support-ranking.ts';
+import honours from '../../../../content/public/support-honours.json';
 import alertsRank from '../../../../content/public/donationalerts-ranking.json';
 import donateRank from '../../../../content/public/donate-stream-ranking.json';
 import boostyRank from '../../../../content/public/boosty-ranking.json';
@@ -42,3 +44,5 @@ export const verifiedDonateStreamRanking =
 
 export const verifiedDonationAlertsRanking =
   donationAlertsRanking.parse(alertsRank);
+
+export const verifiedHonours = supportHonours.parse(honours);

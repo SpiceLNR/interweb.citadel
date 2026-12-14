@@ -719,6 +719,13 @@ content:
     label: Казна
     type: group
     items:
+      - name: support-honours
+        label: Витражи меценатов и донатеров — проверенные рейтинги
+        type: file
+        path: content/public/support-honours.json
+        format: code
+        operations:
+          delete: false
       - name: donationalerts-ranking
         label: Рейтинг DonationAlerts — готовый публичный JSON
         type: file

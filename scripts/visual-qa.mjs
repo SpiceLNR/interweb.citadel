@@ -29,6 +29,7 @@ const env = {
   ...process.env,
   BASE_PATH: '',
   VITE_DEMO_AUTHORS: 'true',
+  VITE_DEMO_HONOURS: 'true',
   TZ: 'UTC',
 };
 function run(script, scriptArgs, cwd, overrides = {}) {

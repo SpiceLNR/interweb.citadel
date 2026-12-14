@@ -132,5 +132,10 @@
   "archive_event": "Подія",
   "archive_publication": "Публікація",
   "archive_person": "Людина",
-  "archive_empty": "Архівних записів поки немає."
+  "archive_empty": "Архівних записів поки немає.",
+  "honour_patrons": "Меценати",
+  "honour_donors": "Донатери",
+  "honour_all_time": "За весь час",
+  "honour_empty": "Поки немає підтверджених імен",
+  "honour_updated": "Оновлено"
 }

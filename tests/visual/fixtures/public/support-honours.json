@@ -1,0 +1,14 @@
+{
+  "patrons": {
+    "source": "patrons",
+    "period": "all-time",
+    "asOf": null,
+    "entries": []
+  },
+  "donors": {
+    "source": "donors",
+    "period": "all-time",
+    "asOf": null,
+    "entries": []
+  }
+}

@@ -132,5 +132,10 @@
   "archive_event": "Event",
   "archive_publication": "Publication",
   "archive_person": "Person",
-  "archive_empty": "No archival records yet."
+  "archive_empty": "No archival records yet.",
+  "honour_patrons": "Patrons",
+  "honour_donors": "Donors",
+  "honour_all_time": "All time",
+  "honour_empty": "Awaiting verified names",
+  "honour_updated": "Updated"
 }

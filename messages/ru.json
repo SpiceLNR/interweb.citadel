@@ -132,5 +132,10 @@
   "archive_event": "Событие",
   "archive_publication": "Публикация",
   "archive_person": "Человек",
-  "archive_empty": "Архивных записей пока нет."
+  "archive_empty": "Архивных записей пока нет.",
+  "honour_patrons": "Меценаты",
+  "honour_donors": "Донатеры",
+  "honour_all_time": "За всё время",
+  "honour_empty": "Пока нет подтверждённых имён",
+  "honour_updated": "Обновлено"
 }

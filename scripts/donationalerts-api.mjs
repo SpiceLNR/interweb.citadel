@@ -28,6 +28,7 @@ export class ApiDiagnostic extends Error {
     this.code = code;
   }
 }
+/** @param {unknown} error */
 export function diagnosticMessage(error) {
   return error instanceof ApiDiagnostic
     ? safeMessages[error.code]
