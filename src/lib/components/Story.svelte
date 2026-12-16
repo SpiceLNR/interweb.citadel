@@ -10,7 +10,29 @@
 
 <a class={'story plate-frame ' + item.direction} href={route(l, item.path)}>
   {#if item.image}<div class="cover">
-      <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+      {#if item.image.src.endsWith('/media/hydra.webp')}
+        {@const wide = item.image.src}
+        {@const compact = wide.replace('hydra.webp', 'hydra-card.webp')}
+        <picture>
+          <source
+            media="(min-width: 571px) and (prefers-reduced-motion: no-preference)"
+            srcset={compact.replace('.webp', '.gif')}
+          />
+          <source media="(min-width: 571px)" srcset={compact} />
+          <source
+            media="(prefers-reduced-motion: no-preference)"
+            srcset={wide.replace('.webp', '.gif')}
+          />
+          <img
+            class="player-banner"
+            src={wide}
+            alt={item.image.alt}
+            loading="lazy"
+          />
+        </picture>
+      {:else}
+        <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+      {/if}
     </div>{/if}
   <div class="story-text">
     <div class="eyebrow card-tag">
@@ -28,3 +50,10 @@
       </time>{/if}
   </div>
 </a>
+
+<style>
+  .cover img.player-banner {
+    object-fit: contain;
+    background: #080d0a;
+  }
+</style>

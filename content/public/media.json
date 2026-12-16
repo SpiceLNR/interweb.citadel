@@ -48,5 +48,15 @@
       "ru": "Схема звука SoundBimba в теме «Бимба»",
       "uk": "Схема звуку SoundBimba в темі «Бімба»"
     }
+  },
+  {
+    "id": "hydra-music",
+    "kind": "local",
+    "src": "media/hydra.webp",
+    "alt": {
+      "ru": "Hydra Music — плейлисты и плеер на Android",
+      "en": "Hydra Music playlists and player on Android",
+      "uk": "Hydra Music — плейлисти та програвач на Android"
+    }
   }
 ]

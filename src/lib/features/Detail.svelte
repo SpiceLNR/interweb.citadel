@@ -105,13 +105,26 @@
       </div>
     {/if}
   </header>
-  {#if item.image}<img
-      class="detail-cover"
-      class:project-cover={model.section === 'projects'}
-      class:article-cover={isPublication}
-      src={item.image.src}
-      alt={item.image.alt}
-    />{/if}
+  {#if item.image}
+    {#if item.image.src.endsWith('/media/hydra.webp')}<picture>
+        <source
+          media="(prefers-reduced-motion: no-preference)"
+          srcset={item.image.src.replace('.webp', '.gif')}
+        />
+        <img
+          class="detail-cover project-cover"
+          src={item.image.src}
+          alt={item.image.alt}
+        />
+      </picture>{:else}
+      <img
+        class="detail-cover"
+        class:project-cover={model.section === 'projects'}
+        class:article-cover={isPublication}
+        src={item.image.src}
+        alt={item.image.alt}
+      />
+    {/if}{/if}
   <div class="detail-grid">
     <article
       class:plate-frame={isPublication}
