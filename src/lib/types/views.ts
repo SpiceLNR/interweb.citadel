@@ -32,6 +32,7 @@ export type Card = {
   image?: { src: string; alt: string };
   avatar?: string;
   persona?: boolean;
+  archived?: boolean;
   studioSupport?: boolean;
   beneficiary?: string;
   supportUrl?: string;

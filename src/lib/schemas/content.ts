@@ -167,12 +167,16 @@ const person = z
   .strictObject({
     ...base,
     personaStatus: optionalField(
-      z.enum([
-        'stage_active',
-        'stage_break',
-        'stage_graduated',
-        'stage_archive',
-      ]),
+      z.preprocess(
+        // Older CMS records used activity labels to identify characters.
+        (value) =>
+          ['stage_active', 'stage_break', 'stage_graduated'].includes(
+            String(value),
+          )
+            ? 'character'
+            : value,
+        z.enum(['character', 'stage_archive']),
+      ),
     ),
     publicCredits: list(
       z.strictObject({

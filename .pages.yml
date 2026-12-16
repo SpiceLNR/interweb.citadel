@@ -555,15 +555,13 @@ content:
             options:
               media: covers
           - name: personaStatus
-            label: Маскарад — статус персонажа
+            label: Тип профиля
             description: Для обычного автора оставьте пустым. У персонажа свой независимый ID.
             type: select
             options:
               values:
-                - { name: stage_active, label: На сцене }
-                - { name: stage_break, label: На перерыве }
-                - { name: stage_graduated, label: Выпускник }
-                - { name: stage_archive, label: В архиве }
+                - { name: character, label: Персонаж Маскарада }
+                - { name: stage_archive, label: Архивный персонаж }
           - name: publicCredits
             label: Маскарад — публичные участники
             description: Только с согласия на раскрытие. Скрытые роли сюда не вносите.

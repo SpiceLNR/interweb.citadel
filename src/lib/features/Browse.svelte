@@ -260,10 +260,10 @@
               alt=""
             />{:else if p.persona}<Drama size={32} />{:else}<Users
               size={25}
-            />{/if}<small>
-            {p.badge}
-            {#if p.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
-          </small>
+            />{/if}{#if !p.persona || p.archived || p.demo}<small>
+              {p.badge}
+              {#if p.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
+            </small>{/if}
           <h2 lang={p.lang}>{p.title}</h2>
           <p lang={p.lang}>{p.summary}</p>
           {#if p.directionLabels?.length}<div class="person-directions">

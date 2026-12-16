@@ -49,7 +49,7 @@
         "summary": "Віртуальний персонаж"
       }
     },
-    "personaStatus": "stage_active",
+    "personaStatus": "character",
     "publicCredits": [],
     "personaSupport": "studio",
     "directionIds": [],
@@ -75,7 +75,7 @@
         "summary": "Віртуальний персонаж"
       }
     },
-    "personaStatus": "stage_active",
+    "personaStatus": "character",
     "publicCredits": [],
     "personaSupport": "studio",
     "directionIds": [],
@@ -101,7 +101,7 @@
         "summary": "Віртуальний персонаж"
       }
     },
-    "personaStatus": "stage_active",
+    "personaStatus": "character",
     "publicCredits": [],
     "personaSupport": "studio",
     "directionIds": [],

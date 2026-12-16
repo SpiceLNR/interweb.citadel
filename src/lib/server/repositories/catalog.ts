@@ -132,9 +132,11 @@ export function repositories(l: Locale) {
           ? asset(x.avatar)
           : undefined,
       persona: Boolean(x.personaStatus),
-      badge: x.personaStatus
-        ? ui(l, role) + ' · ' + ui(l, x.personaStatus)
-        : card.badge,
+      archived: x.personaStatus === 'stage_archive',
+      badge:
+        x.personaStatus === 'stage_archive'
+          ? ui(l, 'stage_archive')
+          : card.badge,
       studioSupport: Boolean(x.personaStatus && (!mode || mode === 'studio')),
       beneficiary:
         recipient &&
