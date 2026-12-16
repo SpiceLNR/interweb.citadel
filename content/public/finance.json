@@ -20,10 +20,41 @@
       "currency": "RUB",
       "targetMinor": 10000000,
       "created": "2026-11-13",
-      "reported": "2026-12-13",
+      "reported": "2026-12-16",
       "links": [
         {
           "url": "https://boosty.to/int3rw3b",
+          "label": {
+            "en": "Boosty"
+          }
+        }
+      ],
+      "boostyReceivedMinor": 0
+    },
+    {
+      "id": "boosty-849461",
+      "slug": "boosty-849461",
+      "owner": {
+        "type": "person",
+        "id": "dobryy-kotyonok"
+      },
+      "title": {
+        "ru": "Котёнку на нейронку",
+        "en": "An AI fund for Kitten",
+        "uk": "Кошеняті на нейромережу"
+      },
+      "purpose": {
+        "ru": "Сбор на нейросеть для Доброго Котёнка.",
+        "en": "Help Добрый Котёнок pay for an AI service.",
+        "uk": "Збір на нейромережу для персонажа «Добрый Котёнок»."
+      },
+      "currency": "RUB",
+      "targetMinor": 1000000,
+      "created": "2026-12-16",
+      "reported": "2026-12-16",
+      "links": [
+        {
+          "url": "https://boosty.to/int3rw3b/single-payment/donation/849461/target?share=target_link",
           "label": {
             "en": "Boosty"
           }

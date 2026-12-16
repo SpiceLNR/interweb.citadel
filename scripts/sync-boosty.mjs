@@ -4,8 +4,12 @@ import { pathToFileURL } from 'node:url';
 
 import { z } from 'zod';
 
+const owners = new Map([
+  [841972, 'spicelnr'],
+  [849461, 'dobryy-kotyonok'],
+]);
 const publicGoal = z.object({
-  id: z.literal(841972),
+  id: z.number().int(),
   bloggerId: z.literal(37090058),
   bloggerUrl: z.literal('int3rw3b'),
   type: z.literal('money'),
@@ -28,8 +32,11 @@ function minorUnits(amount) {
  * @param {string} today
  */
 export function syncBoosty(finance, html, today) {
-  const goal = finance.goals.find((g) => g.id === 'boosty-841972');
-  if (!goal || goal.closed) return false;
+  const active = finance.goals.filter(
+    (g) =>
+      !g.closed && [...owners.keys()].some((id) => g.id === 'boosty-' + id),
+  );
+  if (!active.length) return false;
   const state = html.match(
     /<script\b[^>]*\bid=["']initial-state["'][^>]*>([\s\S]*?)<\/script>/i,
   );
@@ -37,24 +44,33 @@ export function syncBoosty(finance, html, today) {
   const targets = z
     .array(z.looseObject({ id: z.number() }))
     .parse(JSON.parse(state[1]).target.targets.data);
-  const target = publicGoal.parse(targets.find((t) => t.id === 841972));
-  if (
-    goal.currency !== 'RUB' ||
-    goal.owner.type !== 'person' ||
-    goal.owner.id !== 'spicelnr'
-  )
-    throw new Error('Boosty goal missing, closed or changed');
-  const received = minorUnits(target.currencyCurrentSums.RUB);
-  const total = minorUnits(target.currencyTargetSums.RUB);
-  if (
-    !total ||
-    today < goal.created ||
-    (goal.reported && today < goal.reported)
-  )
-    throw new Error('Invalid Boosty target or date');
-  goal.targetMinor = total;
-  goal.boostyReceivedMinor = received;
-  goal.reported = today;
+  const updates = active.map((goal) => {
+    const id = Number(goal.id.slice(7));
+    const matching = targets.filter((t) => t.id === id);
+    if (matching.length !== 1)
+      throw Error('Missing or duplicate Boosty target: ' + id);
+    const target = publicGoal.parse(matching[0]);
+    if (
+      goal.currency !== 'RUB' ||
+      goal.owner.type !== 'person' ||
+      goal.owner.id !== owners.get(id)
+    )
+      throw new Error('Boosty goal missing, closed or changed');
+    const received = minorUnits(target.currencyCurrentSums.RUB);
+    const total = minorUnits(target.currencyTargetSums.RUB);
+    if (
+      !total ||
+      today < goal.created ||
+      (goal.reported && today < goal.reported)
+    )
+      throw new Error('Invalid Boosty target or date');
+    return { goal, total, received };
+  });
+  for (const { goal, total, received } of updates) {
+    goal.targetMinor = total;
+    goal.boostyReceivedMinor = received;
+    goal.reported = today;
+  }
   return true;
 }
 
@@ -65,7 +81,12 @@ if (
   const file = 'content/public/finance.json';
   /** @type {Parameters<typeof syncBoosty>[0]} */
   const finance = JSON.parse(await readFile(file, 'utf8'));
-  if (!finance.goals.some((g) => g.id === 'boosty-841972' && !g.closed)) {
+  if (
+    !finance.goals.some(
+      (g) =>
+        !g.closed && [...owners.keys()].some((id) => g.id === 'boosty-' + id),
+    )
+  ) {
     console.log('No active Boosty integration; no network request needed.');
     process.exit(0);
   }

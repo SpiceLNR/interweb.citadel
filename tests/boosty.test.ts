@@ -54,3 +54,37 @@ it('skips closed or removed goals without requiring a live page', () => {
   expect(syncBoosty(closed, '', '2099-01-02')).toBe(false);
   expect(syncBoosty({ goals: [] }, '', '2099-01-02')).toBe(false);
 });
+
+it('matches both goals by ID and never applies a partial or misattributed snapshot', () => {
+  const first = finance.goals.find((g) => g.id === 'boosty-841972')!;
+  const kitten = {
+    ...first,
+    id: 'boosty-849461',
+    slug: 'boosty-849461',
+    owner: { type: 'person', id: 'dobryy-kotyonok' },
+  };
+  const copy = structuredClone({ goals: [first, kitten] });
+  const parse = (id: number) =>
+    JSON.parse(page({ id }).split('>')[1].split('<')[0]).target.targets.data[0];
+  const both =
+    '<script id="initial-state">' +
+    JSON.stringify({
+      target: {
+        targets: {
+          data: [
+            { ...parse(849461), currencyCurrentSums: { RUB: 777.77 } },
+            parse(841972),
+          ],
+        },
+      },
+    }) +
+    '</script>';
+  const before = structuredClone(copy);
+  expect(() => syncBoosty(copy, page(), '2099-01-02')).toThrow();
+  expect(copy).toEqual(before);
+  syncBoosty(copy, both, '2099-01-02');
+  expect(copy.goals.map((g) => g.boostyReceivedMinor)).toEqual([15243, 77777]);
+  copy.goals[1].owner.id = 'spicelnr';
+  expect(() => syncBoosty(copy, both, '2099-01-03')).toThrow();
+  expect(copy.goals[0].reported).toBe('2099-01-02');
+});
