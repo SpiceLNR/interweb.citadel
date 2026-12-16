@@ -1,1 +1,771 @@
-[]
+[
+  {
+    "id": "citadel-masquerade",
+    "slug": "citadel-masquerade",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "В Цитадели открылся Маскарад",
+        "summary": "8utterfl7, Добрый Котёнок и В.П. Мурмытка стали первыми персонажами Маскарада.",
+        "body": [
+          "Один человек может играть нескольких персонажей. Как дать каждому свой портрет и страницу, сохранив за исполнителем право остаться инкогнито? Так в Сообществе рядом с авторами появился Маскарад.",
+          "Связь с исполнителем видна только с его согласия. Поддержку можно направить самому проекту. Первым из Маскарада на главную страницу вышел Добрый Котёнок."
+        ]
+      },
+      "en": {
+        "title": "The Masquerade opens at the Citadel",
+        "summary": "8utterfl7, Добрый Котёнок and В.П. Мурмытка are the first characters in the Masquerade.",
+        "body": [
+          "One performer can play several characters. How can each have a portrait and a page while the person behind the mask stays anonymous? That question led to the Masquerade, alongside the authors in the Community directory.",
+          "A performer appears in the credits only if they choose to. Support can go directly to the project. Добрый Котёнок was the first character to join the home page."
+        ]
+      },
+      "uk": {
+        "title": "У Цитаделі відкрився Маскарад",
+        "summary": "8utterfl7, Добрый Котёнок і В.П. Мурмытка стали першими персонажами Маскараду.",
+        "body": [
+          "Одна людина може грати кількох персонажів. Як дати кожному власний портрет і сторінку, зберігши за виконавцем право залишитися інкогніто? Так у Спільноті поруч з авторами з’явився Маскарад.",
+          "Зв’язок із виконавцем видно лише за його згодою. Підтримку можна спрямувати самому проєкту. Першим із Маскараду на головну сторінку потрапив Добрый Котёнок."
+        ]
+      }
+    },
+    "date": "2026-12-16",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process"],
+    "coverId": "citadel",
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["interweb-citadel"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": {
+          "ru": "Маскарад · 7e1ef09",
+          "en": "Masquerade · 7e1ef09",
+          "uk": "Маскарад · 7e1ef09"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/7e1ef09e8cc6f8c9fc84631d60f4a1912913ed12"
+      },
+      {
+        "label": {
+          "ru": "Маскарад · 36e0c9b",
+          "en": "Masquerade · 36e0c9b",
+          "uk": "Маскарад · 36e0c9b"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/36e0c9b1132ec2b8cc091f68d71456dc7a7c9ff4"
+      },
+      {
+        "label": {
+          "ru": "Маскарад · 8ba72e0",
+          "en": "Masquerade · 8ba72e0",
+          "uk": "Маскарад · 8ba72e0"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/8ba72e011dd4418962160cee87a9fd2a1d45a768"
+      }
+    ]
+  },
+  {
+    "id": "citadel-stained-glass",
+    "slug": "citadel-stained-glass",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Два витража по бокам бабочки",
+        "summary": "На главной Цитадели появилось место для двух пятёрок — меценатов и донатеров.",
+        "body": [
+          "У левого окна под короной — имена тех, кто поддерживает проект на Boosty и Patreon. У правого, под кристаллом, — тех, кто отправляет донаты через DonationAlerts и Donate.Stream. В каждом окне предусмотрено пять мест за всё время.",
+          "Особенно долго выбирали, где закончится витраж. Пятое имя должно было оказаться прямо над медальонами разделов. Сами же края стекла уходят ниже и постепенно растворяются в тёмном фоне."
+        ]
+      },
+      "en": {
+        "title": "Two stained-glass windows flank the butterfly",
+        "summary": "The Citadel’s home page made room for two lists of five, one for patrons and one for donors.",
+        "body": [
+          "The crown on the left marks support through Boosty and Patreon. The crystal on the right marks donations through DonationAlerts and Donate.Stream. Each window has five places for all-time supporters.",
+          "One detail took several attempts to get right. The fifth name had to sit just above the section medallions, while the edges of the glass continued down and gradually faded into the dark background."
+        ]
+      },
+      "uk": {
+        "title": "Два вітражі обабіч метелика",
+        "summary": "На головній сторінці Цитаделі з’явилося місце для двох п’ятірок — меценатів і донатерів.",
+        "body": [
+          "Ліве вікно під короною відведене тим, хто підтримує проєкт на Boosty й Patreon. Праве, під кристалом, — тим, хто надсилає донати через DonationAlerts і Donate.Stream. У кожному вікні передбачено п’ять місць за весь час.",
+          "Особливо довго вибирали, де закінчиться вітраж. П’яте ім’я мало опинитися просто над медальйонами розділів. Самі ж краї скла спускаються нижче й поступово розчиняються в темному тлі."
+        ]
+      }
+    },
+    "date": "2026-12-14",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process"],
+    "coverId": "citadel",
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["interweb-citadel"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "Витражи · 12afd59",
+          "en": "Stained glass · 12afd59",
+          "uk": "Вітражі · 12afd59"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/12afd596c55b3fea27128b9fec06957060b0a9b4"
+      }
+    ]
+  },
+  {
+    "id": "citadel-archives",
+    "slug": "citadel-archives",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "У Цитадели появилась летопись проектов",
+        "summary": "Архивы собрали на одной шкале времени запуски проектов, события, публикации и даты присоединения авторов.",
+        "body": [
+          "У одной разработки может быть несколько важных дат. Проект стартовал осенью, автор рассказал о нём зимой, а между этими событиями вышла первая версия. В Архивах для каждой записи нашлось своё место.",
+          "Теперь можно выбрать проект, автора или год и пройти по истории в нужном порядке. В тот же день поиск научился заглядывать в полный текст публикаций и описаний проектов."
+        ]
+      },
+      "en": {
+        "title": "A timeline for the Citadel",
+        "summary": "The Archives brought project launches, events, publications and the dates creators joined onto one timeline.",
+        "body": [
+          "A project can have several important dates. Work might start in autumn, the first release follow a month later and a creator write about it in winter. Each entry gets its own place in the Archives.",
+          "Readers can follow a project, pick a creator or narrow the timeline to a year. That same day, search began looking through the full text of posts and project descriptions."
+        ]
+      },
+      "uk": {
+        "title": "У Цитаделі з’явився літопис проєктів",
+        "summary": "Архіви зібрали на одній часовій шкалі запуски проєктів, події, публікації й дати приєднання авторів.",
+        "body": [
+          "В однієї розробки може бути кілька важливих дат. Проєкт стартував восени, автор розповів про нього взимку, а між цими подіями вийшла перша версія. В Архівах для кожного запису знайшлося своє місце.",
+          "Тепер можна вибрати проєкт, автора або рік і простежити відповідну історію. Того ж дня пошук навчився зазирати в повний текст публікацій та описів проєктів."
+        ]
+      }
+    },
+    "date": "2026-12-13",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process"],
+    "coverId": "citadel",
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["interweb-citadel"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "Архивы · f434ccb",
+          "en": "Archives · f434ccb",
+          "uk": "Архіви · f434ccb"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/f434ccbacbea5bc5e4c3b2b29c55db13d83551fe"
+      },
+      {
+        "label": {
+          "ru": "Архивы · 5c21fa6",
+          "en": "Archives · 5c21fa6",
+          "uk": "Архіви · 5c21fa6"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/5c21fa608505a5c85776cde40709172923e6b702"
+      }
+    ]
+  },
+  {
+    "id": "citadel-first-portal",
+    "slug": "citadel-first-portal",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Первая версия Interweb Citadel",
+        "summary": "5 декабря в основную ветку вошла первая версия портала на трёх языках.",
+        "body": [
+          "У Цитадели появились три входа — на русском, английском и украинском. В одной сборке сошлись страницы проектов, Хроника и открытый журнал Казны.",
+          "Вместе с первой версией в репозиторий вошли проверки навигации и сценарий сборки для GitHub Pages. Так началась история самого сайта, на котором вы читаете эту запись."
+        ]
+      },
+      "en": {
+        "title": "The first version of Interweb Citadel",
+        "summary": "On December 5, the first version of the portal in three languages reached the main branch.",
+        "body": [
+          "The Citadel opened with three entrances, in English, Russian and Ukrainian. Project pages, the Chronicle and the Treasury’s public ledger came together in one build.",
+          "Navigation tests and a build workflow for GitHub Pages arrived with that first version. This was the beginning of the site you’re reading today."
+        ]
+      },
+      "uk": {
+        "title": "Перша версія Interweb Citadel",
+        "summary": "5 грудня до основної гілки увійшла перша версія порталу трьома мовами.",
+        "body": [
+          "У Цитаделі з’явилися три входи — українською, англійською та російською. В одній збірці поєдналися сторінки проєктів, Хроніка й відкритий журнал Скарбниці.",
+          "Разом із першою версією до репозиторію увійшли перевірки навігації та сценарій збирання для GitHub Pages. Так почалася історія самого сайту, на якому ви читаєте цей запис."
+        ]
+      }
+    },
+    "date": "2026-12-05",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process"],
+    "coverId": "citadel",
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["interweb-citadel"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "Портал · 29088c2",
+          "en": "Portal · 29088c2",
+          "uk": "Портал · 29088c2"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/29088c2c53829ecbd91f4c4799f0b301914387ac"
+      },
+      {
+        "label": {
+          "ru": "Портал · 1523073",
+          "en": "Portal · 1523073",
+          "uk": "Портал · 1523073"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/1523073d9c2b83827e4933533ad7a36b27a4f413"
+      }
+    ]
+  },
+  {
+    "id": "soundbimba-recorder",
+    "slug": "soundbimba-recorder",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "SoundBimba 0.6.0. Дубль, который слышишь только ты",
+        "summary": "Новый рекордер позволяет проверить обработку голоса, не отправляя запись собеседникам.",
+        "body": [
+          "Рекордер подключается к нужной точке схемы. Например, можно записать голос после морфера и послушать, как звучит персонаж. Для прослушивания работает отдельный проигрыватель, поэтому дубль не возвращается в виртуальный микрофон.",
+          "Последний дубль можно сохранить в WAV. В том же выпуске появилась портативная сборка в ZIP, а окно научилось сворачиваться в трей без остановки звука."
+        ]
+      },
+      "en": {
+        "title": "SoundBimba 0.6.0 adds private playback",
+        "summary": "The new recorder lets you check your voice effects without sending the take to everyone on the call.",
+        "body": [
+          "Connect the recorder at the point you want to hear. For example, record the output of the morpher to check how a character sounds. A separate player handles playback, keeping the take out of the virtual microphone.",
+          "The latest take can be saved as a WAV file. The release also added a portable ZIP build and a way to hide the window in the system tray while audio keeps running."
+        ]
+      },
+      "uk": {
+        "title": "SoundBimba 0.6.0. Дубль, який чуєш тільки ти",
+        "summary": "Новий рекордер дає змогу перевірити обробку голосу, не надсилаючи запис співрозмовникам.",
+        "body": [
+          "Рекордер під’єднується до потрібної точки схеми. Наприклад, можна записати голос після морфера й послухати, як звучить персонаж. Для прослуховування працює окремий програвач, тож дубль не повертається у віртуальний мікрофон.",
+          "Останній дубль можна зберегти у WAV. У цьому ж випуску з’явилася портативна збірка в ZIP, а вікно навчилося згортатися в трей без зупинки звуку."
+        ]
+      }
+    },
+    "date": "2026-11-19",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "coverId": "soundbimba",
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["soundbimba"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": {
+          "ru": "SoundBimba · 6a97956",
+          "en": "SoundBimba · 6a97956",
+          "uk": "SoundBimba · 6a97956"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba/commit/6a979564fd6971a7068c38838f1724144633ad42"
+      },
+      {
+        "label": {
+          "ru": "SoundBimba · 461ef85",
+          "en": "SoundBimba · 461ef85",
+          "uk": "SoundBimba · 461ef85"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba/commit/461ef851a4d2ecd1dbf9a4be50cbf97d44715329"
+      }
+    ]
+  },
+  {
+    "id": "soundbimba-voice",
+    "slug": "soundbimba-voice",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Пять секунд на настройку голоса в SoundBimba",
+        "summary": "Один голосовой эффект звучит по-разному у разных людей. Морфер научился учитывать исходную высоту голоса.",
+        "body": [
+          "Готовые голоса настраивались на голосе автора. Если человек говорил заметно выше или ниже, тот же сдвиг тона давал другой результат.",
+          "Для калибровки достаточно дважды прочитать предложенную фразу. За пять секунд программа оценивает высоту голоса, пропуская паузы и шипящие. В настройках компьютера остаётся измеренное значение. Сама запись на диск не попадает."
+        ]
+      },
+      "en": {
+        "title": "Five seconds to tune a voice in SoundBimba",
+        "summary": "The same voice effect can sound different from one speaker to the next. The morpher now accounts for the speaker’s pitch.",
+        "body": [
+          "The presets were tuned to the developer’s voice. Applying the same pitch shift to someone with a much higher or lower voice produced a different result.",
+          "For calibration, the speaker reads a short phrase twice. In five seconds the program estimates pitch, skipping silence and sibilants. It keeps the measurement in local settings without saving the recording to disk."
+        ]
+      },
+      "uk": {
+        "title": "П’ять секунд на налаштування голосу в SoundBimba",
+        "summary": "Той самий голосовий ефект у різних людей звучить по-різному. Морфер навчився враховувати початкову висоту голосу.",
+        "body": [
+          "Готові голоси налаштовували на голосі автора. Якщо людина говорила значно вище або нижче, той самий зсув тону давав інший результат.",
+          "Для калібрування досить двічі прочитати запропоновану фразу. За п’ять секунд програма оцінює висоту голосу, пропускаючи паузи й шиплячі звуки. У налаштуваннях комп’ютера залишається виміряне значення. Сам запис на диск не потрапляє."
+        ]
+      }
+    },
+    "date": "2026-11-13",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "coverId": "soundbimba",
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["soundbimba"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "SoundBimba · 395e692",
+          "en": "SoundBimba · 395e692",
+          "uk": "SoundBimba · 395e692"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba/commit/395e6924fe8e44861c876403dceae86c7915dda8"
+      },
+      {
+        "label": {
+          "ru": "SoundBimba · ba7d801",
+          "en": "SoundBimba · ba7d801",
+          "uk": "SoundBimba · ba7d801"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba/commit/ba7d80192872dde443107500688e794e5a8ff1e9"
+      }
+    ]
+  },
+  {
+    "id": "soundbimba-chips",
+    "slug": "soundbimba-chips",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "SoundBimba 0.5.0. Схема внутри микросхемы",
+        "summary": "Всю цепочку обработки микрофона теперь можно спрятать в одном узле.",
+        "body": [
+          "Представим микрофон, за которым тянутся шумоподавление, компрессор и регулятор громкости. В новой микросхеме эти узлы можно соединить внутри, а на общей карте оставить только вход и выход.",
+          "Двойной щелчок открывает внутреннюю схему. По цепочке названий сверху легко вернуться на уровень выше, даже если одна микросхема вложена в другую."
+        ]
+      },
+      "en": {
+        "title": "SoundBimba 0.5.0 puts a graph inside a chip",
+        "summary": "An entire microphone processing chain can now fit in one node.",
+        "body": [
+          "Picture a microphone followed by noise suppression, a compressor and a volume control. With the new chip, those nodes can be wired together inside, leaving just an input and an output on the main map.",
+          "Double-clicking a chip opens its graph. The path at the top leads back out, even when one chip sits inside another."
+        ]
+      },
+      "uk": {
+        "title": "SoundBimba 0.5.0. Схема всередині мікросхеми",
+        "summary": "Увесь ланцюжок обробки мікрофона тепер можна сховати в одному вузлі.",
+        "body": [
+          "Уявімо мікрофон, за яким тягнуться шумозаглушення, компресор і регулятор гучності. У новій мікросхемі ці вузли можна з’єднати всередині, а на загальній карті залишити тільки вхід і вихід.",
+          "Подвійне клацання відкриває внутрішню схему. За ланцюжком назв угорі легко повернутися на рівень вище, навіть якщо одну мікросхему вкладено в іншу."
+        ]
+      }
+    },
+    "date": "2026-11-08",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "coverId": "soundbimba",
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["soundbimba"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "SoundBimba · f0c4723",
+          "en": "SoundBimba · f0c4723",
+          "uk": "SoundBimba · f0c4723"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba/commit/f0c472370806bfa1480a13dbd2960edcd2a0db32"
+      },
+      {
+        "label": {
+          "ru": "SoundBimba · 1899d1c",
+          "en": "SoundBimba · 1899d1c",
+          "uk": "SoundBimba · 1899d1c"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba/commit/1899d1c6539c96182244d35dc6b5783bd0c6a03f"
+      }
+    ]
+  },
+  {
+    "id": "hydra-1-0",
+    "slug": "hydra-1-0",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Hydra Music 1.0.0 вышла на Android и Windows",
+        "summary": "Первый выпуск проверили на телефоне и ПК, от установки до восстановления музыки после переустановки.",
+        "body": [
+          "В финальную проверку вошли воспроизведение, работа с библиотекой и корзиной, обмен треками по Wi-Fi и через интернет. Отдельно проверили интерфейс и сообщения ядра на русском, английском и украинском.",
+          "У версии 1.0.0 есть ещё одно значение для тех, кто уже собрал коллекцию. С этого выпуска разработчик обязался сохранять обратную совместимость при изменениях формата данных."
+        ]
+      },
+      "en": {
+        "title": "Hydra Music 1.0.0 arrives on Android and Windows",
+        "summary": "The first release went through a full run on a phone and a PC, from installation to reinstalling the app.",
+        "body": [
+          "The final checks covered playback, the library, the trash and transfers over Wi-Fi and the internet. The interface and core messages were also checked in Russian, English and Ukrainian.",
+          "Version 1.0.0 marked a commitment to listeners who had already built a collection. From this release onward, changes to the data format must remain backward compatible."
+        ]
+      },
+      "uk": {
+        "title": "Hydra Music 1.0.0 вийшла на Android і Windows",
+        "summary": "Перший випуск перевірили на телефоні й ПК, від встановлення до повторного встановлення застосунку.",
+        "body": [
+          "До фінальної перевірки увійшли відтворення, робота з бібліотекою та кошиком, обмін треками через Wi-Fi й інтернет. Окремо перевірили інтерфейс і повідомлення ядра російською, англійською та українською.",
+          "Версія 1.0.0 важлива й для тих, хто вже зібрав колекцію. Із цього випуску розробник зобов’язався зберігати зворотну сумісність під час змін формату даних."
+        ]
+      }
+    },
+    "date": "2026-11-05",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["hydra-music"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": {
+          "ru": "Журнал разработки",
+          "en": "Development log",
+          "uk": "Журнал розробки"
+        },
+        "url": "https://github.com/SpiceLNR/Hydra-music/blob/0742922b9505d0bac571fe48d261191854f023a3/CHANGELOG.md#L19"
+      },
+      {
+        "label": {
+          "ru": "Hydra Music · 0742922",
+          "en": "Hydra Music · 0742922",
+          "uk": "Hydra Music · 0742922"
+        },
+        "url": "https://github.com/SpiceLNR/Hydra-music/commit/0742922b9505d0bac571fe48d261191854f023a3"
+      }
+    ]
+  },
+  {
+    "id": "soundbimba-routing",
+    "slug": "soundbimba-routing",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "SoundBimba 0.3.0 и двойной звук",
+        "summary": "Что делать, если игра слышна в наушниках дважды — напрямую и через схему?",
+        "body": [
+          "Первый эксперимент дал неожиданный результат. Стоило заглушить игру в микшере Windows, как вместе с оригиналом исчезала и копия, которую SoundBimba забирала для обработки.",
+          "В узле приложения появился выбор маршрута. Можно оставить исходный звук как есть, перенаправить его на другое устройство или слушать только через SoundBimba. При удалении узла или закрытии программы прежний маршрут восстанавливается."
+        ]
+      },
+      "en": {
+        "title": "SoundBimba 0.3.0 tackles double audio",
+        "summary": "What if you hear a game twice in your headphones, once directly and once through the graph?",
+        "body": [
+          "The first experiment had a catch. Muting the game in the Windows mixer also silenced the copy SoundBimba captured for processing.",
+          "The application node gained a routing choice. Leave the original audio alone, send it to another device or listen only through SoundBimba. Removing the node or closing the program restores the previous route."
+        ]
+      },
+      "uk": {
+        "title": "SoundBimba 0.3.0 і подвійний звук",
+        "summary": "Що робити, коли гру чути в навушниках двічі — напряму й через схему?",
+        "body": [
+          "Перший експеримент дав несподіваний результат. Щойно в мікшері Windows вимикали звук гри, разом з оригіналом зникала й копія, яку SoundBimba захоплювала для обробки.",
+          "У вузлі застосунку з’явився вибір маршруту. Можна залишити початковий звук як є, спрямувати його на інший пристрій або слухати лише через SoundBimba. Після видалення вузла чи закриття програми попередній маршрут відновлюється."
+        ]
+      }
+    },
+    "date": "2026-11-03",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "coverId": "soundbimba",
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["soundbimba"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "SoundBimba · 512477f",
+          "en": "SoundBimba · 512477f",
+          "uk": "SoundBimba · 512477f"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba/commit/512477f6ef8a1f664aba64ff9edc9a94e7041cb2"
+      },
+      {
+        "label": {
+          "ru": "SoundBimba · a0eb7dc",
+          "en": "SoundBimba · a0eb7dc",
+          "uk": "SoundBimba · a0eb7dc"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba/commit/a0eb7dc81983b672fe5e94f720c8b4e1f365cd4f"
+      }
+    ]
+  },
+  {
+    "id": "hydra-internet",
+    "slug": "hydra-internet",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "377 файлов за пределами домашней сети",
+        "summary": "Hydra прошла первую большую проверку синхронизации через интернет.",
+        "body": [
+          "Телефон и компьютер больше не обязаны находиться в одной сети Wi-Fi. В QR-код для сопряжения добавили сетевой адрес, а библиотека iroh помогла устройствам связаться напрямую или через ретранслятор.",
+          "В журнале разработки остался результат одного прогона — 377 файлов, примерно по девять секунд на трек. Для тех, кто бережёт мобильный трафик, в настройках предусмотрели режим «только Wi-Fi»."
+        ]
+      },
+      "en": {
+        "title": "377 files beyond the home network",
+        "summary": "Hydra put internet sync to the test with a full music collection.",
+        "body": [
+          "A phone and a computer no longer needed to share a Wi-Fi network. The pairing QR code gained an internet address, and the iroh library let the devices connect directly or through a relay.",
+          "The development log records one run of 377 files at roughly nine seconds per track. A Wi-Fi-only setting lets listeners keep the transfers off their mobile data plan."
+        ]
+      },
+      "uk": {
+        "title": "377 файлів за межами домашньої мережі",
+        "summary": "Hydra пройшла масштабну перевірку синхронізації через інтернет.",
+        "body": [
+          "Телефону й комп’ютеру вже не обов’язково бути в одній мережі Wi-Fi. До QR-коду для сполучення додали мережеву адресу, а бібліотека iroh допомогла пристроям з’єднатися напряму або через ретранслятор.",
+          "У журналі розробки залишився результат одного випробування — 377 файлів, приблизно по дев’ять секунд на трек. Для економії мобільного трафіку в налаштуваннях передбачили режим «лише Wi-Fi»."
+        ]
+      }
+    },
+    "date": "2026-10-25",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["hydra-music"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "Журнал разработки",
+          "en": "Development log",
+          "uk": "Журнал розробки"
+        },
+        "url": "https://github.com/SpiceLNR/Hydra-music/blob/0742922b9505d0bac571fe48d261191854f023a3/CHANGELOG.md#L297"
+      }
+    ]
+  },
+  {
+    "id": "hydra-missing-folder",
+    "slug": "hydra-missing-folder",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Куда пропала папка с музыкой?",
+        "summary": "Hydra научилась переспрашивать, прежде чем удалить целый плейлист со всех устройств.",
+        "body": [
+          "Для плеера потеря доступа к накопителю может выглядеть точно так же, как ручная очистка папки. Если сразу разослать такую правку по сети, вслед за одной библиотекой опустеют и остальные.",
+          "Теперь, когда исчезает папка плейлиста или большая часть файлов в ней, Hydra предлагает выбор. Можно подтвердить удаление везде или вернуть музыку с другого устройства."
+        ]
+      },
+      "en": {
+        "title": "What happened to the music folder?",
+        "summary": "Hydra now asks before removing a whole playlist across devices.",
+        "body": [
+          "Losing access to storage can look exactly like clearing a folder by hand. Syncing that apparent deletion immediately could empty the other libraries too.",
+          "When a playlist folder or most of its files go missing, Hydra offers a choice. Confirm the deletion everywhere or bring the music back from another device."
+        ]
+      },
+      "uk": {
+        "title": "Куди зникла тека з музикою?",
+        "summary": "Hydra навчилася перепитувати, перш ніж видалити цілий плейлист з усіх пристроїв.",
+        "body": [
+          "Для програвача втрата доступу до сховища може виглядати так само, як очищення теки вручну. Якщо одразу поширити таку зміну мережею, слідом за однією бібліотекою спорожніють й інші.",
+          "Тепер, коли зникає тека плейлиста або більшість файлів у ній, Hydra пропонує вибір. Можна підтвердити видалення всюди або повернути музику з іншого пристрою."
+        ]
+      }
+    },
+    "date": "2026-10-24",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["hydra-music"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "Журнал разработки",
+          "en": "Development log",
+          "uk": "Журнал розробки"
+        },
+        "url": "https://github.com/SpiceLNR/Hydra-music/blob/0742922b9505d0bac571fe48d261191854f023a3/CHANGELOG.md#L321"
+      }
+    ]
+  },
+  {
+    "id": "hydra-wifi",
+    "slug": "hydra-wifi",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Hydra связывает телефон и ПК по Wi-Fi",
+        "summary": "Два устройства научились находить друг друга в домашней сети и обмениваться музыкой.",
+        "body": [
+          "За 19 и 20 октября в Hydra появился сетевой модуль. Устройства из одной доверенной группы могли обмениваться журналом изменений и самими треками по зашифрованному соединению.",
+          "У передачи файла и у его проверки были разные задачи. После копирования Hydra сверяла контрольную сумму SHA-256, чтобы убедиться, что на второе устройство попал тот же трек без повреждений."
+        ]
+      },
+      "en": {
+        "title": "Hydra links a phone and PC over Wi-Fi",
+        "summary": "Two devices can now find each other on a home network and share music.",
+        "body": [
+          "Over October 19 and 20, Hydra gained a networking module. Devices in the same trusted group could exchange both their change logs and the tracks themselves over an encrypted connection.",
+          "Copying a track was only part of the job. Hydra also checked its SHA-256 checksum to make sure the file arrived intact."
+        ]
+      },
+      "uk": {
+        "title": "Hydra з’єднує телефон і ПК через Wi-Fi",
+        "summary": "Два пристрої навчилися знаходити один одного в домашній мережі й обмінюватися музикою.",
+        "body": [
+          "За 19 і 20 жовтня в Hydra з’явився мережевий модуль. Пристрої з однієї довіреної групи могли обмінюватися журналом змін і самими треками через зашифроване з’єднання.",
+          "Скопіювати трек — лише частина справи. Hydra також звіряла контрольну суму SHA-256, щоб упевнитися, що файл надійшов без пошкоджень."
+        ]
+      }
+    },
+    "date": "2026-10-20",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["hydra-music"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "Журнал разработки",
+          "en": "Development log",
+          "uk": "Журнал розробки"
+        },
+        "url": "https://github.com/SpiceLNR/Hydra-music/blob/0742922b9505d0bac571fe48d261191854f023a3/CHANGELOG.md#L374"
+      }
+    ]
+  },
+  {
+    "id": "hydra-playback",
+    "slug": "hydra-playback",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Hydra научилась играть в фоне",
+        "summary": "Вчера в библиотеку можно было добавить музыку. Сегодня её уже можно слушать с заблокированным экраном.",
+        "body": [
+          "На телефоне главное испытание для плеера начинается, когда его убирают в карман. В сборке от 8 октября Hydra освоила фоновое воспроизведение и управление с экрана блокировки.",
+          "На Android за звук отвечал системный ExoPlayer, на Windows — media_kit. В тот же день в ядре появилась основа для будущей синхронизации библиотек."
+        ]
+      },
+      "en": {
+        "title": "Hydra keeps playing in the background",
+        "summary": "A day after the local library took shape, Hydra could play music with the screen locked.",
+        "body": [
+          "A phone player faces its first real test when the phone goes back into a pocket. The October 8 build brought background playback and lock screen controls to Hydra.",
+          "Android used the system’s ExoPlayer, while Windows used media_kit. That same day, work on the core laid the groundwork for syncing libraries."
+        ]
+      },
+      "uk": {
+        "title": "Hydra навчилася грати у фоні",
+        "summary": "Ще вчора до бібліотеки можна було додати музику. Сьогодні її вже можна слухати із заблокованим екраном.",
+        "body": [
+          "На телефоні головне випробування для програвача починається, коли телефон ховають до кишені. У збірці від 8 жовтня Hydra отримала фонове відтворення й керування з екрана блокування.",
+          "На Android за звук відповідав системний ExoPlayer, на Windows — media_kit. Того ж дня в ядрі заклали основу для синхронізації бібліотек."
+        ]
+      }
+    },
+    "date": "2026-10-08",
+    "kindId": "field-notes",
+    "categoryId": "journal",
+    "tags": ["process", "audio"],
+    "mediaIds": [],
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "projectIds": ["hydra-music"],
+    "eventIds": [],
+    "platformIds": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": {
+          "ru": "Журнал разработки",
+          "en": "Development log",
+          "uk": "Журнал розробки"
+        },
+        "url": "https://github.com/SpiceLNR/Hydra-music/blob/0742922b9505d0bac571fe48d261191854f023a3/CHANGELOG.md#L393"
+      }
+    ]
+  }
+]
