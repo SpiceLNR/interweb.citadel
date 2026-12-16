@@ -7,26 +7,26 @@
     "translations": {
       "ru": {
         "title": "В Цитадели открылся Маскарад",
-        "summary": "8utterfl7, Добрый Котёнок и В.П. Мурмытка стали первыми персонажами Маскарада.",
+        "summary": "В Сообществе появился отдельный раздел для виртуальных персонажей.",
         "body": [
-          "Один человек может играть нескольких персонажей. Как дать каждому свой портрет и страницу, сохранив за исполнителем право остаться инкогнито? Так в Сообществе рядом с авторами появился Маскарад.",
-          "Связь с исполнителем видна только с его согласия. Поддержку можно направить самому проекту. Первым из Маскарада на главную страницу вышел Добрый Котёнок."
+          "У каждого образа в Маскараде есть своя страница с круглым портретом. Между галереей персонажей и списком авторов можно переключаться прямо в Сообществе.",
+          "Исполнитель сам решает, указывать ли своё имя. Со страницы персонажа можно поддержать проект."
         ]
       },
       "en": {
         "title": "The Masquerade opens at the Citadel",
-        "summary": "8utterfl7, Добрый Котёнок and В.П. Мурмытка are the first characters in the Masquerade.",
+        "summary": "Virtual characters now have their own section in the Community directory.",
         "body": [
-          "One performer can play several characters. How can each have a portrait and a page while the person behind the mask stays anonymous? That question led to the Masquerade, alongside the authors in the Community directory.",
-          "A performer appears in the credits only if they choose to. Support can go directly to the project. Добрый Котёнок was the first character to join the home page."
+          "Each character in the Masquerade has a page with a round portrait. Visitors can switch between the character gallery and the list of authors in the Community directory.",
+          "Performers choose whether to be credited. Visitors can support the project directly from a character’s page."
         ]
       },
       "uk": {
         "title": "У Цитаделі відкрився Маскарад",
-        "summary": "8utterfl7, Добрый Котёнок і В.П. Мурмытка стали першими персонажами Маскараду.",
+        "summary": "У Спільноті з’явився окремий розділ для віртуальних персонажів.",
         "body": [
-          "Одна людина може грати кількох персонажів. Як дати кожному власний портрет і сторінку, зберігши за виконавцем право залишитися інкогніто? Так у Спільноті поруч з авторами з’явився Маскарад.",
-          "Зв’язок із виконавцем видно лише за його згодою. Підтримку можна спрямувати самому проєкту. Першим із Маскараду на головну сторінку потрапив Добрый Котёнок."
+          "Кожен образ у Маскараді має власну сторінку з круглим портретом. Між галереєю персонажів і списком авторів можна перемикатися безпосередньо у Спільноті.",
+          "Виконавець сам вирішує, чи вказувати своє ім’я. Зі сторінки персонажа можна підтримати проєкт."
         ]
       }
     },
@@ -37,37 +37,12 @@
     "coverId": "citadel",
     "mediaIds": [],
     "directionIds": ["development"],
-    "authorIds": ["spicelnr"],
+    "authorIds": [],
     "projectIds": ["interweb-citadel"],
     "eventIds": [],
     "platformIds": [],
     "featured": true,
-    "sources": [
-      {
-        "label": {
-          "ru": "Маскарад · 7e1ef09",
-          "en": "Masquerade · 7e1ef09",
-          "uk": "Маскарад · 7e1ef09"
-        },
-        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/7e1ef09e8cc6f8c9fc84631d60f4a1912913ed12"
-      },
-      {
-        "label": {
-          "ru": "Маскарад · 36e0c9b",
-          "en": "Masquerade · 36e0c9b",
-          "uk": "Маскарад · 36e0c9b"
-        },
-        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/36e0c9b1132ec2b8cc091f68d71456dc7a7c9ff4"
-      },
-      {
-        "label": {
-          "ru": "Маскарад · 8ba72e0",
-          "en": "Masquerade · 8ba72e0",
-          "uk": "Маскарад · 8ba72e0"
-        },
-        "url": "https://github.com/SpiceLNR/interweb.citadel/commit/8ba72e011dd4418962160cee87a9fd2a1d45a768"
-      }
-    ]
+    "sources": []
   },
   {
     "id": "citadel-stained-glass",
