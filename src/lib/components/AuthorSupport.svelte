@@ -206,7 +206,7 @@
       l,
       author.studioSupport ? 'stage_studio' : 'support_short',
     )}
-    <li class="author-card" class:character={author.persona}>
+    <li class="author-card">
       <div class="author-identity">
         {#if author.persona}<PersonaAvatar
             src={author.avatar}
@@ -221,13 +221,14 @@
         <div>
           <a
             class="author-name"
+            title={author.title}
             href={route(l, author.path)}
             tabindex={copy ? -1 : undefined}
           >
             {author.title}
           </a>
           {#if author.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
-          <p>{author.summary}</p>
+          <p title={author.summary}>{author.summary}</p>
         </div>
       </div>
       <a
@@ -383,7 +384,7 @@
   }
   .author-card {
     box-sizing: border-box;
-    width: min(13rem, 100cqw);
+    width: min(288px, 100cqw);
     flex: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -393,23 +394,25 @@
     border: 1px solid var(--fillet);
     background: rgb(13 11 17 / 38%);
   }
-  .author-card.character {
-    width: min(19rem, 100cqw);
-  }
-  .character .btn {
-    white-space: normal;
-    max-width: 8rem;
-    text-align: center;
-  }
   .author-identity {
     display: flex;
     align-items: center;
     min-width: 0;
     gap: 6px;
-    overflow-wrap: anywhere;
+  }
+  .author-identity > div {
+    min-width: 0;
+  }
+  .author-name,
+  .author-identity p {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .author-identity img {
     flex: none;
+    object-fit: cover;
     margin: 0;
   }
   .author-name {

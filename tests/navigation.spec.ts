@@ -63,7 +63,9 @@ test('navigation, archive text search and treasury', async ({
     const motto = folio
       .querySelector('.hero-type time')!
       .getBoundingClientRect();
-    const author = folio.querySelector('.author-card')!.getBoundingClientRect();
+    const authors = folio.querySelectorAll('.author-card');
+    const rail = folio.querySelector('#author-cards')!;
+    const cardWidth = Math.min(288, rail.clientWidth);
     const support = folio
       .querySelector('#support-authors')!
       .getBoundingClientRect();
@@ -72,7 +74,9 @@ test('navigation, archive text search and treasury', async ({
         (window) => Math.abs(window.top - development.top) < 2,
       ),
       directionsBelowMotto: development.top >= motto.bottom,
-      authorIsCompact: author.width <= 210,
+      uniformCards: Array.from(authors).every(
+        (card) => Math.abs(card.getBoundingClientRect().width - cardWidth) < 1,
+      ),
       supportBelow:
         support.top >= hero.bottom && Math.abs(support.width - hero.width) < 1,
     };
@@ -80,7 +84,7 @@ test('navigation, archive text search and treasury', async ({
   expect(layout.sameRow).toBe(true);
   expect(layout.supportBelow).toBe(true);
   expect(layout.directionsBelowMotto).toBe(true);
-  expect(layout.authorIsCompact).toBe(true);
+  expect(layout.uniformCards).toBe(true);
   const authorStrip = page.locator('#author-cards');
   const overflowing = await authorStrip.evaluate(
     (el) => el.querySelector('ul')!.offsetWidth > el.clientWidth + 1,
