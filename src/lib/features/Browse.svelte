@@ -110,7 +110,7 @@
         aria-pressed={group === 'authors'}
         onclick={() => change('group', 'authors')}
       >
-        {ui(l, 'authors')}
+        <Users size={18} />{ui(l, 'authors')}
       </button>
       <button
         aria-pressed={group === 'masquerade'}

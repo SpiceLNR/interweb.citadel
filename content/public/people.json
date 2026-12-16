@@ -29,5 +29,83 @@
     "links": [],
     "avatar": "media/spicelnr.webp",
     "supportUrl": "https://boosty.to/int3rw3b"
+  },
+  {
+    "id": "8utterfl7",
+    "slug": "8utterfl7",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "8utterfl7",
+        "summary": "Виртуальный персонаж"
+      },
+      "en": {
+        "title": "8utterfl7",
+        "summary": "Virtual character"
+      },
+      "uk": {
+        "title": "8utterfl7",
+        "summary": "Віртуальний персонаж"
+      }
+    },
+    "personaStatus": "stage_active",
+    "publicCredits": [],
+    "personaSupport": "studio",
+    "directionIds": [],
+    "history": [],
+    "links": []
+  },
+  {
+    "id": "dobryy-kotyonok",
+    "slug": "dobryy-kotyonok",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Добрый Котёнок",
+        "summary": "Виртуальный персонаж"
+      },
+      "en": {
+        "title": "Добрый Котёнок",
+        "summary": "Virtual character"
+      },
+      "uk": {
+        "title": "Добрый Котёнок",
+        "summary": "Віртуальний персонаж"
+      }
+    },
+    "personaStatus": "stage_active",
+    "publicCredits": [],
+    "personaSupport": "studio",
+    "directionIds": [],
+    "history": [],
+    "links": []
+  },
+  {
+    "id": "vp-murmytka",
+    "slug": "vp-murmytka",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "В.П. Мурмытка",
+        "summary": "Виртуальный персонаж"
+      },
+      "en": {
+        "title": "В.П. Мурмытка",
+        "summary": "Virtual character"
+      },
+      "uk": {
+        "title": "В.П. Мурмытка",
+        "summary": "Віртуальний персонаж"
+      }
+    },
+    "personaStatus": "stage_active",
+    "publicCredits": [],
+    "personaSupport": "studio",
+    "directionIds": [],
+    "history": [],
+    "links": []
   }
 ]
