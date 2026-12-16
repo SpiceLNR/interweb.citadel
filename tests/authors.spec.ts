@@ -203,3 +203,48 @@ test('author strip autoplays with reduced motion and can be stopped by keyboard'
     await expect(rail).toHaveClass(/moving/);
   }
 });
+
+test('a fast swipe stays manual until the finger lifts, including a pause at the edge', async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  test.skip(!isMobile || browserName !== 'chromium');
+  await page.goto('./ru/');
+  const rail = page.locator('#author-cards');
+  await rail.scrollIntoViewIfNeeded();
+  if ((await rail.locator('ul:first-child li').count()) < 2) return;
+  await expect(rail).toHaveClass(/moving/);
+  const button = rail.locator('ul:first-child a.btn').first();
+  const box = (await button.boundingBox())!;
+  const session = await page.context().newCDPSession(page);
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const move = (dx: number) =>
+    session.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: x + dx, y }],
+    });
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x, y }],
+  });
+  for (const dx of [-32, -80, -130]) await move(dx);
+  await expect
+    .poll(() => rail.evaluate((el) => el.scrollLeft))
+    .toBeGreaterThan(40);
+  await page.waitForTimeout(1800);
+  await expect(rail).not.toHaveClass(/moving/, { timeout: 300 });
+  await expect(rail.locator('ul.copy')).toHaveCount(0);
+  const position = await rail.evaluate((el) => el.scrollLeft);
+  for (const dx of [-90, -50, -10]) await move(dx);
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: [],
+  });
+  await session.detach();
+  await expect
+    .poll(() => rail.evaluate((el) => el.scrollLeft))
+    .toBeLessThan(position - 20);
+  await expect(rail).toHaveClass(/moving/);
+});

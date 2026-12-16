@@ -15,6 +15,9 @@
   let touchMode = $state(false);
   let locked = $state(false);
   let heldPointer: number | undefined;
+  let contact: AbortController | undefined;
+  let lastMotion = 0;
+  const idleDelay = 1500;
   let idleTimer: ReturnType<typeof setTimeout> | undefined;
   let track = $state<HTMLDivElement>();
   let animation: Animation | undefined;
@@ -57,7 +60,10 @@
     return () => observer.disconnect();
   });
 
-  $effect(() => () => clearTimeout(idleTimer));
+  $effect(() => () => {
+    clearTimeout(idleTimer);
+    contact?.abort();
+  });
 
   $effect(() => {
     const element = track;
@@ -113,6 +119,7 @@
       focused ||
       touchMode ||
       locked ||
+      contact ||
       heldPointer !== undefined
     )
       return;
@@ -138,11 +145,15 @@
     heldPointer = event.pointerId;
     if (event.pointerType === 'touch' || event.pointerType === 'pen') {
       clearTimeout(idleTimer);
+      idleTimer = undefined;
       // Keep the tapped link mounted until the browser distinguishes a tap from a swipe.
       if (
         animation &&
         event.target instanceof Element &&
-        event.target.closest('a')
+        event.target.closest('a') &&
+        viewport &&
+        animationOffset(animation, groupWidth) >
+          groupWidth - viewport.clientWidth
       ) {
         animation.pause();
         return;
@@ -167,13 +178,38 @@
     else resumeIfIdle();
   }
 
+  // Native panning cancels pointer events before the finger lifts. Listen on
+  // the original target because it may be a loop copy removed during the swipe.
+  function touchStart(event: TouchEvent) {
+    if (!overflow || !event.target || contact) return;
+    contact = new AbortController();
+    const options = { passive: true, signal: contact.signal };
+    event.target.addEventListener('touchend', finishTouch, options);
+    event.target.addEventListener('touchcancel', finishTouch, options);
+  }
+
+  function finishTouch() {
+    contact?.abort();
+    contact = undefined;
+    scheduleResume();
+  }
+
+  function checkIdle() {
+    idleTimer = undefined;
+    if (!touchMode || contact || heldPointer !== undefined) return;
+    const remaining = idleDelay - (performance.now() - lastMotion);
+    if (remaining > 0) {
+      idleTimer = setTimeout(checkIdle, remaining);
+      return;
+    }
+    touchMode = false;
+    resumeIfIdle();
+  }
+
   function scheduleResume() {
-    if (!touchMode || heldPointer !== undefined) return;
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => {
-      touchMode = false;
-      resumeIfIdle();
-    }, 1500);
+    if (!touchMode || contact || heldPointer !== undefined) return;
+    lastMotion = performance.now();
+    if (idleTimer === undefined) idleTimer = setTimeout(checkIdle, idleDelay);
   }
 
   function wheel(event: WheelEvent) {
@@ -299,6 +335,7 @@
       onpointerenter={pointerEnter}
       onpointerleave={pointerLeave}
       onpointerdown={pointerDown}
+      ontouchstart={touchStart}
       onwheel={wheel}
       onscroll={scheduleResume}
       onfocusin={focusIn}
@@ -352,6 +389,7 @@
     min-width: 0;
     flex: 1;
     overflow-x: auto;
+    overscroll-behavior-x: none;
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
     container: author-rail / inline-size;
