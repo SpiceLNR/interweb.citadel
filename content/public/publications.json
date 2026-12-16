@@ -15,9 +15,9 @@
       },
       "en": {
         "title": "The Masquerade opens at the Citadel",
-        "summary": "Virtual characters now have their own section in the Community directory.",
+        "summary": "Virtual characters now have their own section in the Network.",
         "body": [
-          "Each character in the Masquerade has a page with a round portrait. Visitors can switch between the character gallery and the list of authors in the Community directory.",
+          "Each character in the Masquerade has a profile with a round portrait. In the Network, you can switch between the character gallery and the list of authors.",
           "Performers choose whether to be credited. Visitors can support the project directly from a character’s page."
         ]
       },
@@ -52,25 +52,25 @@
     "translations": {
       "ru": {
         "title": "Два витража по бокам бабочки",
-        "summary": "На главной Цитадели появилось место для двух пятёрок — меценатов и донатеров.",
+        "summary": "На главной странице Цитадели появились два рейтинга. В каждом — пять мест за всё время.",
         "body": [
-          "У левого окна под короной — имена тех, кто поддерживает проект на Boosty и Patreon. У правого, под кристаллом, — тех, кто отправляет донаты через DonationAlerts и Donate.Stream. В каждом окне предусмотрено пять мест за всё время.",
+          "Левый витраж с короной посвящён меценатам, которые поддерживают проект на Boosty и Patreon. Правый, с кристаллом, — тем, кто отправляет донаты через DonationAlerts и Donate.Stream.",
           "Особенно долго выбирали, где закончится витраж. Пятое имя должно было оказаться прямо над медальонами разделов. Сами же края стекла уходят ниже и постепенно растворяются в тёмном фоне."
         ]
       },
       "en": {
         "title": "Two stained-glass windows flank the butterfly",
-        "summary": "The Citadel’s home page made room for two lists of five, one for patrons and one for donors.",
+        "summary": "The Citadel’s home page now features two all-time rankings, each with five places.",
         "body": [
-          "The crown on the left marks support through Boosty and Patreon. The crystal on the right marks donations through DonationAlerts and Donate.Stream. Each window has five places for all-time supporters.",
+          "The window on the left bears a crown for patrons who support the project on Boosty and Patreon. The crystal on the right marks donations through DonationAlerts and Donate.Stream.",
           "One detail took several attempts to get right. The fifth name had to sit just above the section medallions, while the edges of the glass continued down and gradually faded into the dark background."
         ]
       },
       "uk": {
         "title": "Два вітражі обабіч метелика",
-        "summary": "На головній сторінці Цитаделі з’явилося місце для двох п’ятірок — меценатів і донатерів.",
+        "summary": "На головній сторінці Цитаделі з’явилися два рейтинги. У кожному — п’ять місць за весь час.",
         "body": [
-          "Ліве вікно під короною відведене тим, хто підтримує проєкт на Boosty й Patreon. Праве, під кристалом, — тим, хто надсилає донати через DonationAlerts і Donate.Stream. У кожному вікні передбачено п’ять місць за весь час.",
+          "Лівий вітраж із короною присвячений меценатам, які підтримують проєкт на Boosty та Patreon. Правий, із кристалом, — тим, хто надсилає донати через DonationAlerts і Donate.Stream.",
           "Особливо довго вибирали, де закінчиться вітраж. П’яте ім’я мало опинитися просто над медальйонами розділів. Самі ж краї скла спускаються нижче й поступово розчиняються в темному тлі."
         ]
       }
@@ -106,26 +106,26 @@
     "translations": {
       "ru": {
         "title": "У Цитадели появилась летопись проектов",
-        "summary": "Архивы собрали на одной шкале времени запуски проектов, события, публикации и даты присоединения авторов.",
+        "summary": "В Архиве теперь видно, когда стартовали проекты, к команде присоединялись авторы, проходили события и выходили публикации.",
         "body": [
-          "У одной разработки может быть несколько важных дат. Проект стартовал осенью, автор рассказал о нём зимой, а между этими событиями вышла первая версия. В Архивах для каждой записи нашлось своё место.",
-          "Теперь можно выбрать проект, автора или год и пройти по истории в нужном порядке. В тот же день поиск научился заглядывать в полный текст публикаций и описаний проектов."
+          "У проекта бывает несколько важных дат. Например, работа началась осенью, через месяц вышла первая версия, а зимой автор рассказал о ней в Хронике. В Архиве у каждой записи своё место.",
+          "Историю можно отфильтровать по проекту, автору или году. В тот же день поиск стал находить слова и в полных текстах публикаций, и в описаниях проектов."
         ]
       },
       "en": {
         "title": "A timeline for the Citadel",
-        "summary": "The Archives brought project launches, events, publications and the dates creators joined onto one timeline.",
+        "summary": "The Archives now show project launches, events, publications and the dates authors joined Interweb on a single timeline.",
         "body": [
-          "A project can have several important dates. Work might start in autumn, the first release follow a month later and a creator write about it in winter. Each entry gets its own place in the Archives.",
-          "Readers can follow a project, pick a creator or narrow the timeline to a year. That same day, search began looking through the full text of posts and project descriptions."
+          "A project can have several important dates. Work might begin in autumn, with a first release a month later and a post about it in winter. Each entry has its own place in the Archives.",
+          "Readers can filter the timeline by project, author or year. That same day, search expanded to cover the full text of posts and project descriptions."
         ]
       },
       "uk": {
         "title": "У Цитаделі з’явився літопис проєктів",
-        "summary": "Архіви зібрали на одній часовій шкалі запуски проєктів, події, публікації й дати приєднання авторів.",
+        "summary": "На часовій шкалі Архіву тепер видно, коли стартували проєкти, долучалися автори, відбувалися події та виходили публікації.",
         "body": [
-          "В однієї розробки може бути кілька важливих дат. Проєкт стартував восени, автор розповів про нього взимку, а між цими подіями вийшла перша версія. В Архівах для кожного запису знайшлося своє місце.",
-          "Тепер можна вибрати проєкт, автора або рік і простежити відповідну історію. Того ж дня пошук навчився зазирати в повний текст публікацій та описів проєктів."
+          "У проєкту може бути кілька важливих дат. Наприклад, робота почалася восени, за місяць вийшла перша версія, а взимку автор розповів про неї в Хроніці. В Архіві кожен запис має своє місце.",
+          "Записи можна відфільтрувати за проєктом, автором або роком. Того ж дня пошук почав охоплювати повні тексти публікацій та описи проєктів."
         ]
       }
     },
@@ -144,17 +144,17 @@
     "sources": [
       {
         "label": {
-          "ru": "Архивы · f434ccb",
+          "ru": "Архив · f434ccb",
           "en": "Archives · f434ccb",
-          "uk": "Архіви · f434ccb"
+          "uk": "Архів · f434ccb"
         },
         "url": "https://github.com/SpiceLNR/interweb.citadel/commit/f434ccbacbea5bc5e4c3b2b29c55db13d83551fe"
       },
       {
         "label": {
-          "ru": "Архивы · 5c21fa6",
+          "ru": "Архив · 5c21fa6",
           "en": "Archives · 5c21fa6",
-          "uk": "Архіви · 5c21fa6"
+          "uk": "Архів · 5c21fa6"
         },
         "url": "https://github.com/SpiceLNR/interweb.citadel/commit/5c21fa608505a5c85776cde40709172923e6b702"
       }
@@ -176,9 +176,9 @@
       },
       "en": {
         "title": "The first version of Interweb Citadel",
-        "summary": "On December 5, the first version of the portal in three languages reached the main branch.",
+        "summary": "On December 5, the first version of the trilingual portal was merged into the main branch.",
         "body": [
-          "The Citadel opened with three entrances, in English, Russian and Ukrainian. Project pages, the Chronicle and the Treasury’s public ledger came together in one build.",
+          "The Citadel opened its doors in English, Russian and Ukrainian. The first build brought together project pages, the Chronicle and the Treasury’s public ledger.",
           "Navigation tests and a build workflow for GitHub Pages arrived with that first version. This was the beginning of the site you’re reading today."
         ]
       },
@@ -232,7 +232,7 @@
         "title": "SoundBimba 0.6.0. Дубль, который слышишь только ты",
         "summary": "Новый рекордер позволяет проверить обработку голоса, не отправляя запись собеседникам.",
         "body": [
-          "Рекордер подключается к нужной точке схемы. Например, можно записать голос после морфера и послушать, как звучит персонаж. Для прослушивания работает отдельный проигрыватель, поэтому дубль не возвращается в виртуальный микрофон.",
+          "Рекордер можно подключить в нужной точке схемы. Например, записать голос после морфера и послушать, как звучит персонаж. Запись воспроизводится в отдельном плеере, поэтому звук не попадает обратно в виртуальный микрофон.",
           "Последний дубль можно сохранить в WAV. В том же выпуске появилась портативная сборка в ZIP, а окно научилось сворачиваться в трей без остановки звука."
         ]
       },
@@ -240,7 +240,7 @@
         "title": "SoundBimba 0.6.0 adds private playback",
         "summary": "The new recorder lets you check your voice effects without sending the take to everyone on the call.",
         "body": [
-          "Connect the recorder at the point you want to hear. For example, record the output of the morpher to check how a character sounds. A separate player handles playback, keeping the take out of the virtual microphone.",
+          "Connect the recorder at the point in the audio graph you want to monitor. For example, record the output of the voice morpher to hear how your character sounds. A separate player keeps the recording out of the virtual microphone.",
           "The latest take can be saved as a WAV file. The release also added a portable ZIP build and a way to hide the window in the system tray while audio keeps running."
         ]
       },
@@ -248,7 +248,7 @@
         "title": "SoundBimba 0.6.0. Дубль, який чуєш тільки ти",
         "summary": "Новий рекордер дає змогу перевірити обробку голосу, не надсилаючи запис співрозмовникам.",
         "body": [
-          "Рекордер під’єднується до потрібної точки схеми. Наприклад, можна записати голос після морфера й послухати, як звучить персонаж. Для прослуховування працює окремий програвач, тож дубль не повертається у віртуальний мікрофон.",
+          "Рекордер можна під’єднати у потрібній точці схеми. Наприклад, записати голос після морфера й послухати, як звучить персонаж. Запис відтворюється в окремому програвачі, тож звук не потрапляє назад у віртуальний мікрофон.",
           "Останній дубль можна зберегти у WAV. У цьому ж випуску з’явилася портативна збірка в ZIP, а вікно навчилося згортатися в трей без зупинки звуку."
         ]
       }
@@ -294,7 +294,7 @@
         "title": "Пять секунд на настройку голоса в SoundBimba",
         "summary": "Один голосовой эффект звучит по-разному у разных людей. Морфер научился учитывать исходную высоту голоса.",
         "body": [
-          "Готовые голоса настраивались на голосе автора. Если человек говорил заметно выше или ниже, тот же сдвиг тона давал другой результат.",
+          "За основу готовых настроек взяли голос разработчика. Если человек говорил заметно выше или ниже, тот же сдвиг тона давал другой результат.",
           "Для калибровки достаточно дважды прочитать предложенную фразу. За пять секунд программа оценивает высоту голоса, пропуская паузы и шипящие. В настройках компьютера остаётся измеренное значение. Сама запись на диск не попадает."
         ]
       },
@@ -310,7 +310,7 @@
         "title": "П’ять секунд на налаштування голосу в SoundBimba",
         "summary": "Той самий голосовий ефект у різних людей звучить по-різному. Морфер навчився враховувати початкову висоту голосу.",
         "body": [
-          "Готові голоси налаштовували на голосі автора. Якщо людина говорила значно вище або нижче, той самий зсув тону давав інший результат.",
+          "За основу готових налаштувань узяли голос розробника. Якщо людина говорила значно вище або нижче, той самий зсув тону давав інший результат.",
           "Для калібрування досить двічі прочитати запропоновану фразу. За п’ять секунд програма оцінює висоту голосу, пропускаючи паузи й шиплячі звуки. У налаштуваннях комп’ютера залишається виміряне значення. Сам запис на диск не потрапляє."
         ]
       }
@@ -354,7 +354,7 @@
     "translations": {
       "ru": {
         "title": "SoundBimba 0.5.0. Схема внутри микросхемы",
-        "summary": "Всю цепочку обработки микрофона теперь можно спрятать в одном узле.",
+        "summary": "Теперь всю цепочку обработки звука с микрофона можно поместить в один узел.",
         "body": [
           "Представим микрофон, за которым тянутся шумоподавление, компрессор и регулятор громкости. В новой микросхеме эти узлы можно соединить внутри, а на общей карте оставить только вход и выход.",
           "Двойной щелчок открывает внутреннюю схему. По цепочке названий сверху легко вернуться на уровень выше, даже если одна микросхема вложена в другую."
@@ -362,7 +362,7 @@
       },
       "en": {
         "title": "SoundBimba 0.5.0 puts a graph inside a chip",
-        "summary": "An entire microphone processing chain can now fit in one node.",
+        "summary": "An entire microphone processing chain now fits inside a single node.",
         "body": [
           "Picture a microphone followed by noise suppression, a compressor and a volume control. With the new chip, those nodes can be wired together inside, leaving just an input and an output on the main map.",
           "Double-clicking a chip opens its graph. The path at the top leads back out, even when one chip sits inside another."
@@ -370,7 +370,7 @@
       },
       "uk": {
         "title": "SoundBimba 0.5.0. Схема всередині мікросхеми",
-        "summary": "Увесь ланцюжок обробки мікрофона тепер можна сховати в одному вузлі.",
+        "summary": "Тепер увесь ланцюжок обробки звуку з мікрофона можна вмістити в одному вузлі.",
         "body": [
           "Уявімо мікрофон, за яким тягнуться шумозаглушення, компресор і регулятор гучності. У новій мікросхемі ці вузли можна з’єднати всередині, а на загальній карті залишити тільки вхід і вихід.",
           "Подвійне клацання відкриває внутрішню схему. За ланцюжком назв угорі легко повернутися на рівень вище, навіть якщо одну мікросхему вкладено в іншу."
@@ -416,7 +416,7 @@
     "translations": {
       "ru": {
         "title": "Hydra Music 1.0.0 вышла на Android и Windows",
-        "summary": "Первый выпуск проверили на телефоне и ПК, от установки до восстановления музыки после переустановки.",
+        "summary": "Первый релиз проверили на телефоне и ПК — от установки до восстановления музыки после переустановки.",
         "body": [
           "В финальную проверку вошли воспроизведение, работа с библиотекой и корзиной, обмен треками по Wi-Fi и через интернет. Отдельно проверили интерфейс и сообщения ядра на русском, английском и украинском.",
           "У версии 1.0.0 есть ещё одно значение для тех, кто уже собрал коллекцию. С этого выпуска разработчик обязался сохранять обратную совместимость при изменениях формата данных."
@@ -424,15 +424,15 @@
       },
       "en": {
         "title": "Hydra Music 1.0.0 arrives on Android and Windows",
-        "summary": "The first release went through a full run on a phone and a PC, from installation to reinstalling the app.",
+        "summary": "Testing on a phone and a PC covered everything from the first installation to restoring the music library after reinstalling the app.",
         "body": [
           "The final checks covered playback, the library, the trash and transfers over Wi-Fi and the internet. The interface and core messages were also checked in Russian, English and Ukrainian.",
-          "Version 1.0.0 marked a commitment to listeners who had already built a collection. From this release onward, changes to the data format must remain backward compatible."
+          "Version 1.0.0 also brought a commitment to listeners who had already built a collection. Future changes to the data format would preserve backward compatibility."
         ]
       },
       "uk": {
         "title": "Hydra Music 1.0.0 вийшла на Android і Windows",
-        "summary": "Перший випуск перевірили на телефоні й ПК, від встановлення до повторного встановлення застосунку.",
+        "summary": "Перший реліз перевірили на телефоні й ПК — від установлення до відновлення музики після повторного встановлення застосунку.",
         "body": [
           "До фінальної перевірки увійшли відтворення, робота з бібліотекою та кошиком, обмін треками через Wi-Fi й інтернет. Окремо перевірили інтерфейс і повідомлення ядра російською, англійською та українською.",
           "Версія 1.0.0 важлива й для тих, хто вже зібрав колекцію. Із цього випуску розробник зобов’язався зберігати зворотну сумісність під час змін формату даних."
@@ -488,7 +488,7 @@
         "summary": "What if you hear a game twice in your headphones, once directly and once through the graph?",
         "body": [
           "The first experiment had a catch. Muting the game in the Windows mixer also silenced the copy SoundBimba captured for processing.",
-          "The application node gained a routing choice. Leave the original audio alone, send it to another device or listen only through SoundBimba. Removing the node or closing the program restores the previous route."
+          "You can now choose how to route audio from an app. Leave the original sound untouched, send it to another device or listen only through SoundBimba. Removing the node or closing SoundBimba restores the previous route."
         ]
       },
       "uk": {
@@ -547,7 +547,7 @@
       },
       "en": {
         "title": "377 files beyond the home network",
-        "summary": "Hydra put internet sync to the test with a full music collection.",
+        "summary": "Hydra’s first large-scale internet sync test used a full music collection.",
         "body": [
           "A phone and a computer no longer needed to share a Wi-Fi network. The pairing QR code gained an internet address, and the iroh library let the devices connect directly or through a relay.",
           "The development log records one run of 377 files at roughly nine seconds per track. A Wi-Fi-only setting lets listeners keep the transfers off their mobile data plan."
@@ -610,7 +610,7 @@
         "title": "Куди зникла тека з музикою?",
         "summary": "Hydra навчилася перепитувати, перш ніж видалити цілий плейлист з усіх пристроїв.",
         "body": [
-          "Для програвача втрата доступу до сховища може виглядати так само, як очищення теки вручну. Якщо одразу поширити таку зміну мережею, слідом за однією бібліотекою спорожніють й інші.",
+          "Для програвача втрата доступу до сховища може виглядати так само, як очищення теки вручну. Якщо одразу поширити таку зміну мережею, можуть спорожніти й бібліотеки на інших пристроях.",
           "Тепер, коли зникає тека плейлиста або більшість файлів у ній, Hydra пропонує вибір. Можна підтвердити видалення всюди або повернути музику з іншого пристрою."
         ]
       }
@@ -648,7 +648,7 @@
         "summary": "Два устройства научились находить друг друга в домашней сети и обмениваться музыкой.",
         "body": [
           "За 19 и 20 октября в Hydra появился сетевой модуль. Устройства из одной доверенной группы могли обмениваться журналом изменений и самими треками по зашифрованному соединению.",
-          "У передачи файла и у его проверки были разные задачи. После копирования Hydra сверяла контрольную сумму SHA-256, чтобы убедиться, что на второе устройство попал тот же трек без повреждений."
+          "После копирования Hydra сверяла контрольную сумму SHA-256, чтобы убедиться, что трек передался без повреждений."
         ]
       },
       "en": {
@@ -656,7 +656,7 @@
         "summary": "Two devices can now find each other on a home network and share music.",
         "body": [
           "Over October 19 and 20, Hydra gained a networking module. Devices in the same trusted group could exchange both their change logs and the tracks themselves over an encrypted connection.",
-          "Copying a track was only part of the job. Hydra also checked its SHA-256 checksum to make sure the file arrived intact."
+          "After copying each track, Hydra checked its SHA-256 checksum to make sure the file arrived intact."
         ]
       },
       "uk": {
@@ -664,7 +664,7 @@
         "summary": "Два пристрої навчилися знаходити один одного в домашній мережі й обмінюватися музикою.",
         "body": [
           "За 19 і 20 жовтня в Hydra з’явився мережевий модуль. Пристрої з однієї довіреної групи могли обмінюватися журналом змін і самими треками через зашифроване з’єднання.",
-          "Скопіювати трек — лише частина справи. Hydra також звіряла контрольну суму SHA-256, щоб упевнитися, що файл надійшов без пошкоджень."
+          "Після копіювання Hydra звіряла контрольну суму SHA-256, щоб переконатися, що трек передано без пошкоджень."
         ]
       }
     },
@@ -697,11 +697,11 @@
     "originalLocale": "ru",
     "translations": {
       "ru": {
-        "title": "Hydra научилась играть в фоне",
+        "title": "Hydra продолжает играть в фоновом режиме",
         "summary": "Вчера в библиотеку можно было добавить музыку. Сегодня её уже можно слушать с заблокированным экраном.",
         "body": [
           "На телефоне главное испытание для плеера начинается, когда его убирают в карман. В сборке от 8 октября Hydra освоила фоновое воспроизведение и управление с экрана блокировки.",
-          "На Android за звук отвечал системный ExoPlayer, на Windows — media_kit. В тот же день в ядре появилась основа для будущей синхронизации библиотек."
+          "На Android за воспроизведение отвечал ExoPlayer, на Windows — media_kit. В тот же день в ядре заложили основу для синхронизации библиотек."
         ]
       },
       "en": {
@@ -709,15 +709,15 @@
         "summary": "A day after the local library took shape, Hydra could play music with the screen locked.",
         "body": [
           "A phone player faces its first real test when the phone goes back into a pocket. The October 8 build brought background playback and lock screen controls to Hydra.",
-          "Android used the system’s ExoPlayer, while Windows used media_kit. That same day, work on the core laid the groundwork for syncing libraries."
+          "Hydra used ExoPlayer on Android and media_kit on Windows. That same day, work began on library sync in Hydra’s core."
         ]
       },
       "uk": {
-        "title": "Hydra навчилася грати у фоні",
+        "title": "Hydra продовжує грати у фоновому режимі",
         "summary": "Ще вчора до бібліотеки можна було додати музику. Сьогодні її вже можна слухати із заблокованим екраном.",
         "body": [
           "На телефоні головне випробування для програвача починається, коли телефон ховають до кишені. У збірці від 8 жовтня Hydra отримала фонове відтворення й керування з екрана блокування.",
-          "На Android за звук відповідав системний ExoPlayer, на Windows — media_kit. Того ж дня в ядрі заклали основу для синхронізації бібліотек."
+          "На Android за відтворення відповідав ExoPlayer, на Windows — media_kit. Того ж дня в ядрі заклали основу для синхронізації бібліотек."
         ]
       }
     },

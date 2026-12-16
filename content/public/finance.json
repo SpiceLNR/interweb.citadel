@@ -40,13 +40,13 @@
       },
       "title": {
         "ru": "Котёнку на нейронку",
-        "en": "An AI fund for Kitten",
+        "en": "AI for Kitten",
         "uk": "Кошеняті на нейромережу"
       },
       "purpose": {
         "ru": "Сбор на нейросеть для Доброго Котёнка.",
-        "en": "Help Добрый Котёнок pay for an AI service.",
-        "uk": "Збір на нейромережу для персонажа «Добрый Котёнок»."
+        "en": "Help fund an AI service for the character “Добрый Котёнок”.",
+        "uk": "Збір коштів на нейромережу для персонажа «Добрый Котёнок»."
       },
       "currency": "RUB",
       "targetMinor": 1000000,
