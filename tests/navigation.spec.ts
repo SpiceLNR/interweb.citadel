@@ -65,7 +65,7 @@ test('navigation, archive text search and treasury', async ({
       .getBoundingClientRect();
     const authors = folio.querySelectorAll('.author-card');
     const rail = folio.querySelector('#author-cards')!;
-    const cardWidth = Math.min(288, rail.clientWidth);
+    const cardWidth = Math.min(256, rail.clientWidth);
     const support = folio
       .querySelector('#support-authors')!
       .getBoundingClientRect();

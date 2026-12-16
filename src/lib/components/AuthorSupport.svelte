@@ -384,13 +384,13 @@
   }
   .author-card {
     box-sizing: border-box;
-    width: min(288px, 100cqw);
+    width: min(256px, 100cqw);
     flex: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 6px;
-    padding: 7px 8px;
+    gap: 4px;
+    padding: 7px 6px;
     border: 1px solid var(--fillet);
     background: rgb(13 11 17 / 38%);
   }
@@ -416,14 +416,14 @@
     margin: 0;
   }
   .author-name {
-    font: 1.14rem var(--serif);
+    font: 1rem var(--serif);
   }
   .author-identity p {
     font-size: 0.76rem;
   }
   .btn {
     min-height: 32px;
-    padding: 4px 6px;
+    padding: 4px;
     font-size: 0.75rem;
     white-space: nowrap;
   }
