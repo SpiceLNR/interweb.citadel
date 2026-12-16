@@ -54,6 +54,7 @@ content:
         fields:
           - name: id
             label: ID публикации
+            description: Для новой записи ID создаётся автоматически. Адрес страницы можно задать отдельно.
             type: uuid
             options:
               editable: false
@@ -98,7 +99,7 @@ content:
                 label: English
                 component: translation
             required: true
-            description: Обязателен полный текст на языке оригинала. Другие языки можно оставить пустыми.
+            description: Заполните заголовок и краткое описание на языке оригинала. Полный текст добавляйте по абзацам. Ненужные переводы оставляйте целиком пустыми.
           - name: projectIds
             label: Связанные проекты (ID)
             type: string
@@ -147,6 +148,7 @@ content:
               message: Латиница в нижнем регистре, цифры, дефисы.
             required: true
             default: journal
+            description: Скопируйте ID категории из раздела «Медиа и справочники → Рубрики и теги».
           - name: tags
             label: Теги (ID)
             type: string
@@ -173,6 +175,7 @@ content:
             description: 'Добавляйте ID существующих записей. Например: `event-id`. Не меняйте ID уже связанных записей.'
           - name: coverUpload
             label: Загрузить или выбрать обложку
+            description: Загруженная обложка имеет приоритет над медиакаталогом. Чтобы вернуть обложку из каталога, очистите загрузку.
             type: image
             options:
               media: covers
@@ -273,7 +276,7 @@ content:
                 label: English
                 component: translation
             required: true
-            description: Обязателен полный текст на языке оригинала. Другие языки можно оставить пустыми.
+            description: Заполните заголовок и краткое описание на языке оригинала. Полный текст добавляйте по абзацам. Ненужные переводы оставляйте целиком пустыми.
           - name: demo
             label: Демонстрационная запись
             type: boolean
@@ -325,6 +328,7 @@ content:
             description: 'Добавляйте ID существующих записей. Например: `youtube`. Не меняйте ID уже связанных записей.'
           - name: coverUpload
             label: Загрузить или выбрать обложку
+            description: Загруженная обложка имеет приоритет над медиакаталогом. Чтобы вернуть обложку из каталога, очистите загрузку.
             type: image
             options:
               media: covers
@@ -430,7 +434,7 @@ content:
                 label: English
                 component: translation
             required: true
-            description: Обязателен полный текст на языке оригинала. Другие языки можно оставить пустыми.
+            description: Заполните заголовок и краткое описание на языке оригинала. Полный текст добавляйте по абзацам. Ненужные переводы оставляйте целиком пустыми.
           - name: demo
             label: Демонстрационная запись
             type: boolean
@@ -539,7 +543,7 @@ content:
                 label: English
                 component: translation
             required: true
-            description: Обязателен полный текст на языке оригинала. Другие языки можно оставить пустыми.
+            description: Заполните заголовок и краткое описание на языке оригинала. Полный текст добавляйте по абзацам. Ненужные переводы оставляйте целиком пустыми.
           - name: demo
             label: Демонстрационная запись
             type: boolean
@@ -737,7 +741,7 @@ content:
                   regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
                   message: Латиница в нижнем регистре, цифры, дефисы.
                 required: true
-                description: interweb для объединения; ID автора или проекта для остальных.
+                description: 'Для объединения введите interweb. Для автора или персонажа скопируйте ID из «Авторы и Маскарад», для проекта — из «Проекты». Скорректируйте тип владельца.'
             required: true
           - name: url
             label: Адрес площадки
@@ -764,36 +768,8 @@ content:
     label: Казна
     type: group
     items:
-      - name: support-honours
-        label: Витражи меценатов и донатеров — проверенные рейтинги
-        type: file
-        path: content/public/support-honours.json
-        format: code
-        operations:
-          delete: false
-      - name: donationalerts-ranking
-        label: Рейтинг DonationAlerts — готовый публичный JSON
-        type: file
-        path: content/public/donationalerts-ranking.json
-        format: code
-        operations:
-          delete: false
-      - name: donate-stream-ranking
-        label: Рейтинг donate.stream — готовый публичный JSON
-        type: file
-        path: content/public/donate-stream-ranking.json
-        format: code
-        operations:
-          delete: false
-      - name: boosty-ranking
-        label: Рейтинг Boosty — готовый публичный JSON
-        type: file
-        path: content/public/boosty-ranking.json
-        format: code
-        operations:
-          delete: false
       - name: treasury
-        label: Казна
+        label: Сборы и операции
         type: file
         path: content/public/finance.json
         format: json
@@ -841,7 +817,7 @@ content:
                       regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
                       message: Латиница в нижнем регистре, цифры, дефисы.
                     required: true
-                    description: interweb для объединения; ID автора или проекта для остальных.
+                    description: 'Для объединения введите interweb. Для автора или персонажа скопируйте ID из «Авторы и Маскарад», для проекта — из «Проекты». Скорректируйте тип владельца.'
                 required: true
               - name: title
                 label: Название сбора
@@ -854,11 +830,13 @@ content:
               - name: currency
                 label: Код валюты
                 type: string
-                pattern: ^[A-Z]{3}$
+                pattern:
+                  regex: ^[A-Z]{3}$
+                  message: Введите три заглавные латинские буквы, например RUB.
                 required: true
                 default: RUB
               - name: targetMinor
-                label: Целевая сумма
+                label: Целевая сумма в минимальных единицах
                 type: number
                 options:
                   min: 1
@@ -872,6 +850,7 @@ content:
                 required: true
               - name: reported
                 label: Дата отчёта
+                description: Для подключённых целей Boosty дату обновляет сборка. Для ручного сбора заполняйте её только после сверки поступлений.
                 type: date
                 options:
                   format: yyyy-MM-dd
@@ -958,7 +937,9 @@ content:
               - name: currency
                 label: Код валюты
                 type: string
-                pattern: ^[A-Z]{3}$
+                pattern:
+                  regex: ^[A-Z]{3}$
+                  message: Введите три заглавные латинские буквы, например RUB.
                 required: true
                 default: RUB
               - name: amountMinor

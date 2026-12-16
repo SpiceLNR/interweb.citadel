@@ -3,8 +3,9 @@ import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { installHonours } from '../scripts/sync-support-honours.mjs';
-import stored from '../content/public/support-honours.json';
-it('installs a real public snapshot atomically and keeps the previous file on failure', async () => {
+// CI refreshes the live export before testing. Use a fixed snapshot for the simulated clock.
+import stored from './visual/fixtures/public/support-honours.json';
+it('installs a public snapshot atomically and keeps the previous file on failure', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'honours-sync-'));
   try {
     const input = join(dir, 'artifact.json'),
