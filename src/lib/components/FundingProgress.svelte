@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { amount, date } from '../i18n/content.ts';
+  import { amount, date, fundingPercent } from '../i18n/content.ts';
   import { ui } from '../i18n/ui.ts';
   import type { Locale } from '../types/locale.ts';
   import type { Funding } from '../types/views.ts';
@@ -13,12 +13,7 @@
     showRemaining = false,
   }: Funding & { l: Locale; showRemaining?: boolean } = $props();
   let percent = $derived(
-    received === undefined
-      ? ''
-      : new Intl.NumberFormat(l, {
-          style: 'percent',
-          maximumFractionDigits: 1,
-        }).format(received / target),
+    received === undefined ? '' : fundingPercent(received, target, l),
   );
 </script>
 

@@ -26,6 +26,46 @@ function minorUnits(amount) {
   return minor;
 }
 
+// A clean Pages runner starts with the repository snapshot. Only reuse
+// public totals from the preceding deployment, never its links or owners.
+const snapshot = z.object({
+  id: z.string(),
+  reported: z.iso.date(),
+  targetMinor: z.number().int().positive().safe(),
+  boostyReceivedMinor: z.number().int().nonnegative().safe(),
+});
+
+/**
+ * @param {Parameters<typeof syncBoosty>[0]} finance
+ * @param {unknown} previous
+ * @param {string} today
+ */
+export function restoreProgress(finance, previous, today) {
+  if (!Array.isArray(previous)) return;
+  for (const goal of finance.goals) {
+    const id = Number(goal.id.slice(7));
+    if (
+      goal.closed ||
+      goal.id !== 'boosty-' + id ||
+      goal.currency !== 'RUB' ||
+      goal.owner.type !== 'person' ||
+      owners.get(id) !== goal.owner.id
+    )
+      continue;
+    const matches = previous.filter((row) => row?.id === goal.id);
+    if (matches.length !== 1) continue;
+    const parsed = snapshot.safeParse(matches[0]);
+    if (
+      !parsed.success ||
+      parsed.data.reported > today ||
+      parsed.data.reported < goal.created ||
+      (goal.reported && parsed.data.reported < goal.reported)
+    )
+      continue;
+    Object.assign(goal, parsed.data);
+  }
+}
+
 /**
  * @param {{goals: Array<{id:string, closed?:string, owner:{type:string,id:string}, currency:string, created:string, reported?:string, targetMinor:number, boostyReceivedMinor?:number}>}} finance
  * @param {string} html
@@ -42,35 +82,46 @@ export function syncBoosty(finance, html, today) {
   );
   if (!state) throw new Error('Boosty public data unavailable');
   const targets = z
-    .array(z.looseObject({ id: z.number() }))
+    .array(z.unknown())
     .parse(JSON.parse(state[1]).target.targets.data);
-  const updates = active.map((goal) => {
+  let updated = 0;
+  for (const goal of active) {
     const id = Number(goal.id.slice(7));
-    const matching = targets.filter((t) => t.id === id);
-    if (matching.length !== 1)
-      throw Error('Missing or duplicate Boosty target: ' + id);
-    const target = publicGoal.parse(matching[0]);
-    if (
-      goal.currency !== 'RUB' ||
-      goal.owner.type !== 'person' ||
-      goal.owner.id !== owners.get(id)
-    )
-      throw new Error('Boosty goal missing, closed or changed');
-    const received = minorUnits(target.currencyCurrentSums.RUB);
-    const total = minorUnits(target.currencyTargetSums.RUB);
-    if (
-      !total ||
-      today < goal.created ||
-      (goal.reported && today < goal.reported)
-    )
-      throw new Error('Invalid Boosty target or date');
-    return { goal, total, received };
-  });
-  for (const { goal, total, received } of updates) {
-    goal.targetMinor = total;
-    goal.boostyReceivedMinor = received;
-    goal.reported = today;
+    try {
+      const matching = targets.filter(
+        (t) => t && typeof t === 'object' && 'id' in t && t.id === id,
+      );
+      if (matching.length !== 1)
+        throw Error('Missing or duplicate Boosty target: ' + id);
+      const target = publicGoal.parse(matching[0]);
+      if (
+        goal.currency !== 'RUB' ||
+        goal.owner.type !== 'person' ||
+        goal.owner.id !== owners.get(id)
+      )
+        throw new Error('Boosty goal missing, closed or changed');
+      const received = minorUnits(target.currencyCurrentSums.RUB);
+      const total = minorUnits(target.currencyTargetSums.RUB);
+      if (
+        !total ||
+        today < goal.created ||
+        (goal.reported && today < goal.reported)
+      )
+        throw new Error('Invalid Boosty target or date');
+
+      goal.targetMinor = total;
+      goal.boostyReceivedMinor = received;
+      goal.reported = today;
+      updated++;
+    } catch {
+      console.warn(
+        '::warning::Boosty target ' +
+          id +
+          ' unavailable or invalid. Keeping its dated snapshot.',
+      );
+    }
   }
+  if (!updated) throw Error('No valid active Boosty targets');
   return true;
 }
 
@@ -108,7 +159,44 @@ if (
   const today = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Europe/Moscow',
   }).format(new Date());
+  const site = process.env.CITADEL_PAGES_URL;
+  if (site) {
+    try {
+      const url = new URL('boosty-progress.json', site.replace(/\/?$/, '/'));
+      if (url.protocol !== 'https:') throw Error('Invalid Pages URL');
+      const response = await fetch(url, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(8000),
+      });
+      if (response.ok) restoreProgress(finance, await response.json(), today);
+      else if (response.status !== 404) throw Error('Snapshot unavailable');
+    } catch {
+      console.warn(
+        '::warning::Previous public totals unavailable. Using repository snapshot as fallback.',
+      );
+    }
+  }
   syncBoosty(finance, html, today);
+  if (
+    process.env.GITHUB_REF === 'refs/heads/main' &&
+    process.env.GITHUB_ACTIONS === 'true'
+  ) {
+    const totals = finance.goals
+      .filter(
+        (g) =>
+          !g.closed &&
+          g.currency === 'RUB' &&
+          g.owner.type === 'person' &&
+          owners.get(Number(g.id.slice(7))) === g.owner.id &&
+          g.reported &&
+          g.boostyReceivedMinor !== undefined,
+      )
+      .map((g) => snapshot.parse(g));
+    await writeFile(
+      'static/boosty-progress.json',
+      JSON.stringify(totals, null, 2) + '\n',
+    );
+  }
   await writeFile(file, JSON.stringify(finance, null, 2) + '\n');
-  console.log('Boosty goal checked on ' + today);
+  console.log('Boosty goals checked on ' + today);
 }

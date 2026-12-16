@@ -105,3 +105,14 @@ describe('public goal progress and independently reported transactions', () => {
     ).toBe(true);
   });
 });
+
+import { fundingPercent } from '../src/lib/i18n/content';
+it('reserves 0% and 100% for exact values in every language', () => {
+  for (const locale of ['en', 'ru', 'uk'] as const) {
+    const fmt = (n: number) =>
+      fundingPercent(n, 10000000, locale).replace(/\s/g, '').replace(',', '.');
+    expect(
+      [0, 1, 3750000, 9999999, 10000000, 10000001, 12500000].map(fmt),
+    ).toEqual(['0%', '<0.1%', '37.5%', '>99.9%', '100%', '>100%', '125%']);
+  }
+});

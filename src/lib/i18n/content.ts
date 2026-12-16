@@ -25,3 +25,21 @@ export const amount = (n: number, c: string, l: Locale) => {
     n / 10 ** (fmt.resolvedOptions().maximumFractionDigits ?? 2),
   );
 };
+
+export function fundingPercent(
+  received: number,
+  target: number,
+  locale: Locale,
+) {
+  const fmt = new Intl.NumberFormat(locale, {
+    style: 'percent',
+    maximumFractionDigits: 1,
+  });
+  const ratio = received / target;
+  const shown = fmt.format(ratio);
+  if (received > 0 && shown === fmt.format(0)) return '< ' + fmt.format(0.001);
+  if (received !== target && shown === fmt.format(1)) {
+    return received < target ? '> ' + fmt.format(0.999) : '> ' + fmt.format(1);
+  }
+  return shown;
+}

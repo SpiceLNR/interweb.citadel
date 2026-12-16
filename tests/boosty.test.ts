@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { syncBoosty } from '../scripts/sync-boosty.mjs';
+import { syncBoosty, restoreProgress } from '../scripts/sync-boosty.mjs';
 import finance from './visual/fixtures/public/finance.json';
 import { finance as schema } from '../src/lib/schemas/finance.ts';
 
@@ -55,7 +55,7 @@ it('skips closed or removed goals without requiring a live page', () => {
   expect(syncBoosty({ goals: [] }, '', '2099-01-02')).toBe(false);
 });
 
-it('matches both goals by ID and never applies a partial or misattributed snapshot', () => {
+it('updates valid goals independently and preserves the last verified amounts and dates', () => {
   const first = finance.goals.find((g) => g.id === 'boosty-841972')!;
   const kitten = {
     ...first,
@@ -80,11 +80,68 @@ it('matches both goals by ID and never applies a partial or misattributed snapsh
     }) +
     '</script>';
   const before = structuredClone(copy);
-  expect(() => syncBoosty(copy, page(), '2099-01-02')).toThrow();
-  expect(copy).toEqual(before);
+  syncBoosty(copy, page(), '2099-01-02');
+  expect(copy.goals[0].reported).toBe('2099-01-02');
+  expect(copy.goals[1]).toEqual(before.goals[1]);
   syncBoosty(copy, both, '2099-01-02');
   expect(copy.goals.map((g) => g.boostyReceivedMinor)).toEqual([15243, 77777]);
+  const firstVerified = structuredClone(copy.goals[0]);
+  syncBoosty(copy, page({ id: 849461 }), '2099-01-03');
+  expect(copy.goals[0]).toEqual(firstVerified);
+  expect(copy.goals[1].reported).toBe('2099-01-03');
+  for (const invalid of [
+    null,
+    parse(1),
+    { ...parse(849461), finishTime: 1 },
+    { ...parse(849461), currencyCurrentSums: { RUB: null } },
+    parse(841972),
+  ]) {
+    const data =
+      invalid?.id === 841972
+        ? [parse(841972), parse(841972), parse(849461)]
+        : [parse(841972), invalid];
+    const saved = structuredClone(copy.goals);
+    syncBoosty(
+      copy,
+      '<script id="initial-state">' +
+        JSON.stringify({ target: { targets: { data } } }) +
+        '</script>',
+      '2099-01-04',
+    );
+    const failed = invalid?.id === 841972 ? 0 : 1;
+    expect(copy.goals[failed]).toEqual(saved[failed]);
+    expect(copy.goals[1 - failed].reported).toBe('2099-01-04');
+  }
   copy.goals[1].owner.id = 'spicelnr';
-  expect(() => syncBoosty(copy, both, '2099-01-03')).toThrow();
-  expect(copy.goals[0].reported).toBe('2099-01-02');
+  syncBoosty(copy, both, '2099-01-05');
+  expect(copy.goals[0].reported).toBe('2099-01-05');
+  expect(copy.goals[1].reported).toBe('2099-01-04');
+});
+
+it('restores only dated public amounts from a previous deployment', () => {
+  const copy = structuredClone(finance);
+  const goal = copy.goals[0];
+  const old = { ...goal };
+  const record = {
+    id: goal.id,
+    reported: '2099-01-01',
+    targetMinor: 90000,
+    boostyReceivedMinor: 345,
+    links: [],
+    owner: { type: 'studio', id: 'interweb' },
+  };
+  for (const bad of [
+    { ...record, reported: '2100-01-01' },
+    { ...record, reported: '2000-01-01' },
+    { ...record, targetMinor: -1 },
+  ])
+    restoreProgress(copy, [bad], '2099-01-02');
+  expect(goal).toEqual(old);
+  restoreProgress(copy, [record], '2099-01-02');
+  expect(goal).toEqual({
+    ...old,
+    reported: '2099-01-01',
+    targetMinor: 90000,
+    boostyReceivedMinor: 345,
+  });
 });
