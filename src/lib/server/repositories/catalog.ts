@@ -242,8 +242,6 @@ export function repositories(l: Locale) {
         },
       });
     };
-    const names = (ids: string[]) =>
-      d.people.filter((p) => ids.includes(p.id)).map((p) => person(p).title);
     for (const p of d.projects) {
       const card = proj(p);
       const authors = [...new Set([...p.authorIds, ...p.memberIds])];
@@ -251,9 +249,6 @@ export function repositories(l: Locale) {
         {
           ...card,
           badge: ui(l, 'archive_project'),
-          searchText: [card.searchText, ...names(authors)]
-            .filter(Boolean)
-            .join(' '),
           facets: { ...card.facets, project: [p.id], author: authors },
         },
         'project',
@@ -289,12 +284,6 @@ export function repositories(l: Locale) {
       add(
         {
           ...card,
-          searchText: [
-            translated(e.translations, l, e.originalLocale).body?.join(' '),
-            ...names(authors),
-          ]
-            .filter(Boolean)
-            .join(' '),
           projectTitles: e.projectIds.map(
             (id) => proj(d.projects.find((p) => p.id === id)!).title,
           ),
@@ -313,12 +302,6 @@ export function repositories(l: Locale) {
         {
           ...card,
           badge: ui(l, 'archive_publication') + ' · ' + card.badge,
-          searchText: [
-            translated(p.translations, l, p.originalLocale).body?.join(' '),
-            ...names(authors),
-          ]
-            .filter(Boolean)
-            .join(' '),
           facets: { ...card.facets, author: authors },
         },
         'publication',
@@ -388,6 +371,20 @@ export function repositories(l: Locale) {
             ? b.id.localeCompare(a.id)
             : a.title.localeCompare(b.title, l),
         );
+    }
+    // Index only the names exposed by this list's public author filter.
+    // A project's credits must not spill over into an unsigned article.
+    if (options.author?.length) {
+      const names = new Map(options.author.map(({ id, title }) => [id, title]));
+      items = items.map((card) => ({
+        ...card,
+        searchText: [
+          card.searchText,
+          ...(card.facets.author ?? []).map((id) => names.get(id)),
+        ]
+          .filter(Boolean)
+          .join(' '),
+      }));
     }
     return {
       section,

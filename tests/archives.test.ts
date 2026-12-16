@@ -88,3 +88,62 @@ describe('historical archive', () => {
     );
   }
 });
+
+describe('Chronicle and archive cross-check', () => {
+  for (const l of ['en', 'ru', 'uk'] as const) {
+    it(
+      'lists each public article and dated launch once with the same date and project links (' +
+        l +
+        ')',
+      () => {
+        const repo = repositories(l);
+        const feed = repo.list('chronicle').items;
+        const history = repo
+          .list('archives')
+          .items.filter((x) =>
+            ['project', 'publication'].includes(x.facets.archive_type![0]),
+          );
+        expect(feed.map((x) => x.path).sort()).toEqual(
+          history.map((x) => x.path).sort(),
+        );
+        expect(new Set(feed.map((x) => x.path)).size).toBe(feed.length);
+        for (const item of feed) {
+          const record = history.find((x) => x.path === item.path)!;
+          expect(item.date).toBe(record.date);
+          expect(item.facets.project).toEqual(record.facets.project);
+          expect(item.title).toBe(record.title);
+        }
+      },
+    );
+    it(
+      'can find credited records by public author name without linking uncredited articles (' +
+        l +
+        ')',
+      () => {
+        const repo = repositories(l);
+        for (const section of ['chronicle', 'archives'] as const) {
+          const { items, options } = repo.list(section);
+          for (const author of options.author ?? []) {
+            const byName = filtered(
+              items,
+              new URLSearchParams({ q: author.title }),
+            );
+            for (const card of filtered(
+              items,
+              new URLSearchParams({ author: author.id }),
+            ))
+              expect(byName.map((x) => x.path)).toContain(card.path);
+            for (const p of data.publications.filter(
+              (p) => !p.authorIds.length && !p.eventIds.length,
+            )) {
+              const card = items.find(
+                (x) => x.path === '/chronicle/' + p.slug + '/',
+              );
+              expect(card?.facets.author).toEqual([]);
+            }
+          }
+        }
+      },
+    );
+  }
+});
