@@ -183,6 +183,11 @@
     font-size: 0.8rem;
     color: var(--lav);
   }
+  @media (min-width: 641px) and (max-width: 1000px) {
+    .rose-mount {
+      --diameter: clamp(260px, 37vw, 320px);
+    }
+  }
   @media (max-width: 640px) {
     .rose-mount {
       --diameter: min(56vw, 230px);

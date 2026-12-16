@@ -3,12 +3,16 @@
     "source": "patrons",
     "period": "all-time",
     "asOf": null,
-    "entries": []
+    "entries": [],
+    "coverage": "unavailable",
+    "rateDate": null
   },
   "donors": {
     "source": "donors",
     "period": "all-time",
     "asOf": null,
-    "entries": []
+    "entries": [],
+    "coverage": "unavailable",
+    "rateDate": null
   }
 }

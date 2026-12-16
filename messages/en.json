@@ -145,9 +145,13 @@
   "archive_publication": "Publication",
   "archive_person": "Person",
   "archive_empty": "No archival records yet.",
+  "honour_reveal_rose": "Reveal the stained-glass rose and social links",
+  "honour_reveal_rankings": "Show the supporters’ rankings",
+  "honour_rankings": "Support rankings",
   "honour_patrons": "Patrons",
   "honour_donors": "Donors",
+  "honour_partial": "Partial data",
+  "honour_fx_date": "Converted at the Bank of Russia rate dated",
   "honour_all_time": "All time",
-  "honour_empty": "Awaiting verified names",
   "honour_updated": "Updated"
 }

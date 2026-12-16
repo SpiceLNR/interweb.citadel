@@ -30,14 +30,7 @@
           ],
         }
       : null;
-  const entries = $derived(
-    demoLists
-      ? demoLists[kind]
-      : ranking.entries.map((item) => ({
-          displayName: item.displayName,
-          amountMinor: null,
-        })),
-  );
+  const entries = $derived(demoLists ? demoLists[kind] : ranking.entries);
   const money = $derived(
     new Intl.NumberFormat(
       l === 'ru' ? 'ru-RU' : l === 'uk' ? 'uk-UA' : 'en-US',
@@ -62,6 +55,7 @@
   class="honour"
   class:donors={kind === 'donors'}
   aria-labelledby={'honour-' + kind}
+  data-demo-honours={demoLists ? 'true' : undefined}
 >
   <svg
     class="glass"
@@ -106,51 +100,73 @@
           fill-opacity=".85"
         />
         <path
-          d="M10 153 34 132 34 442 10 460Z M226 153 202 132 202 442 226 460Z"
+          d="M10 153 34 132V470H10Z M226 153 202 132V470H226Z"
           fill="#46334f"
           fill-opacity=".49"
-        />
-        <path
-          d="M10 460 34 442 118 460 202 442 226 460 226 470 10 470Z"
-          fill="#292134"
         />
       </g>
       <g fill="none" stroke="#d8badf" stroke-opacity=".16" stroke-width="0.75">
         <path
-          d="M118 19 84 61 118 71 152 61Z M26 102 42 91 77 57 M210 102 194 91 159 57 M22 170 28 157V440 M214 170 208 157V440"
+          d="M118 19 84 61 118 71 152 61Z M26 102 42 91 77 57 M210 102 194 91 159 57 M22 170 28 157V470 M214 170 208 157V470"
         />
       </g>
       <g stroke="#a294af" stroke-opacity=".34" stroke-width="1" fill="none">
         <path
-          d="M118 8 118 77M78 60 44 100 34 132V442M158 60 192 100 202 132V442M10 153 34 132M226 153 202 132"
+          d="M118 8 118 77M78 60 44 100 34 132V470M158 60 192 100 202 132V470M10 153 34 132M226 153 202 132"
         />
-        <path d="M34 442 118 460 202 442" />
         <path d="M17 218 34 232M219 218 202 232" />
       </g>
     </g>
     <path
-      d="M10 460V111Q10 53 118 8Q226 53 226 111V460Z"
+      d="M10 460V111Q10 53 118 8Q226 53 226 111V460"
       fill="none"
       stroke="#0c0a11"
       stroke-width="8"
     />
     <path
-      d="M10 460V111Q10 53 118 8Q226 53 226 111V460Z"
+      d="M10 460V111Q10 53 118 8Q226 53 226 111V460"
       fill="none"
       stroke={'url(#silver-' + kind + ')'}
       stroke-width="2"
     />
     <path
-      d="M15 455V112Q15 57 118 14Q221 57 221 112V455Z"
+      d="M15 455V112Q15 57 118 14Q221 57 221 112V455"
       fill="none"
       stroke="#83738d"
       stroke-opacity=".65"
     />
     <path
-      d="M21 449V113Q21 62 118 21Q215 62 215 113V449Z"
+      d="M21 449V113Q21 62 118 21Q215 62 215 113V449"
       fill="none"
       stroke="#362c42"
     />
+  </svg>
+
+  <!-- Continue only the dissolving lower panes. The arch and ranking retain
+       their approved dimensions; the section medallions paint above the tail. -->
+  <svg
+    class="glass-tail"
+    viewBox="0 0 236 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path d="M10 0H226V100H10Z" fill="#201827" />
+    <path
+      d="M10 0H34V100H10Z M202 0H226V100H202Z"
+      fill="#46334f"
+      fill-opacity=".49"
+    />
+    <path d="M10 0V100M226 0V100" stroke="#0c0a11" stroke-width="8" />
+    <path d="M10 0V100M226 0V100" stroke="#83738d" stroke-width="2" />
+    <path d="M15 0V100M221 0V100" stroke="#83738d" stroke-opacity=".65" />
+    <path d="M21 0V100M215 0V100" stroke="#362c42" />
+    <path
+      d="M28 0V100M208 0V100"
+      stroke="#d8badf"
+      stroke-opacity=".16"
+      stroke-width=".75"
+    />
+    <path d="M34 0V100M202 0V100" stroke="#a294af" stroke-opacity=".34" />
   </svg>
 
   <div class="crest" aria-hidden="true">
@@ -178,7 +194,19 @@
   </div>
   <h2 id={'honour-' + kind}>{heading}</h2>
   <p class="sources">{sources}</p>
-  <p class="period">{ui(l, 'honour_all_time')}</p>
+  <p
+    class="period"
+    title={!demoLists && ranking.rateDate
+      ? ui(l, 'honour_fx_date') + ' ' + ranking.rateDate
+      : undefined}
+  >
+    {ui(
+      l,
+      !demoLists && ranking.coverage === 'partial'
+        ? 'honour_partial'
+        : 'honour_all_time',
+    )}
+  </p>
   <ol
     class="ranks"
     aria-label={heading}
@@ -191,9 +219,7 @@
           <span class="numeral" aria-hidden="true">{place}</span>
           <span class="rank-entry">
             <span class="name">{item.displayName}</span>
-            {#if item.amountMinor !== null}
-              <span class="amount">{money.format(item.amountMinor / 100)}</span>
-            {/if}
+            <span class="amount">{money.format(item.amountMinor / 100)}</span>
           </span>
         </li>
       {:else}
@@ -206,11 +232,7 @@
       {/if}
     {/each}
   </ol>
-  {#if demoLists}
-    <p class="empty-note demo-note" data-demo-honours="true">{ui(l, 'demo')}</p>
-  {:else if entries.length === 0}
-    <p class="empty-note">{ui(l, 'honour_empty')}</p>
-  {:else if ranking.asOf}
+  {#if !demoLists && entries.length > 0 && ranking.asOf}
     <time class="empty-note" datetime={ranking.asOf}>
       {ui(l, 'honour_updated')}
       {ranking.asOf}
@@ -249,6 +271,15 @@
       transparent 100%
     );
     filter: drop-shadow(0 5px 9px #05040972);
+  }
+  .glass-tail {
+    display: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 62%;
+    width: 100%;
+    z-index: -2;
+    pointer-events: none;
   }
   .crest {
     flex: none;
@@ -321,9 +352,20 @@
     background: linear-gradient(90deg, #ab84cf0e, #120f1b55 40%, transparent);
     border-color: #9784a730;
   }
-  .ranks li:nth-child(5) {
+  .ranks li:last-child {
+    position: relative;
+    isolation: isolate;
+    background: none;
+    border-color: transparent;
+  }
+  .ranks li:last-child::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: linear-gradient(90deg, #ab84cf08, #120f1b24 45%, transparent);
-    border-color: #9784a716;
+    mask-image: linear-gradient(#000 45%, transparent);
+    pointer-events: none;
   }
   .rank-entry {
     display: flex;
@@ -364,32 +406,139 @@
     line-height: 1.2;
     overflow-wrap: anywhere;
   }
-  .honour .demo-note {
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #bba6cd;
-  }
-  @media (max-width: 760px) {
-    .honour {
-      min-height: 27rem;
-      padding: 1.9rem 0.76rem 1.5rem;
+  @container viewport (width > 62.5rem) {
+    .glass-tail {
+      display: block;
+      /* 99px section strip + 28px hero inset + 1px border - 9px overlap. */
+      height: calc(38% + 119px);
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #0004 15%,
+        #0006 40%,
+        #0005 62%,
+        #0002 85%,
+        transparent 100%
+      );
     }
-    .ranks li {
-      grid-template-columns: 1.1rem minmax(0, 1fr);
-      gap: 0.1rem;
-      min-height: 3rem;
+    .honour {
+      align-self: flex-end;
+      min-height: 27rem;
+      padding-bottom: 1.35rem;
+    }
+    .ranks {
+      order: 1;
+      margin-top: auto;
+    }
+    .honour .empty-note {
+      margin: 0.1rem auto 0.35rem;
+      padding-top: 0;
+      font-size: 0.7rem;
+    }
+  }
+  @container viewport (max-width: 62.5rem) {
+    /* The two movable shutters must fit into the rose's visual stage. */
+    .honour {
+      min-height: 0;
+      padding: 1.05rem 1.05rem 0.7rem;
+    }
+    .crest {
+      width: 2rem;
+      height: 2rem;
+      margin-bottom: 0.1rem;
+    }
+    .honour h2 {
+      font-size: clamp(1.12rem, 3.2vw, 1.4rem);
     }
     .honour .sources {
-      font-size: 0.76rem;
+      margin-top: 0.1rem;
+      font-size: 0.7rem;
+    }
+    .honour .period {
+      margin-block: 0.18rem 0.24rem;
+      font-size: 0.64rem;
+    }
+    .glass {
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 70%,
+        #000b 84%,
+        #0003 96%,
+        transparent 100%
+      );
+    }
+    .ranks {
+      order: 1;
+      margin-top: auto;
+    }
+    .ranks[aria-hidden='true'] {
+      margin-top: 0.1rem;
+    }
+    .ranks li {
+      min-height: 2.45rem;
+      padding: 0.2rem 0.17rem;
+    }
+    .honour .empty-note {
+      margin: 0.15rem auto 0.25rem;
+      padding: 0;
+      font-size: 0.68rem;
+    }
+  }
+  @container viewport (max-width: 32.5rem) {
+    .honour {
+      padding: 0.92rem 0.48rem 0.65rem;
+    }
+    .crest {
+      width: 1.65rem;
+      height: 1.65rem;
+    }
+    .ranks li {
+      min-height: 2.125rem;
+      grid-template-columns: 0.95rem minmax(0, 1fr);
+      gap: 0.18rem;
+      padding: 0.09rem 0.08rem;
+    }
+    .rank-entry {
+      gap: 0.08rem;
+    }
+    .honour .sources {
+      font-size: 0.68rem;
       min-height: 2.7em;
       display: grid;
       place-items: center;
     }
     .honour .period {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
     }
     .name {
       font-size: 0.84rem;
+      line-height: 1.12;
+    }
+    .amount {
+      font-size: 0.75rem;
+      line-height: 1.15;
+    }
+    .numeral {
+      font-size: 0.72rem;
+    }
+  }
+  @container viewport (width >= 24.375rem) and (width <= 32.5rem) {
+    .honour .sources {
+      min-height: 1.35em;
+    }
+  }
+  @container viewport (max-width: 22.5rem) {
+    .honour {
+      padding-inline: 0.4rem;
+    }
+    .ranks li {
+      grid-template-columns: 0.88rem minmax(0, 1fr);
+      gap: 0.12rem;
+      padding-inline: 0.04rem;
+    }
+    .name {
+      letter-spacing: -0.02em;
     }
   }
 </style>

@@ -38,6 +38,30 @@ jobs:
       - name: Refresh public Boosty goal
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: node scripts/sync-boosty.mjs
+      - name: Read only the public ranking artifact from private integrations
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.SUPPORT_HONOURS_SYNC_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.INTERWEB_RANKINGS_READER }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo 'Ranking read credential missing.' >&2; exit 1; }
+          repo=SpiceLNR/interweb-integrations
+          runs=$(gh run list --repo "$repo" --workflow support-honours.yml --branch main --status success --limit 30 --json databaseId --jq '.[].databaseId')
+          found=false
+          for run in $runs; do
+            names=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.expired == false) | .name')
+            if grep -qx 'support-honours-public' <<< "$names"; then
+              mkdir -p "$RUNNER_TEMP/citadel-honours"
+              gh run download "$run" --repo "$repo" --name support-honours-public --dir "$RUNNER_TEMP/citadel-honours"
+              found=true
+              break
+            fi
+          done
+          if [ "$found" != true ]; then echo 'No successful ranking artifact; keep the previously deployed site.' >&2; exit 1; fi
+      - name: Validate and apply the public rankings before building
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.SUPPORT_HONOURS_SYNC_ENABLED == 'true'
+        run: node scripts/sync-support-honours.mjs "$RUNNER_TEMP/citadel-honours/support-honours.json"
       - run: pnpm build
       - run: pnpm check
       - run: pnpm lint

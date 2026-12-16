@@ -60,7 +60,8 @@
         <p id="summary"></p>
         <p>
           В рейтинг попадут первые пять по сумме среди участников, чьи
-          псевдонимы вы подтвердили для публикации. Суммы видны только здесь.
+          псевдонимы вы подтвердили для публикации. Для единого рейтинга
+          отдельно подтвердите согласие на показ суммы.
         </p>
         <div id="candidates"></div>
         <button type="button" id="more" hidden>Показать ещё</button>
@@ -73,6 +74,41 @@
         >
         <button id="prepare" type="button">Подготовить публичный JSON</button>
         <p id="output-status" role="status" aria-live="polite"></p>
+        <label class="check"
+          ><input id="private-approval" type="checkbox" /> Я подтверждаю полный
+          отчёт за всё время в рублях, проверку операций и согласие отмеченных
+          участников на публикацию псевдонима и общей суммы. Для пустого отчёта
+          подтверждаю отсутствие операций.</label
+        >
+        <button id="private-prepare" type="button">
+          Подготовить для приватной интеграции
+        </button>
+        <p id="private-status" role="status" aria-live="polite"></p>
+      </section>
+      <section
+        id="private-output"
+        hidden
+        aria-labelledby="private-output-title"
+      >
+        <h2 id="private-output-title">Приватный снимок Boosty</h2>
+        <p>
+          Только для секрета BOOSTY_RANKING_INPUT в приватном репозитории
+          interweb-integrations. Не отправляйте этот JSON в публичный
+          репозиторий, CMS или чат. Исходный CSV никогда не экспортируется.
+        </p>
+        <label for="private-json"
+          >Согласованные псевдонимы и суммы без контактных данных</label
+        >
+        <textarea
+          id="private-json"
+          readonly
+          rows="12"
+          spellcheck="false"
+        ></textarea>
+        <button type="button" id="private-copy">
+          Скопировать приватный JSON
+        </button>
+        <p id="private-copy-status" role="status"></p>
       </section>
       <section id="output" hidden aria-labelledby="output-title">
         <h2 id="output-title">4. Сохранение в панели</h2>

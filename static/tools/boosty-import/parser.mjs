@@ -191,3 +191,64 @@ export function publicSnapshot(candidates, approvals, date) {
   }
   return { source: 'boosty', period: 'all-time', asOf: date, entries };
 }
+
+// Private import for the combined ranking. Export every amount-consented alias
+// before cross-platform ranking; do not include account identifiers or raw rows.
+/**
+ * @param {{possibleDuplicates:number,unresolved:number,candidates:{email:string,amount:number}[]}} result
+ * @param {Map<string,string>} approvals
+ * @param {Set<string>} amountConsents
+ * @param {Map<string,string>} identityKeys
+ * @param {string} date
+ */
+export function privateRankingSnapshot(
+  result,
+  approvals,
+  amountConsents,
+  identityKeys,
+  date,
+) {
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/u.test(date) ||
+    !Number.isFinite(Date.parse(date)) ||
+    new Date(date).toISOString().slice(0, 10) !== date
+  )
+    throw Error('Укажите действительную дату полного отчёта.');
+  if (result.possibleDuplicates)
+    throw Error('Сначала устраните возможные повторные операции в отчёте.');
+  const entries = [],
+    names = new Set();
+  for (const candidate of result.candidates) {
+    if (!approvals.has(candidate.email) || !amountConsents.has(candidate.email))
+      continue;
+    const displayName = (approvals.get(candidate.email) ?? '').trim();
+    const identityKey = (identityKeys.get(candidate.email) ?? '').trim();
+    if (
+      !validName(displayName) ||
+      ['test', 'тест', 'interweb_test'].includes(
+        displayName.toLocaleLowerCase(),
+      ) ||
+      names.has(displayName.normalize('NFC').toLocaleLowerCase()) ||
+      !Number.isSafeInteger(candidate.amount) ||
+      candidate.amount <= 0 ||
+      (identityKey && !/^[A-Za-z0-9_-]{1,64}$/u.test(identityKey))
+    )
+      throw Error(
+        'Проверьте разрешённые псевдонимы, суммы и коды объединения.',
+      );
+    names.add(displayName.normalize('NFC').toLocaleLowerCase());
+    entries.push({
+      displayName,
+      amountMinor: candidate.amount,
+      publishAmount: true,
+      ...(identityKey ? { identityKey } : {}),
+    });
+  }
+  return {
+    source: 'boosty',
+    period: 'all-time',
+    coverage: result.unresolved ? 'partial' : 'complete',
+    asOf: date,
+    entries,
+  };
+}

@@ -145,9 +145,13 @@
   "archive_publication": "Публикация",
   "archive_person": "Человек",
   "archive_empty": "Архивных записей пока нет.",
+  "honour_reveal_rose": "Открыть витраж с бабочкой и ссылками",
+  "honour_reveal_rankings": "Показать рейтинги поддержки",
+  "honour_rankings": "Рейтинги поддержки",
   "honour_patrons": "Меценаты",
   "honour_donors": "Донатеры",
+  "honour_partial": "Неполные данные",
+  "honour_fx_date": "Пересчёт по курсу Банка России от",
   "honour_all_time": "За всё время",
-  "honour_empty": "Пока нет подтверждённых имён",
   "honour_updated": "Обновлено"
 }

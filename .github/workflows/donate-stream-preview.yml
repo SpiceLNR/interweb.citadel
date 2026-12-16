@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   read-widget:
-    if: github.ref == 'refs/heads/editorial' && vars.DONATE_STREAM_SYNC_ENABLED == 'true'
+    if: vars.SUPPORT_HONOURS_SYNC_ENABLED != 'true' && github.ref == 'refs/heads/editorial' && vars.DONATE_STREAM_SYNC_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

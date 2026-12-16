@@ -3,6 +3,7 @@ import {
   typesOf,
   calculate,
   publicSnapshot,
+  privateRankingSnapshot,
   maxBytes,
 } from './parser.mjs';
 
@@ -15,6 +16,8 @@ let rows = [],
   selectors = new Map(),
   result = null,
   approvals = new Map(),
+  amountConsents = new Set(),
+  identityKeys = new Map(),
   shown = 0,
   generation = 0;
 const hide = (id) => {
@@ -36,14 +39,21 @@ function invalidateOutput() {
   el('json').value = '';
   say('output-status', '');
   say('copy-status', '');
+  hide('private-output');
+  el('private-json').value = '';
+  say('private-status', '');
+  say('private-copy-status', '');
 }
 function invalidateResults() {
   result = null;
   approvals = new Map();
+  amountConsents = new Set();
+  identityKeys = new Map();
   shown = 0;
   hide('results');
   el('candidates').replaceChildren();
   el('approval').checked = false;
+  el('private-approval').checked = false;
   invalidateOutput();
 }
 function reset(preserveFile = false) {
@@ -74,10 +84,24 @@ el('file').addEventListener('change', async () => {
     if (!rows.length) {
       say(
         'status',
-        'Заголовок Boosty распознан. В отчёте 0 операций; сохранять рейтинг пока нечего.',
+        'Заголовок Boosty распознан. В отчёте 0 операций. Если это полный отчёт за всё время, можно подготовить подтверждённый пустой результат для приватной интеграции.',
       );
+      result = {
+        candidates: [],
+        ignored: 0,
+        unresolved: 0,
+        possibleDuplicates: 0,
+      };
+      say(
+        'summary',
+        'Операций нет. Подтвердите полноту отчёта перед приватным экспортом.',
+      );
+      el('date').value = new Date().toISOString().slice(0, 10);
+      el('prepare').disabled = true;
+      show('results');
       return;
     }
+    el('prepare').disabled = false;
     say('status', 'Заголовок распознан. Строк: ' + rows.length + '.');
     for (const [type, count] of typesOf(rows)) {
       const label = make(
@@ -153,14 +177,42 @@ function renderMore() {
       document.createTextNode('Разрешено включить в рейтинг'),
     );
     row.append(permit);
+    const amountLabel = make('label');
+    amountLabel.className = 'check';
+    const amountPermit = make('input');
+    amountPermit.type = 'checkbox';
+    amountLabel.append(
+      amountPermit,
+      document.createTextNode(
+        'Участник также согласен на публикацию общей суммы',
+      ),
+    );
+    row.append(amountLabel);
+    const identityLabel = make(
+      'label',
+      'Код объединения аккаунтов (необязательно, только после проверки)',
+    );
+    const identity = make('input');
+    identity.type = 'text';
+    identity.maxLength = 64;
+    identity.autocomplete = 'off';
+    identityLabel.append(identity);
+    row.append(identityLabel);
     const change = () => {
       if (checkbox.checked) approvals.set(candidate.email, input.value);
       else approvals.delete(candidate.email);
+      if (checkbox.checked && amountPermit.checked)
+        amountConsents.add(candidate.email);
+      else amountConsents.delete(candidate.email);
+      identityKeys.set(candidate.email, identity.value);
       el('approval').checked = false;
+      el('private-approval').checked = false;
       invalidateOutput();
     };
     checkbox.addEventListener('change', change);
     input.addEventListener('input', change);
+    amountPermit.addEventListener('change', change);
+    identity.addEventListener('input', change);
     el('candidates').append(row);
   }
   el('more').hidden = shown >= result.candidates.length;
@@ -199,9 +251,11 @@ el('calculate').addEventListener('click', () => {
 });
 el('date').addEventListener('change', () => {
   el('approval').checked = false;
+  el('private-approval').checked = false;
   invalidateOutput();
 });
 el('approval').addEventListener('change', invalidateOutput);
+el('private-approval').addEventListener('change', invalidateOutput);
 el('prepare').addEventListener('click', () => {
   invalidateOutput();
   try {
@@ -245,5 +299,40 @@ el('download').addEventListener('click', () => {
   a.download = 'boosty-ranking.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+el('private-prepare').addEventListener('click', () => {
+  invalidateOutput();
+  try {
+    if (!result || !el('private-approval').checked)
+      throw Error(
+        'Подтвердите полный отчёт и согласие участников на показ сумм.',
+      );
+    const json = privateRankingSnapshot(
+      result,
+      approvals,
+      amountConsents,
+      identityKeys,
+      el('date').value,
+    );
+    el('private-json').value = JSON.stringify(json, null, 2) + '\n';
+    say(
+      'private-status',
+      'Подготовлен приватный снимок: ' +
+        json.entries.length +
+        ' согласованных записей. Не вставляйте его в публичную CMS.',
+    );
+    show('private-output');
+  } catch (e) {
+    say('private-status', e.message);
+  }
+});
+el('private-copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(el('private-json').value);
+    say('private-copy-status', 'Приватный JSON скопирован.');
+  } catch {
+    el('private-json').select();
+    say('private-copy-status', 'Выделен текст. Скопируйте его Ctrl+C.');
+  }
 });
 window.addEventListener('pagehide', () => reset());

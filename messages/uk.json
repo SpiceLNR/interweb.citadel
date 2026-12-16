@@ -145,9 +145,13 @@
   "archive_publication": "Публікація",
   "archive_person": "Людина",
   "archive_empty": "Архівних записів поки немає.",
+  "honour_reveal_rose": "Відкрити вітраж із метеликом і посиланнями",
+  "honour_reveal_rankings": "Показати рейтинги підтримки",
+  "honour_rankings": "Рейтинги підтримки",
   "honour_patrons": "Меценати",
   "honour_donors": "Донатери",
+  "honour_partial": "Неповні дані",
+  "honour_fx_date": "Перерахунок за курсом Банку Росії від",
   "honour_all_time": "За весь час",
-  "honour_empty": "Поки немає підтверджених імен",
   "honour_updated": "Оновлено"
 }

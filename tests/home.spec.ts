@@ -29,6 +29,9 @@ for (const [lang, label] of Object.entries({
     await page.goto(prefix);
     await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
     await page.evaluate(() => document.fonts.ready.then(() => true));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    if (await page.locator('.honour-reveal').isVisible())
+      await page.locator('.honour-reveal').click();
     const slogan = {
       en: 'We’re all woven into one web',
       ru: 'Мы все в одной сети',
@@ -136,8 +139,11 @@ test('seven official medallions are ordered, symmetric and clear of the rose', a
     'fill-rule',
     'evenodd',
   );
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [320, 390, 640, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
+    if (await page.locator('.honour-reveal').isVisible())
+      await page.locator('.honour-reveal').click();
     const result = await links.evaluateAll((els) => {
       const hero = document.querySelector('.hero')!.getBoundingClientRect();
       const rose = document

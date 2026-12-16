@@ -6,6 +6,7 @@ import {
   minor,
   calculate,
   publicSnapshot,
+  privateRankingSnapshot,
 } from '../static/tools/boosty-import/parser.mjs';
 import { boostyRanking } from '../src/lib/schemas/support-ranking';
 import rankFile from '../content/public/boosty-ranking.json';
@@ -148,4 +149,59 @@ describe('local Boosty CSV import', () => {
       ),
     ).toThrow();
   });
+});
+
+it('exports every amount-consented Boosty candidate privately, preserving exact integer amounts and excluding contacts', () => {
+  const rows = parseCsv(
+    [
+      header,
+      ...Array.from({ length: 7 }, (_, i) =>
+        line(
+          'qa-add',
+          'private',
+          'person' + i + '@example.invalid',
+          String(100 - i),
+        ),
+      ),
+    ].join('\n'),
+  );
+  const result = calculate(rows, 'money', new Map([['qa-add', 'add']]));
+  const approvals = new Map(
+    result.candidates.map((c, i) => [c.email, 'Alias ' + i]),
+  );
+  const consents = new Set(result.candidates.slice(0, 6).map((c) => c.email));
+  const keys = new Map([[result.candidates[0].email, 'linked-a']]);
+  const snap = privateRankingSnapshot(
+    result,
+    approvals,
+    consents,
+    keys,
+    '2026-12-14',
+  );
+  expect(snap.entries).toHaveLength(6);
+  expect(snap.entries[0]).toEqual({
+    displayName: 'Alias 0',
+    amountMinor: 10000,
+    publishAmount: true,
+    identityKey: 'linked-a',
+  });
+  expect(JSON.stringify(snap)).not.toMatch(/@example|email|private/);
+  expect(() =>
+    privateRankingSnapshot(
+      { ...result, possibleDuplicates: 1 },
+      approvals,
+      consents,
+      keys,
+      '2026-12-14',
+    ),
+  ).toThrow();
+  expect(
+    privateRankingSnapshot(
+      { ...result, unresolved: 1 },
+      approvals,
+      consents,
+      keys,
+      '2026-12-14',
+    ).coverage,
+  ).toBe('partial');
 });
