@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -20,7 +21,41 @@ async function run() {
   const approvals = approvedNames(
     process.env.DONATE_STREAM_APPROVED_NAMES ?? '',
   );
-  const browser = await chromium.launch({ headless: true });
+  const ranked = await readWidget(url);
+  if (!ranked) return;
+  console.log('Donate.Stream: visible rows parsed successfully.');
+  if (process.env.DONATE_STREAM_TOP_CONFIRMED !== 'true') {
+    console.log(
+      'Donate.Stream: verify all-time top settings before exporting; diagnostic only.',
+    );
+    return;
+  }
+  const snapshot = publicSnapshot(
+    ranked,
+    approvals,
+    new Date().toISOString().slice(0, 10),
+  );
+  if (!snapshot.entries.length) {
+    console.log('Donate.Stream: no approved names; no ranking changed.');
+    return;
+  }
+  const directory = process.env.DONATE_STREAM_OUTPUT_DIR;
+  if (!directory) throw Error('missing output directory');
+  await mkdir(directory, { recursive: true });
+  await writeFile(
+    join(directory, 'donate-stream-ranking.json'),
+    JSON.stringify(snapshot, null, 2) + '\n',
+    { flag: 'wx' },
+  );
+  console.log(
+    'Donate.Stream: approved rank-only snapshot prepared; no content files changed.',
+  );
+}
+export async function readWidget(url) {
+  const browser = await chromium.launch({
+    headless: true,
+    env: { PATH: process.env.PATH, HOME: process.env.HOME, LANG: 'C.UTF-8' },
+  });
   try {
     const context = await browser.newContext({
       acceptDownloads: false,
@@ -68,41 +103,16 @@ async function run() {
       );
       return;
     }
-    console.log('Donate.Stream: visible rows parsed successfully.');
-    if (process.env.DONATE_STREAM_TOP_CONFIRMED !== 'true') {
-      console.log(
-        'Donate.Stream: verify all-time top settings before exporting; diagnostic only.',
-      );
-      return;
-    }
-    const snapshot = publicSnapshot(
-      ranked,
-      approvals,
-      new Date().toISOString().slice(0, 10),
-    );
-    if (!snapshot.entries.length) {
-      console.log('Donate.Stream: no approved names; no ranking changed.');
-      return;
-    }
-    const directory = process.env.DONATE_STREAM_OUTPUT_DIR;
-    if (!directory) throw Error('missing output directory');
-    await mkdir(directory, { recursive: true });
-    await writeFile(
-      join(directory, 'donate-stream-ranking.json'),
-      JSON.stringify(snapshot, null, 2) + '\n',
-      { flag: 'wx' },
-    );
-    console.log(
-      'Donate.Stream: approved rank-only snapshot prepared; no content files changed.',
-    );
+    return ranked;
   } finally {
     await browser.close();
   }
 }
 // Do not print exceptions, navigation URLs, console logs or raw donor information.
-run().catch(() => {
-  console.error(
-    'Donate.Stream: check failed safely; the last approved ranking is unchanged.',
-  );
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  run().catch(() => {
+    console.error(
+      'Donate.Stream: check failed safely; the last approved ranking is unchanged.',
+    );
+    process.exitCode = 1;
+  });

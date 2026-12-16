@@ -1,7 +1,5 @@
 name: DonationAlerts ranking preview
 on:
-  push:
-    branches: [editorial]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   read-api:
-    if: vars.SUPPORT_HONOURS_SYNC_ENABLED != 'true' && github.ref == 'refs/heads/editorial' && vars.DONATIONALERTS_SYNC_ENABLED != 'false'
+    if: github.ref == 'refs/heads/editorial' && vars.DONATIONALERTS_SYNC_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
