@@ -59,6 +59,7 @@
   {
     "id": "dobryy-kotyonok",
     "slug": "dobryy-kotyonok",
+    "showPersonaOnHome": true,
     "demo": false,
     "originalLocale": "ru",
     "translations": {

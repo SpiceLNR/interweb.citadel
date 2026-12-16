@@ -583,6 +583,11 @@ content:
                     - { name: stage_artist, label: Художник }
                     - { name: stage_rigger, label: Риггер }
                     - { name: stage_writer, label: Автор лора }
+          - name: showPersonaOnHome
+            label: Показывать на главной
+            description: Только для персонажей Маскарада. Архивные персонажи и персонажи с отключённой поддержкой скрыты.
+            type: boolean
+            default: false
           - name: personaSupport
             label: Маскарад — получатель поддержки
             description: Для персонажа по умолчанию Interweb. Для владельца или исполнителя нужна одна публичная связь с адресом поддержки. Для обычного автора оставьте пустым.

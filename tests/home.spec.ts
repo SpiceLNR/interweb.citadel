@@ -4,7 +4,17 @@ import { readFileSync } from 'node:fs';
 const data = (name: string) =>
   JSON.parse(readFileSync('content/public/' + name + '.json', 'utf8'));
 const authors = data('people').filter(
-  (p: { supportUrl?: string }) => p.supportUrl,
+  (p: {
+    supportUrl?: string;
+    personaStatus?: string;
+    showPersonaOnHome?: boolean;
+    personaSupport?: string;
+  }) =>
+    p.personaStatus
+      ? p.personaStatus === 'character' &&
+        p.showPersonaOnHome &&
+        p.personaSupport !== 'off'
+      : p.supportUrl,
 );
 const projects: { slug: string; featured: boolean; created?: string }[] =
   data('projects');
@@ -33,7 +43,7 @@ for (const [lang, label] of Object.entries({
       demo ? Math.max(0, 7 - authors.length) : 0,
     );
     await expect(
-      cards.locator('a.btn[href="https://boosty.to/int3rw3b"]'),
+      cards.locator('a.btn[href="https://boosty.to/int3rw3b"]').first(),
     ).toHaveText(label);
     const layout = await page.evaluate(() => {
       const rose = document

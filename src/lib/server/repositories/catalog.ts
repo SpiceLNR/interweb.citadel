@@ -204,7 +204,18 @@ export function repositories(l: Locale) {
     return newest([...posts, ...launches]);
   }
   const EventRepository = { all: () => newest(d.events.map(evt)) };
-  const ParticipantRepository = { all: () => d.people.map(person) };
+  const ParticipantRepository = {
+    all: () => d.people.map(person),
+    homeSupport: () =>
+      d.people
+        .filter(
+          (p) =>
+            !p.personaStatus ||
+            (p.personaStatus === 'character' && p.showPersonaOnHome),
+        )
+        .map(person)
+        .filter((card) => card.studioSupport || card.supportUrl),
+  };
   const PlatformRepository = {
     all: () => d.platforms.map(platform),
     officialLinks: (): Record<string, string> =>

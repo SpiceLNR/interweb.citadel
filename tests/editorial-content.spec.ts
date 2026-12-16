@@ -34,7 +34,13 @@ for (const locale of ['en', 'ru', 'uk'] as const) {
     await expect(page.locator('.hero-type .eyebrow')).toHaveText(
       messages.studio,
     );
-    const authors = d.people.filter((p) => !p.personaStatus && p.supportUrl);
+    const authors = d.people.filter((p) =>
+      p.personaStatus
+        ? p.personaStatus === 'character' &&
+          p.showPersonaOnHome &&
+          p.personaSupport !== 'off'
+        : p.supportUrl,
+    );
     const cards = page.locator('#author-cards ul:not(.copy) .author-card');
     await expect(cards).toHaveCount(
       demo && authors.length ? Math.max(7, authors.length) : authors.length,
@@ -44,10 +50,23 @@ for (const locale of ['en', 'ru', 'uk'] as const) {
         'href',
         new RegExp('/network/people/' + author.slug + '/$'),
       );
-      await expect(cards.nth(i).locator('a.btn')).toHaveAttribute(
-        'href',
-        author.supportUrl!,
-      );
+      const button = cards.nth(i).locator('a.btn');
+      const mode = author.personaSupport;
+      if (author.personaStatus && (!mode || mode === 'studio')) {
+        await expect(button).toHaveText(messages.stage_studio);
+        await expect(button).toHaveAttribute(
+          'href',
+          new RegExp(
+            (locale === 'en' ? '' : '/' + locale) + '/treasury/#support$',
+          ),
+        );
+      } else {
+        const recipient = author.publicCredits.find((c) => c.role === mode);
+        const url =
+          author.supportUrl ??
+          d.people.find((p) => p.id === recipient?.personId)?.supportUrl;
+        await expect(button).toHaveAttribute('href', url!);
+      }
     }
     const medallions = page.locator('.arc .disc');
     const kinds = [

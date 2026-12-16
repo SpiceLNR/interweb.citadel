@@ -190,6 +190,7 @@ const person = z
         ]),
       }),
     ),
+    showPersonaOnHome: optionalField(z.boolean()),
     personaSupport: optionalField(
       z.enum(['studio', 'custom', 'off', 'stage_owner', 'stage_performer']),
     ),

@@ -3,7 +3,12 @@
   let { src, size }: { src?: string; size: number } = $props();
 </script>
 
-<span class="portrait" aria-hidden="true" style:width={size + 'px'}>
+<span
+  class="portrait"
+  class:compact={size < 40}
+  aria-hidden="true"
+  style:width={size + 'px'}
+>
   {#if src}
     <img {src} alt="" width={size} height={size} />
   {:else}
@@ -33,6 +38,10 @@
       inset 0 0 0 3px #16121d80,
       0 0 18px #8550bd33;
     margin: 4px 0.65rem 7px 4px;
+  }
+  .compact {
+    flex: none;
+    margin: 4px;
   }
   img {
     width: 100%;

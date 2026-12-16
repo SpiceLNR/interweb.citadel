@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PersonaAvatar from './PersonaAvatar.svelte';
   import { tick } from 'svelte';
   import { route } from '../i18n/paths.ts';
   import { ui } from '../i18n/ui.ts';
@@ -8,6 +9,7 @@
   let { authors, l }: { authors: Card[]; l: Locale } = $props();
   // The animation moves at a fixed number of CSS pixels per second.
   const speed = 34;
+  const hasPersonas = $derived(authors.some((author) => author.persona));
   let paused = $state(false);
   let hovered = $state(false);
   let focused = $state(false);
@@ -201,9 +203,16 @@
 
 {#snippet cards(copy: boolean)}
   {#each authors as author (author.id)}
-    <li class="author-card">
+    {@const action = ui(
+      l,
+      author.studioSupport ? 'stage_studio' : 'support_short',
+    )}
+    <li class="author-card" class:character={author.persona}>
       <div class="author-identity">
-        {#if author.avatar}<img
+        {#if author.persona}<PersonaAvatar
+            src={author.avatar}
+            size={31}
+          />{:else if author.avatar}<img
             class="avatar"
             src={author.avatar}
             width="31"
@@ -224,11 +233,13 @@
       </div>
       <a
         class="btn ghost"
-        href={author.supportUrl}
-        aria-label={ui(l, 'support_short') + ' · ' + author.title}
+        href={author.studioSupport
+          ? route(l, '/treasury/#support')
+          : author.supportUrl}
+        aria-label={action + ' · ' + (author.beneficiary ?? author.title)}
         tabindex={copy ? -1 : undefined}
       >
-        {ui(l, 'support_short')}
+        {action}
       </a>
     </li>
   {/each}
@@ -253,8 +264,10 @@
   aria-labelledby="support-heading"
 >
   <div class="support-heading">
-    <h2 id="support-heading">{ui(l, 'support_authors')}</h2>
-    <p>{ui(l, 'support_intro')}</p>
+    <h2 id="support-heading">
+      {ui(l, hasPersonas ? 'support_creativity' : 'support_authors')}
+    </h2>
+    <p>{ui(l, hasPersonas ? 'support_creativity_intro' : 'support_intro')}</p>
   </div>
   <span id="author-scroll-hint" hidden>{ui(l, 'author_scroll_hint')}</span>
   <div class="author-list">
@@ -369,6 +382,14 @@
     padding: 7px 8px;
     border: 1px solid var(--fillet);
     background: rgb(13 11 17 / 38%);
+  }
+  .author-card.character {
+    width: min(19rem, 100cqw);
+  }
+  .character .btn {
+    white-space: normal;
+    max-width: 8rem;
+    text-align: center;
   }
   .author-identity {
     display: flex;
