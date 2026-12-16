@@ -74,7 +74,7 @@
       <p>{ui(l, 'no_finance_desc')}</p>
     </div>{/if}
   {#if support.platforms.length || support.authors.length}
-    <section class="treasury-support plate-frame side-panel">
+    <section id="support" class="treasury-support plate-frame side-panel">
       <h2>{ui(l, 'treasury_direct_support')}</h2>
       <p class="support-note">{ui(l, 'treasury_direct_note')}</p>
       <div class="support-grid">

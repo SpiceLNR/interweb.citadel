@@ -12,7 +12,9 @@ export const load: PageServerLoad = ({ params }) => {
     publications: r.chronicle(true),
     events: r.EventRepository.all().slice(0, 3),
     directions: r.DirectionRepository.all(),
-    authors: r.ParticipantRepository.all().filter((p) => p.supportUrl),
+    authors: r.ParticipantRepository.all().filter(
+      (p) => !p.persona && p.supportUrl,
+    ),
     socialLinks: r.PlatformRepository.officialLinks(),
     heroAlt: r.heroAlt,
     honours: verifiedHonours,

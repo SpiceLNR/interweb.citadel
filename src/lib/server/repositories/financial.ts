@@ -92,7 +92,7 @@ export function supportOptions(l: Locale) {
         .map((p) => ({ title: label(p.name, l), url: p.url! })),
     ),
     authors: data.people
-      .filter((p) => p.supportUrl && !p.demo)
+      .filter((p) => !p.personaStatus && p.supportUrl && !p.demo)
       .map((p) => ({
         title: translated(p.translations, l, p.originalLocale).title,
         path: '/network/people/' + p.slug + '/',

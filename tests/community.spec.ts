@@ -31,13 +31,25 @@ for (const locale of ['en', 'ru', 'uk'] as const) {
     await page.goto(prefix + 'network/');
     await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
     await expect(page.locator('a.person')).toHaveCount(data.people.length);
+    await page
+      .getByRole('button', { name: messages.masquerade, exact: true })
+      .click();
+    await expect(page.locator('a.person')).toHaveCount(
+      data.people.filter((p) => p.personaStatus).length,
+    );
+    await expect(page).toHaveURL(/group=masquerade/);
+    await page.reload();
+    await expect(
+      page.locator('.community-tabs button[aria-pressed=true]'),
+    ).toHaveText(messages.masquerade);
+    await page.locator('.community-tabs button').first().click();
     if (!data.people.length) return;
     const first = data.people[0];
-    const role = memberRole(first.history);
+    const role = first.personaStatus ? 'masquerade' : memberRole(first.history);
     await page.locator('.browse-bar button').click();
     await page.locator('.filter-panel select').selectOption(role);
     const expected = data.people.filter(
-      (p) => memberRole(p.history) === role,
+      (p) => (p.personaStatus ? 'masquerade' : memberRole(p.history)) === role,
     ).length;
     await expect(page.locator('a.person')).toHaveCount(expected);
     await expect(page).toHaveURL(new RegExp('role=' + role));

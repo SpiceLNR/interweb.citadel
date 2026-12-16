@@ -166,6 +166,29 @@ const event = z
 const person = z
   .strictObject({
     ...base,
+    personaStatus: optionalField(
+      z.enum([
+        'stage_active',
+        'stage_break',
+        'stage_graduated',
+        'stage_archive',
+      ]),
+    ),
+    publicCredits: list(
+      z.strictObject({
+        personId: id,
+        role: z.enum([
+          'stage_owner',
+          'stage_performer',
+          'stage_artist',
+          'stage_rigger',
+          'stage_writer',
+        ]),
+      }),
+    ),
+    personaSupport: optionalField(
+      z.enum(['studio', 'custom', 'off', 'stage_owner', 'stage_performer']),
+    ),
     avatar: optionalField(localMediaPath),
     avatarUpload: optionalField(uploadPath),
     supportUrl: optionalField(url),

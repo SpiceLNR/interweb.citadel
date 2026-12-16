@@ -110,7 +110,15 @@ export function repositories(l: Locale) {
   const evt = (x: Catalog['events'][number]) =>
     basic(x, '/archives/events/', ui(l, 'event'));
   const person = (x: Catalog['people'][number]) => {
-    const role = memberRole(x.history);
+    const role = x.personaStatus ? 'masquerade' : memberRole(x.history);
+    const mode = x.personaSupport;
+    const recipient =
+      mode === 'stage_owner' || mode === 'stage_performer'
+        ? d.people.find(
+            (p) =>
+              p.id === x.publicCredits.find((c) => c.role === mode)?.personId,
+          )
+        : undefined;
     const card = basic(x, '/network/people/', ui(l, role));
     const directionLabels = dirs(x.directionIds).map((d) => ({
       id: d.id,
@@ -123,7 +131,15 @@ export function repositories(l: Locale) {
         : x.avatar
           ? asset(x.avatar)
           : undefined,
-      supportUrl: x.supportUrl,
+      persona: Boolean(x.personaStatus),
+      badge: x.personaStatus
+        ? ui(l, role) + ' · ' + ui(l, x.personaStatus)
+        : card.badge,
+      studioSupport: Boolean(x.personaStatus && (!mode || mode === 'studio')),
+      beneficiary:
+        recipient &&
+        translated(recipient.translations, l, recipient.originalLocale).title,
+      supportUrl: recipient?.supportUrl ?? x.supportUrl,
       directionLabels,
       projectTitles: d.projects
         .filter((p) => projectRoles(p, x.id).length)
@@ -533,6 +549,20 @@ export function repositories(l: Locale) {
             ...dirs(h.directionIds).map((x) => x.title),
           ].join(' · '),
         }));
+      const credits = d.people.flatMap((other) => {
+        const character = p.personaStatus ? p : other;
+        const author = p.personaStatus ? other : p;
+        const roles = character.publicCredits.filter(
+          (c) => c.personId === author.id,
+        );
+        return roles.length
+          ? [{ ...person(other), relation: roles.map((c) => ui(l, c.role)) }]
+          : [];
+      });
+      v.groups.unshift({
+        title: p.personaStatus ? 'stage_team' : 'masquerade',
+        items: credits,
+      });
       v.links = p.links.map((a) => ({ url: a.url, label: label(a.label, l) }));
       v.platforms = d.platforms
         .filter((x) => x.owner.type === 'person' && x.owner.id === p.id)

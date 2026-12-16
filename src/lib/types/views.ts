@@ -31,6 +31,9 @@ export type Card = {
   date?: string;
   image?: { src: string; alt: string };
   avatar?: string;
+  persona?: boolean;
+  studioSupport?: boolean;
+  beneficiary?: string;
   supportUrl?: string;
   funding?: Funding;
   searchText?: string;

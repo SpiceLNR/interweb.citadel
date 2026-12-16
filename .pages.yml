@@ -489,7 +489,7 @@ content:
     type: group
     items:
       - name: people
-        label: Авторы и участники
+        label: Авторы и Маскарад
         type: file
         path: content/public/people.json
         format: json
@@ -554,8 +554,50 @@ content:
             type: image
             options:
               media: covers
+          - name: personaStatus
+            label: Маскарад — статус персонажа
+            description: Для обычного автора оставьте пустым. У персонажа свой независимый ID.
+            type: select
+            options:
+              values:
+                - { name: stage_active, label: На сцене }
+                - { name: stage_break, label: На перерыве }
+                - { name: stage_graduated, label: Выпускник }
+                - { name: stage_archive, label: В архиве }
+          - name: publicCredits
+            label: Маскарад — публичные участники
+            description: Только с согласия на раскрытие. Скрытые роли сюда не вносите.
+            type: object
+            list: true
+            fields:
+              - name: personId
+                label: Публичный ID автора
+                type: string
+                required: true
+              - name: role
+                label: Роль
+                type: select
+                required: true
+                options:
+                  values:
+                    - { name: stage_owner, label: Владелец }
+                    - { name: stage_performer, label: Исполнитель }
+                    - { name: stage_artist, label: Художник }
+                    - { name: stage_rigger, label: Риггер }
+                    - { name: stage_writer, label: Автор лора }
+          - name: personaSupport
+            label: Маскарад — получатель поддержки
+            description: Для персонажа по умолчанию Interweb. Для владельца или исполнителя нужна одна публичная связь с адресом поддержки. Для обычного автора оставьте пустым.
+            type: select
+            options:
+              values:
+                - { name: studio, label: Interweb }
+                - { name: custom, label: Собственная ссылка ниже }
+                - { name: stage_owner, label: Публичный владелец }
+                - { name: stage_performer, label: Публичный исполнитель }
+                - { name: 'off', label: Отключено }
           - name: supportUrl
-            label: Постоянная ссылка поддержки автора
+            label: Постоянная ссылка поддержки автора или собственная ссылка персонажа
             type: string
             pattern:
               regex: ^https://[^\s]+$

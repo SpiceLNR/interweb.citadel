@@ -2,6 +2,32 @@ import type { Catalog, Translations } from '../../schemas/content.ts';
 import type { Locale } from '../../types/locale.ts';
 import type { Finance } from '../../schemas/finance.ts';
 export function validate(d: Catalog, f: Finance) {
+  for (const person of d.people) {
+    const mode = person.personaSupport;
+    if (!person.personaStatus) {
+      if (mode || person.publicCredits.length)
+        throw Error('Missing character status: ' + person.id);
+      continue;
+    }
+    if (Boolean(person.supportUrl) !== (mode === 'custom'))
+      throw Error('Check character support URL: ' + person.id);
+    const seen = new Set<string>();
+    for (const credit of person.publicCredits) {
+      const author = d.people.find((p) => p.id === credit.personId);
+      const key = credit.personId + '/' + credit.role;
+      if (!author || author.personaStatus || seen.has(key))
+        throw Error('Invalid public credit: ' + person.id);
+      seen.add(key);
+    }
+    if (mode === 'stage_owner' || mode === 'stage_performer') {
+      const recipients = person.publicCredits.filter((c) => c.role === mode);
+      if (
+        recipients.length !== 1 ||
+        !d.people.find((p) => p.id === recipients[0].personId)?.supportUrl
+      )
+        throw Error('Select one public support recipient: ' + person.id);
+    }
+  }
   const refs: Record<string, readonly { id: string }[]> = {
     authorIds: d.people,
     memberIds: d.people,

@@ -34,7 +34,7 @@ for (const locale of ['en', 'ru', 'uk'] as const) {
     await expect(page.locator('.hero-type .eyebrow')).toHaveText(
       messages.studio,
     );
-    const authors = d.people.filter((p) => p.supportUrl);
+    const authors = d.people.filter((p) => !p.personaStatus && p.supportUrl);
     const cards = page.locator('#author-cards ul:not(.copy) .author-card');
     await expect(cards).toHaveCount(
       demo && authors.length ? Math.max(7, authors.length) : authors.length,

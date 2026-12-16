@@ -9,6 +9,7 @@
     SlidersHorizontal,
     ChevronDown,
     Users,
+    Drama,
     Info,
     Archive,
   } from '@lucide/svelte';
@@ -31,7 +32,16 @@
   let params = $derived(
     new URLSearchParams(ready ? (page.shallow?.url ?? page.url).search : ''),
   );
-  let items = $derived(filtered(model.items, params));
+  const group = $derived(
+    model.section === 'network' ? params.get('group') : null,
+  );
+  let items = $derived(
+    filtered(model.items, params).filter((item) => {
+      if (group === 'masquerade') return item.persona;
+      if (group === 'authors') return !item.persona;
+      return true;
+    }),
+  );
   let fields = $derived(
     Object.keys(model.options).filter((k) =>
       model.section === 'archives'
@@ -61,6 +71,8 @@
   );
   function change(k: string, v: string) {
     const url = new SvelteURL(location.href);
+    if (k === 'group') url.searchParams.delete('role');
+    if (k === 'role' && v) url.searchParams.delete('group');
     if (v) url.searchParams.set(k, v);
     else url.searchParams.delete(k);
     void goto(url, { shallow: true, replace: k === 'q' });
@@ -89,6 +101,25 @@
     <h1>{ui(l, model.section)}</h1>
     <p>{ui(l, intros[model.section]!)}</p>
   </div>
+  {#if model.section === 'network'}
+    <div class="tabs community-tabs" role="group" aria-label={ui(l, 'network')}>
+      <button aria-pressed={!group} onclick={() => change('group', '')}>
+        {ui(l, 'all')}
+      </button>
+      <button
+        aria-pressed={group === 'authors'}
+        onclick={() => change('group', 'authors')}
+      >
+        {ui(l, 'authors')}
+      </button>
+      <button
+        aria-pressed={group === 'masquerade'}
+        onclick={() => change('group', 'masquerade')}
+      >
+        <Drama size={18} />{ui(l, 'masquerade')}
+      </button>
+    </div>
+  {/if}
   <div class="browse-bar">
     <label class="searchbox" id="search">
       <Search size={17} /><input
@@ -202,6 +233,11 @@
       <Archive size={22} />
       <h2>{ui(l, 'archive_empty')}</h2>
     </div>
+  {:else if group === 'masquerade' && !items.length && !current.length}
+    <div class="empty plate-frame stage-empty">
+      <Drama size={38} />
+      <h2>{ui(l, 'stage_empty')}</h2>
+    </div>
   {:else if !items.length}<div class="empty">
       <Search />
       <h2>{ui(l, 'no_match')}</h2>
@@ -211,14 +247,20 @@
       {l}
       {items}
     />{:else if model.section === 'network'}<div class="card-grid">
-      {#each items as p}<a class="person plate-frame" href={route(l, p.path)}>
+      {#each items as p}<a
+          class="person plate-frame"
+          class:virtual={p.persona}
+          href={route(l, p.path)}
+        >
           {#if p.avatar}<img
               class="avatar"
               src={p.avatar}
               width="64"
               height="64"
               alt=""
-            />{:else}<Users size={25} />{/if}<small>
+            />{:else if p.persona}<Drama size={32} />{:else}<Users
+              size={25}
+            />{/if}<small>
             {p.badge}
             {#if p.demo}<span class="demo">{ui(l, 'demo')}</span>{/if}
           </small>
@@ -242,6 +284,29 @@
 </div>
 
 <style>
+  .community-tabs {
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .community-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .stage-empty,
+  .virtual {
+    background:
+      radial-gradient(ellipse at 50% 0%, #43295766, transparent 78%), #15131c;
+    color: #d7c3ec;
+  }
+  .virtual .avatar {
+    outline: 1px solid #a684cc;
+    outline-offset: 3px;
+  }
+  .stage-empty h2 {
+    margin: 0.65rem 0 0;
+  }
+
   .person-directions {
     display: flex;
     flex-wrap: wrap;

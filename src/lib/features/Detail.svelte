@@ -33,8 +33,15 @@
     <a href={route(l)}>{ui(l, 'citadel')}</a> / {#if model.section === 'directions'}{ui(
         l,
         'directions',
-      )}{:else}<a href={route(l, '/' + model.section + '/')}>
-        {ui(l, model.section)}
+      )}{:else}<a
+        href={route(
+          l,
+          item.persona
+            ? '/network/?group=masquerade'
+            : '/' + model.section + '/',
+        )}
+      >
+        {ui(l, item.persona ? 'masquerade' : model.section)}
       </a>{/if} / {item.title}
   </div>
   <header
@@ -67,9 +74,18 @@
         {/each}
       </nav>
     {/if}
-    {#if item.supportUrl}<div class="actions">
+    {#if item.studioSupport}
+      <div class="actions">
+        <a class="btn primary" href={route(l, '/treasury/#support')}>
+          {ui(l, 'stage_studio')}
+        </a>
+      </div>
+    {:else if item.supportUrl}<div class="actions">
         <a class="btn primary" href={item.supportUrl}>
-          {ui(l, 'direct_support')}
+          {item.persona
+            ? ui(l, 'stage_support')
+            : ui(l, 'direct_support')}{#if item.beneficiary}
+            · {item.beneficiary}{/if}
         </a>
       </div>{/if}
     {#if projectGoals.length}
@@ -98,7 +114,7 @@
       class:publication-body={isPublication}
     >
       {#if model.section === 'network' && model.body.length}<h2>
-          {ui(l, 'biography')}
+          {ui(l, item.persona ? 'stage_story' : 'biography')}
         </h2>{/if}
       {#each model.body as p}<p class="bodycopy" lang={item.lang}>
           {p}

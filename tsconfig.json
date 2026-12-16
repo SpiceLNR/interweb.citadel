@@ -3,6 +3,7 @@
   "include": ["src", "tests", "*.ts"],
   "compilerOptions": {
     "strict": true,
+    "rootDirs": [".", ".svelte-kit/types"],
     "skipLibCheck": true,
     "types": ["$app/types", "node", "vite/client"]
   }
