@@ -208,16 +208,9 @@
     )}
     <li class="author-card">
       <div class="author-identity">
-        {#if author.persona}<PersonaAvatar
-            src={author.avatar}
-            size={31}
-          />{:else if author.avatar}<img
-            class="avatar"
-            src={author.avatar}
-            width="31"
-            height="31"
-            alt=""
-          />{/if}
+        {#if author.persona || author.avatar}
+          <PersonaAvatar src={author.avatar} size={31} />
+        {/if}
         <div>
           <a
             class="author-name"
@@ -409,11 +402,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .author-identity img {
-    flex: none;
-    object-fit: cover;
-    margin: 0;
   }
   .author-name {
     font: 1rem var(--serif);
