@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PersonaAvatar from '../components/PersonaAvatar.svelte';
   import type { Detail } from '../types/views.ts';
   import type { Locale } from '../types/locale.ts';
   import Rows from '../components/Rows.svelte';
@@ -53,7 +54,10 @@
           {ui(l, 'demo')}
         </span>{/if}
     </div>
-    {#if item.avatar}<img
+    {#if item.persona}<PersonaAvatar
+        src={item.avatar}
+        size={104}
+      />{:else if item.avatar}<img
         class="avatar"
         src={item.avatar}
         width="104"

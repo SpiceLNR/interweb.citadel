@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PersonaAvatar from '../components/PersonaAvatar.svelte';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
@@ -252,13 +253,16 @@
           class:virtual={p.persona}
           href={route(l, p.path)}
         >
-          {#if p.avatar}<img
+          {#if p.persona}<PersonaAvatar
+              src={p.avatar}
+              size={64}
+            />{:else if p.avatar}<img
               class="avatar"
               src={p.avatar}
               width="64"
               height="64"
               alt=""
-            />{:else if p.persona}<Drama size={32} />{:else}<Users
+            />{:else}<Users
               size={25}
             />{/if}{#if !p.persona || p.archived || p.demo}<small>
               {p.badge}
@@ -298,10 +302,6 @@
     background:
       radial-gradient(ellipse at 50% 0%, #43295766, transparent 78%), #15131c;
     color: #d7c3ec;
-  }
-  .virtual .avatar {
-    outline: 1px solid #a684cc;
-    outline-offset: 3px;
   }
   .stage-empty h2 {
     margin: 0.65rem 0 0;
