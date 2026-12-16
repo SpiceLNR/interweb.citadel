@@ -239,7 +239,7 @@
         aria-label={action + ' · ' + (author.beneficiary ?? author.title)}
         tabindex={copy ? -1 : undefined}
       >
-        {action}
+        {ui(l, 'support_short')}
       </a>
     </li>
   {/each}

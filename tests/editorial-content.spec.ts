@@ -53,7 +53,7 @@ for (const locale of ['en', 'ru', 'uk'] as const) {
       const button = cards.nth(i).locator('a.btn');
       const mode = author.personaSupport;
       if (author.personaStatus && (!mode || mode === 'studio')) {
-        await expect(button).toHaveText(messages.stage_studio);
+        await expect(button).toHaveText(messages.support_short);
         await expect(button).toHaveAttribute(
           'href',
           new RegExp(
