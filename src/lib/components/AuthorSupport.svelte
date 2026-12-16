@@ -14,7 +14,7 @@
   let focused = $state(false);
   let touchMode = $state(false);
   let locked = $state(false);
-  let pointerHeld = false;
+  let heldPointer: number | undefined;
   let idleTimer: ReturnType<typeof setTimeout> | undefined;
   let track = $state<HTMLDivElement>();
   let animation: Animation | undefined;
@@ -92,7 +92,10 @@
       animation.cancel();
       animation = undefined;
     }
-    viewport.scrollLeft = phase;
+    // At the loop seam, use the closer end of the single scrollable list.
+    const end = Math.max(0, groupWidth - viewport.clientWidth);
+    viewport.scrollLeft =
+      phase - end > groupWidth - phase ? 0 : Math.min(phase, end);
     paused = true;
   }
 
@@ -110,7 +113,7 @@
       focused ||
       touchMode ||
       locked ||
-      pointerHeld
+      heldPointer !== undefined
     )
       return;
     phase = wrap(viewport.scrollLeft, groupWidth);
@@ -132,23 +135,40 @@
 
   function pointerDown(event: PointerEvent) {
     if (!overflow) return;
-    pointerHeld = true;
+    heldPointer = event.pointerId;
     if (event.pointerType === 'touch' || event.pointerType === 'pen') {
       clearTimeout(idleTimer);
+      // Keep the tapped link mounted until the browser distinguishes a tap from a swipe.
+      if (
+        animation &&
+        event.target instanceof Element &&
+        event.target.closest('a')
+      ) {
+        animation.pause();
+        return;
+      }
       touchMode = true;
       enterManual();
     }
   }
 
-  function releasePointer() {
-    if (!pointerHeld) return;
-    pointerHeld = false;
+  function releasePointer(event: PointerEvent) {
+    if (heldPointer !== event.pointerId) return;
+    heldPointer = undefined;
+    if (animation && animation.playState === 'paused') {
+      if (event.type === 'pointerup') {
+        animation.play();
+        return;
+      }
+      touchMode = true;
+      enterManual();
+    }
     if (touchMode) scheduleResume();
     else resumeIfIdle();
   }
 
   function scheduleResume() {
-    if (!touchMode || pointerHeld) return;
+    if (!touchMode || heldPointer !== undefined) return;
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => {
       touchMode = false;
@@ -287,7 +307,7 @@
     >
       <div class="author-track" bind:this={track}>
         <ul bind:this={group}>{@render cards(false)}</ul>
-        {#if overflow}<ul class="copy" aria-hidden="true">
+        {#if overflow && !paused}<ul class="copy" aria-hidden="true">
             {@render cards(true)}
           </ul>{/if}
       </div>

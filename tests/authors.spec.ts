@@ -80,30 +80,26 @@ test('author strip shows the scrollbar on interaction and resumes from the same 
   await expect
     .poll(() => track.evaluate((el) => el.getAnimations().length))
     .toBe(1);
-  const before = await track.evaluate(async (el) => {
+  await track.evaluate(async (el) => {
     const animation = el.getAnimations()[0];
     animation.pause();
     await animation.ready;
     animation.currentTime =
       Number(animation.effect!.getTiming().duration) - 1000;
-    return (
-      el.querySelector('ul.copy li')!.getBoundingClientRect().left -
-      el.parentElement!.getBoundingClientRect().left
-    );
   });
+  const expectSingleList = async () => {
+    await expect(rail.locator('ul.copy')).toHaveCount(0);
+    const extra = await rail.evaluate(
+      (el) => el.scrollWidth - el.querySelector('ul')!.offsetWidth,
+    );
+    expect(Math.abs(extra)).toBeLessThanOrEqual(1);
+  };
   if (!isMobile) {
     await rail.hover();
     await expect(rail).not.toHaveClass(/moving/);
     await expect(rail).toHaveClass(/show-scrollbar/);
-    const after = await rail
-      .locator('ul.copy li')
-      .first()
-      .evaluate(
-        (el) =>
-          el.getBoundingClientRect().left -
-          el.closest('#author-cards')!.getBoundingClientRect().left,
-      );
-    expect(Math.abs(before - after)).toBeLessThan(2);
+    await expectSingleList();
+    expect(await rail.evaluate((el) => el.scrollLeft)).toBe(0);
     const scroll = await rail.evaluate((el) => {
       el.scrollLeft += 80;
       return {
@@ -125,11 +121,6 @@ test('author strip shows the scrollbar on interaction and resumes from the same 
     const box = (await rail.boundingBox())!;
     const x = box.x + box.width * 0.8;
     const y = box.y + 5;
-    const initial = await track.evaluate(
-      (el) =>
-        ((Number(el.getAnimations()[0].currentTime) * 34) / 1000) %
-        el.querySelector('ul')!.getBoundingClientRect().width,
-    );
     if (browserName === 'chromium') {
       const session = await page.context().newCDPSession(page);
       await session.send('Input.dispatchTouchEvent', {
@@ -149,14 +140,16 @@ test('author strip shows the scrollbar on interaction and resumes from the same 
       });
       await expect
         .poll(() => rail.evaluate((el) => el.scrollLeft))
-        .toBeGreaterThan(initial + 20);
+        .toBeGreaterThan(20);
       await session.detach();
     } else {
       await page.touchscreen.tap(x, y);
     }
     await expect(rail).not.toHaveClass(/moving/);
     await expect(rail).toHaveClass(/show-scrollbar/);
+    await expectSingleList();
     await expect(rail).toHaveClass(/moving/, { timeout: 12000 });
+    await expect(rail.locator('ul.copy')).toHaveCount(1);
     await expect(rail).not.toHaveClass(/show-scrollbar/);
   }
 });
@@ -199,6 +192,7 @@ test('author strip autoplays with reduced motion and can be stopped by keyboard'
     await rail.focus();
     await expect(rail).toBeFocused();
     await expect(rail).not.toHaveClass(/moving/);
+    await expect(rail.locator('ul.copy')).toHaveCount(0);
     await page.keyboard.press('Space');
     await page.locator('.brand').first().focus();
     await expect(rail).not.toHaveClass(/moving/);
