@@ -9,7 +9,6 @@
   let { authors, l }: { authors: Card[]; l: Locale } = $props();
   // The animation moves at a fixed number of CSS pixels per second.
   const speed = 34;
-  const hasPersonas = $derived(authors.some((author) => author.persona));
   let paused = $state(false);
   let hovered = $state(false);
   let focused = $state(false);
@@ -265,9 +264,9 @@
 >
   <div class="support-heading">
     <h2 id="support-heading">
-      {ui(l, hasPersonas ? 'support_creativity' : 'support_authors')}
+      <a href={route(l, '/network/')}>{ui(l, 'network')}</a>
     </h2>
-    <p>{ui(l, hasPersonas ? 'support_creativity_intro' : 'support_intro')}</p>
+    <p>{ui(l, 'community_intro')}</p>
   </div>
   <span id="author-scroll-hint" hidden>{ui(l, 'author_scroll_hint')}</span>
   <div class="author-list">
@@ -309,6 +308,17 @@
     align-items: center;
     gap: 12px 18px;
     min-width: 0;
+  }
+  .support-heading a {
+    text-decoration: underline;
+    text-decoration-color: var(--fillet);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+  .support-heading a:hover,
+  .support-heading a:focus-visible {
+    color: var(--lav);
+    text-decoration-color: currentColor;
   }
   .support-heading p,
   .author-identity p {
