@@ -15,9 +15,11 @@
   let {
     l,
     records,
+    hasThanks,
     support,
   }: {
     l: Locale;
+    hasThanks: boolean;
     records: ReturnType<typeof goals>;
     support: ReturnType<typeof supportOptions>;
   } = $props();
@@ -107,6 +109,11 @@
         {/if}
       </div>
     </section>
+  {/if}
+  {#if hasThanks}
+    <a class="btn ghost" style="margin-top:1.5rem" href={route(l, '/thanks/')}>
+      {ui(l, 'thanks')} →
+    </a>
   {/if}
 </div>
 

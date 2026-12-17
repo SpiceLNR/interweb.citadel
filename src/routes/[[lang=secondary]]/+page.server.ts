@@ -1,3 +1,4 @@
+import { supporters } from '#lib/server/repositories/supporters.ts';
 import type { PageServerLoad } from './$types';
 import { language, locales } from '#lib/types/locale.ts';
 import { verifiedHonours } from '#lib/server/repositories/data.ts';
@@ -15,6 +16,7 @@ export const load: PageServerLoad = ({ params }) => {
     authors: r.ParticipantRepository.homeSupport(),
     socialLinks: r.PlatformRepository.officialLinks(),
     heroAlt: r.heroAlt,
+    supporters,
     honours: verifiedHonours,
   };
 };

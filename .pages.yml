@@ -768,6 +768,18 @@ content:
     label: Казна
     type: group
     items:
+      - name: supporters
+        label: Благодарности
+        type: file
+        path: content/public/supporters.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: names
+            label: Никнеймы через запятую
+            type: text
+            description: Только согласованные публичные ники. Можно вводить с новой строки. Без сумм, адресов и реквизитов. Список виден в открытом репозитории.
       - name: treasury
         label: Сборы и операции
         type: file

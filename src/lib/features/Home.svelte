@@ -8,12 +8,14 @@
   import type { SupportHonours } from '../schemas/support-ranking.ts';
   import HonourWindow from '../components/HonourWindow.svelte';
   import SocialArc from '../components/SocialArc.svelte';
+  import ThanksStrip from '../components/ThanksStrip.svelte';
   import AuthorSupport from '../components/AuthorSupport.svelte';
   import DirectionWindows from '../components/DirectionWindows.svelte';
   import Story from '../components/Story.svelte';
   import Rows from '../components/Rows.svelte';
   let {
     l,
+    supporters,
     authors,
     publications,
     directions,
@@ -23,6 +25,7 @@
     honours,
   }: {
     l: Locale;
+    supporters: string[];
     authors: Card[];
     publications: Card[];
     directions: Card[];
@@ -80,7 +83,8 @@
     content={ui(l, 'intro')}
   />
 </svelte:head>
-<div class="wrap folio">
+{#if supporters.length}<ThanksStrip {l} names={supporters} />{/if}
+<div class="wrap folio" class:withThanks={supporters.length > 0}>
   <div class="folio-lead">
     <section class="hero plate-frame">
       <div class="tracery" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -168,6 +172,9 @@
 </div>
 
 <style>
+  .folio.withThanks {
+    padding-top: 0;
+  }
   .hero-gallery {
     width: 100%;
     display: grid;
