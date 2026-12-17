@@ -5,6 +5,7 @@ import { validate } from '../src/lib/server/repositories/validate.ts';
 import { repositories } from '../src/lib/server/repositories/catalog.ts';
 import { translated } from '../src/lib/i18n/content.ts';
 import { filtered } from '../src/lib/features/filter.ts';
+import type { Card } from '../src/lib/types/views.ts';
 import { finance, ledger } from '../src/lib/schemas/finance.ts';
 describe('public records', () => {
   it('has all interface messages and media', () => {
@@ -51,9 +52,19 @@ describe('public records', () => {
     }
   });
   it('searches full text and combines filters', () => {
-    const a = repositories('en').list('archives');
-    const x = a.items.find((x) => x.id === 'signal-atlas-notes' && x.demo);
-    if (!x) return;
+    const x: Card = {
+      id: 'qa-project',
+      path: '/projects/qa-project/',
+      title: 'Example',
+      summary: 'A fixture',
+      badge: 'Project',
+      lang: 'en',
+      demo: false,
+      direction: 'development',
+      facets: { direction: ['development'] },
+      searchText: 'ellipse',
+    };
+    const a = { items: [x] };
     expect(
       filtered(
         a.items,

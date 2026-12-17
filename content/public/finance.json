@@ -1,4 +1,67 @@
 {
-  "goals": [],
+  "goals": [
+    {
+      "id": "boosty-841972",
+      "slug": "boosty-841972",
+      "owner": {
+        "type": "person",
+        "id": "spicelnr"
+      },
+      "title": {
+        "ru": "Переезд Спайси",
+        "en": "Spicy’s relocation",
+        "uk": "Переїзд Спайсі"
+      },
+      "purpose": {
+        "ru": "Спайси хочет уехать подальше из Донбасса и никогда туда не возвращаться.",
+        "en": "Spicy wants to move far away from Donbas and never return.",
+        "uk": "Спайсі хоче виїхати подалі з Донбасу й ніколи туди не повертатися."
+      },
+      "currency": "RUB",
+      "targetMinor": 10000000,
+      "created": "2026-11-13",
+      "reported": "2026-12-16",
+      "links": [
+        {
+          "url": "https://boosty.to/int3rw3b/single-payment/donation/841972/target?share=target_link",
+          "label": {
+            "en": "Boosty"
+          }
+        }
+      ],
+      "boostyReceivedMinor": 0
+    },
+    {
+      "id": "boosty-849461",
+      "slug": "boosty-849461",
+      "owner": {
+        "type": "person",
+        "id": "dobryy-kotyonok"
+      },
+      "title": {
+        "ru": "Котёнку на нейронку",
+        "en": "AI for Kitten",
+        "uk": "Кошеняті на нейромережу"
+      },
+      "purpose": {
+        "ru": "Сбор на нейросеть для Доброго Котёнка.",
+        "en": "Help fund an AI service for the character “Добрый Котёнок”.",
+        "uk": "Збір коштів на нейромережу для персонажа «Добрый Котёнок»."
+      },
+      "currency": "RUB",
+      "targetMinor": 1000000,
+      "created": "2026-12-16",
+      "reported": "2026-12-16",
+      "links": [
+        {
+          "url": "https://boosty.to/int3rw3b/single-payment/donation/849461/target?share=target_link",
+          "label": {
+            "en": "Boosty"
+          }
+        }
+      ],
+      "boostyReceivedMinor": 0
+    }
+  ],
   "operations": []
 }

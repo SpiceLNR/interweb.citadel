@@ -7,6 +7,8 @@ const facets: Facet[] = [
   'kind',
   'tag',
   'year',
+  'role',
+  'archive_type',
 ];
 export function filtered(items: Card[], p: URLSearchParams) {
   const q = p.get('q')?.trim().toLocaleLowerCase() || '';
@@ -15,7 +17,7 @@ export function filtered(items: Card[], p: URLSearchParams) {
   return items.filter(
     (x) =>
       (!q ||
-        [x.title, x.summary, x.badge, x.searchText]
+        [x.title, x.summary, x.badge, x.searchText, ...(x.projectTitles ?? [])]
           .join(' ')
           .toLocaleLowerCase()
           .includes(q)) &&

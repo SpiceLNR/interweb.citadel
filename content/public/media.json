@@ -34,9 +34,29 @@
     "kind": "local",
     "src": "media/citadel.webp",
     "alt": {
-      "en": "Violet butterfly and skull roundel in Gothic stone arches",
+      "en": "Violet stained-glass roundel with a butterfly and skull",
       "ru": "Готический витраж с фиолетовой бабочкой и черепом",
       "uk": "Готичний вітраж із фіолетовим метеликом і черепом"
+    }
+  },
+  {
+    "id": "soundbimba",
+    "kind": "local",
+    "src": "media/soundbimba.webp",
+    "alt": {
+      "en": "SoundBimba audio routing interface in the Bimba theme",
+      "ru": "Схема звука SoundBimba в теме «Бимба»",
+      "uk": "Схема звуку SoundBimba в темі «Бімба»"
+    }
+  },
+  {
+    "id": "hydra-music",
+    "kind": "local",
+    "src": "media/hydra.webp",
+    "alt": {
+      "ru": "Hydra Music — плейлисты и плеер на Android",
+      "en": "Hydra Music playlists and player on Android",
+      "uk": "Hydra Music — плейлисти та програвач на Android"
     }
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "patrons": {
+    "source": "patrons",
+    "period": "all-time",
+    "asOf": null,
+    "entries": [],
+    "coverage": "unavailable",
+    "rateDate": null
+  },
+  "donors": {
+    "source": "donors",
+    "period": "all-time",
+    "asOf": null,
+    "entries": [],
+    "coverage": "unavailable",
+    "rateDate": null
+  }
+}

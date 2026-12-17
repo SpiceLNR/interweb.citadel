@@ -1,80 +1,148 @@
 [
   {
-    "id": "mira",
-    "slug": "mira",
-    "demo": true,
-    "originalLocale": "en",
+    "id": "spicelnr",
+    "slug": "spicelnr",
+    "demo": false,
+    "originalLocale": "ru",
     "translations": {
-      "en": {
-        "title": "Mira Vale",
-        "summary": "Editor and developer"
-      },
       "ru": {
-        "title": "Mira Vale",
-        "summary": "Редактор и разработчик"
+        "title": "Spice",
+        "summary": "Основатель Interweb"
+      },
+      "en": {
+        "title": "Spice",
+        "summary": "Founder of Interweb"
       },
       "uk": {
-        "title": "Mira Vale",
-        "summary": "Редакторка й розробниця"
+        "title": "Spice",
+        "summary": "Засновник Interweb"
       }
     },
-    "directionIds": ["development", "media"],
+    "directionIds": [],
     "history": [
       {
-        "date": "2026-02-01",
-        "type": "joined",
-        "directionIds": ["development", "media"]
+        "type": "founded",
+        "date": "2025-12-06",
+        "directionIds": []
       }
-    ]
+    ],
+    "links": [],
+    "avatar": "media/spicelnr.webp",
+    "supportUrl": "https://boosty.to/int3rw3b"
   },
   {
-    "id": "orin",
-    "slug": "orin",
-    "demo": true,
-    "originalLocale": "en",
+    "id": "8utterfl7",
+    "slug": "8utterfl7",
+    "demo": false,
+    "originalLocale": "ru",
     "translations": {
-      "en": {
-        "title": "Orin Reed",
-        "summary": "Environment artist"
-      },
       "ru": {
-        "title": "Orin Reed",
-        "summary": "Художник окружения"
+        "title": "8utterfl7",
+        "summary": "Музыка и творчество",
+        "body": [
+          "У каждой жизни есть своё звучание. Как много музыки умирает, так и не прозвучав."
+        ]
+      },
+      "en": {
+        "title": "8utterfl7",
+        "summary": "Music and art",
+        "body": [
+          "Every life has a sound of its own. So much music dies without ever making a sound."
+        ]
       },
       "uk": {
-        "title": "Orin Reed",
-        "summary": "Художник оточення"
+        "title": "8utterfl7",
+        "summary": "Музика й творчість",
+        "body": [
+          "Кожне життя має своє звучання. Як багато музики помирає, так і не прозвучавши."
+        ]
       }
     },
-    "directionIds": ["workshop", "creative"],
-    "history": []
+    "personaStatus": "character",
+    "publicCredits": [],
+    "personaSupport": "studio",
+    "directionIds": [],
+    "history": [],
+    "links": [],
+    "avatar": "media/8utterfl7-silhouette.webp"
   },
   {
-    "id": "nell",
-    "slug": "nell",
-    "demo": true,
-    "originalLocale": "en",
+    "id": "dobryy-kotyonok",
+    "slug": "dobryy-kotyonok",
+    "showPersonaOnHome": true,
+    "demo": false,
+    "originalLocale": "ru",
     "translations": {
-      "en": {
-        "title": "Nell Grey",
-        "summary": "Sound designer"
-      },
       "ru": {
-        "title": "Nell Grey",
-        "summary": "Звукорежиссёр"
+        "title": "Добрый Котёнок",
+        "summary": "Стримы и общение",
+        "body": [
+          "Я обычно ещё минут сорок стримлю после того, как со всеми попрощался. Кто-нибудь в чате напишет «а у меня сегодня такое было», и всё. Как я теперь уйду, пока не узнаю, что там было?",
+          "А голос у меня всегда такой. Я не злюсь."
+        ]
+      },
+      "en": {
+        "title": "Добрый Котёнок",
+        "summary": "Live streams and chat",
+        "body": [
+          "I usually keep streaming for another forty minutes after I’ve said goodnight. Someone in chat goes “you’ll never guess what happened to me today” and that’s it. How am I supposed to leave before I hear the story?",
+          "Oh, and I always sound like this. I’m not mad."
+        ]
       },
       "uk": {
-        "title": "Nell Grey",
-        "summary": "Звукорежисерка"
+        "title": "Добрый Котёнок",
+        "summary": "Стріми та спілкування",
+        "body": [
+          "Я зазвичай ще хвилин сорок стрімлю після того, як з усіма попрощався. Хтось у чаті напише «а в мене сьогодні таке було», і все. Як я тепер піду, поки не дізнаюся, що там було?",
+          "А голос у мене завжди такий. Я не серджуся."
+        ]
       }
     },
-    "directionIds": ["media"],
-    "history": [
-      {
-        "date": "2026-02-01",
-        "type": "joined",
-        "directionIds": ["media"]
+    "personaStatus": "character",
+    "publicCredits": [],
+    "personaSupport": "studio",
+    "directionIds": [],
+    "history": [],
+    "links": [],
+    "avatar": "media/dobryy-kotyonok.webp"
+  },
+  {
+    "id": "vp-murmytka",
+    "slug": "vp-murmytka",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "В.П. Мурмытка",
+        "summary": "Нейромузыка и мемы",
+        "body": [
+          "Вскоре после прибытия на Землю В.П. Мурмытка открыл небольшой офис. Оттуда он рассылает мемы и публикует музыку, которую сочиняет с помощью нейросетей.",
+          "Чем изначально должен был заниматься офис, установить пока не удалось. Документы где-то на столе."
+        ]
+      },
+      "en": {
+        "title": "В.П. Мурмытка",
+        "summary": "AI music and memes",
+        "body": [
+          "Shortly after arriving on Earth, В.П. Мурмытка opened a small office. From there he circulates memes and releases music he composes with the help of AI.",
+          "The original purpose of the office remains unclear. The paperwork is somewhere on his desk."
+        ]
+      },
+      "uk": {
+        "title": "В.П. Мурмытка",
+        "summary": "Нейромузика й меми",
+        "body": [
+          "Невдовзі після прибуття на Землю В.П. Мурмытка відкрив невеликий офіс. Звідти він розсилає меми й публікує музику, яку пише за допомогою нейромереж.",
+          "Чим спочатку мав займатися офіс, з’ясувати поки не вдалося. Документи десь на столі."
+        ]
       }
-    ]
+    },
+    "personaStatus": "character",
+    "publicCredits": [],
+    "personaSupport": "studio",
+    "directionIds": [],
+    "history": [],
+    "links": [],
+    "avatar": "media/vp-murmytka.webp"
   }
 ]

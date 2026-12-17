@@ -1,5 +1,5 @@
 import { accounts, data } from './data.ts';
-import { ledger } from '../../schemas/finance.ts';
+import { ledger, goalProgress } from '../../schemas/finance.ts';
 import type { Locale } from '../../types/locale.ts';
 import type { Card } from '../../types/views.ts';
 import { label, translated } from '../../i18n/content.ts';
@@ -32,10 +32,12 @@ export function goals(l: Locale) {
       title: label(g.title, l),
       summary: label(g.purpose, l),
       lang: l,
-      badge: ui(l, g.closed ? 'closed' : 'goals'),
+      badge:
+        ownerView(g.owner, l).title + (g.closed ? ' · ' + ui(l, 'closed') : ''),
       direction: '',
       demo: false,
       facets: {},
+      funding: goalProgress(accounts, g.id),
     };
     return { item, owner: g.owner };
   });
@@ -50,6 +52,7 @@ export function goalDetail(l: Locale, slug: string) {
     owner: ownerView(g.owner, l),
     currency: g.currency,
     target: g.targetMinor,
+    progress: goalProgress(accounts, g.id)!,
     created: g.created,
     closed: g.closed,
     reported: g.reported,
@@ -69,5 +72,31 @@ export function goalDetail(l: Locale, slug: string) {
     related: goals(l)
       .filter((x) => g.relatedGoalIds.includes(x.item.id))
       .map((x) => x.item),
+  };
+}
+
+export function supportOptions(l: Locale) {
+  const kinds = ['patreon', 'boosty', 'donationalerts', 'donate-stream'];
+  return {
+    platforms: kinds.flatMap((kind) =>
+      data.platforms
+        .filter(
+          (p) =>
+            p.kind === kind &&
+            p.owner.type === 'studio' &&
+            !p.demo &&
+            !p.closed &&
+            p.url,
+        )
+        .slice(-1)
+        .map((p) => ({ title: label(p.name, l), url: p.url! })),
+    ),
+    authors: data.people
+      .filter((p) => !p.personaStatus && p.supportUrl && !p.demo)
+      .map((p) => ({
+        title: translated(p.translations, l, p.originalLocale).title,
+        path: '/network/people/' + p.slug + '/',
+        url: p.supportUrl!,
+      })),
   };
 }

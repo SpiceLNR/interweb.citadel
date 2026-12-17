@@ -1,0 +1,133 @@
+[
+  {
+    "id": "interweb-citadel",
+    "slug": "interweb-citadel",
+    "demo": false,
+    "featured": true,
+    "created": "2026-12-04",
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Interweb Citadel",
+        "summary": "Портал Interweb на русском, английском и украинском языках."
+      },
+      "en": {
+        "title": "Interweb Citadel",
+        "summary": "Interweb’s public portal in English, Russian and Ukrainian."
+      },
+      "uk": {
+        "title": "Interweb Citadel",
+        "summary": "Портал Interweb українською, англійською та російською мовами."
+      }
+    },
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "memberIds": [],
+    "links": [
+      {
+        "label": {
+          "en": "GitHub · Interweb Citadel"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-04",
+        "text": {
+          "ru": "Работа началась с документации портала. Идея — собрать в одном месте проекты объединения, профили авторов и Хронику.",
+          "en": "Work began with the portal documentation. The idea was to bring the collective’s projects, creator profiles and Chronicle together.",
+          "uk": "Робота почалася з документації порталу. Задум — зібрати в одному місці проєкти об’єднання, профілі авторів та Хроніку."
+        }
+      }
+    ],
+    "coverId": "citadel"
+  },
+  {
+    "id": "soundbimba",
+    "slug": "soundbimba",
+    "demo": false,
+    "featured": true,
+    "created": "2026-11-02",
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "SoundBimba",
+        "summary": "Бесплатная программа для Windows. На схеме можно соединять источники звука с наушниками и виртуальным микрофоном."
+      },
+      "en": {
+        "title": "SoundBimba",
+        "summary": "A free Windows app for routing audio sources to headphones and a virtual microphone on a visual canvas."
+      },
+      "uk": {
+        "title": "SoundBimba",
+        "summary": "Безплатна програма для Windows. На схемі можна з’єднувати джерела звуку з навушниками й віртуальним мікрофоном."
+      }
+    },
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "memberIds": [],
+    "links": [
+      {
+        "label": {
+          "en": "GitHub · SoundBimba"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-02",
+        "text": {
+          "ru": "В первых коммитах появился инструмент проверки звука. Цель проекта — дать пользователю возможность смешивать голос, звук программ и короткие записи для игр, Discord и OBS.",
+          "en": "Early commits added an audio probe. The goal was to let people mix voice, app audio and sound clips for games, Discord and OBS.",
+          "uk": "У перших комітах з’явився інструмент перевірки звуку. Мета проєкту — дати змогу змішувати голос, звук програм і короткі записи для ігор, Discord та OBS."
+        }
+      }
+    ],
+    "coverId": "soundbimba"
+  },
+  {
+    "id": "hydra-music",
+    "slug": "hydra-music",
+    "demo": false,
+    "featured": true,
+    "created": "2026-10-04",
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Hydra Music",
+        "summary": "Плеер для Android и Windows с прямой синхронизацией музыки между своими устройствами."
+      },
+      "en": {
+        "title": "Hydra Music",
+        "summary": "A music player for Android and Windows that syncs tracks directly between your devices."
+      },
+      "uk": {
+        "title": "Hydra Music",
+        "summary": "Програвач для Android і Windows із прямою синхронізацією музики між власними пристроями."
+      }
+    },
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "memberIds": [],
+    "links": [
+      {
+        "label": {
+          "en": "GitHub · Hydra Music"
+        },
+        "url": "https://github.com/SpiceLNR/Hydra-music"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-10-04",
+        "text": {
+          "ru": "В репозитории появились первые файлы плеера. Замысел — слушать одну музыкальную коллекцию на телефоне и компьютере без облака и регистрации.",
+          "en": "The first player files landed in the repository. The aim was to keep one music library on a phone and a computer without cloud storage or an account.",
+          "uk": "У репозиторії з’явилися перші файли програвача. Задум — слухати одну музичну колекцію на телефоні й комп’ютері без хмари та реєстрації."
+        }
+      }
+    ]
+  }
+]

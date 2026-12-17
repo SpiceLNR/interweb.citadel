@@ -1,107 +1,134 @@
 [
   {
-    "id": "signal-atlas",
-    "slug": "signal-atlas",
-    "demo": true,
-    "originalLocale": "en",
+    "id": "interweb-citadel",
+    "slug": "interweb-citadel",
+    "demo": false,
+    "featured": true,
+    "created": "2026-12-04",
+    "originalLocale": "ru",
     "translations": {
-      "en": {
-        "title": "Signal Atlas",
-        "summary": "A workbench for exploring sound as a moving image."
-      },
       "ru": {
-        "title": "Атлас сигналов",
-        "summary": "Инструмент для экспериментов со звуком и движущимся изображением."
+        "title": "Interweb Citadel",
+        "summary": "Портал Interweb на русском, английском и украинском языках."
+      },
+      "en": {
+        "title": "Interweb Citadel",
+        "summary": "Interweb’s public portal in English, Russian and Ukrainian."
       },
       "uk": {
-        "title": "Атлас сигналів",
-        "summary": "Інструмент для експериментів зі звуком і рухомим зображенням."
+        "title": "Interweb Citadel",
+        "summary": "Портал Interweb українською, англійською та російською мовами."
       }
     },
-    "coverId": "signal",
     "directionIds": ["development"],
-    "authorIds": ["mira"],
-    "memberIds": ["mira", "orin"],
-    "featured": true,
+    "authorIds": ["spicelnr"],
+    "memberIds": [],
+    "links": [
+      {
+        "label": {
+          "en": "GitHub · Interweb Citadel"
+        },
+        "url": "https://github.com/SpiceLNR/interweb.citadel"
+      }
+    ],
     "notes": [
       {
-        "date": "2026-11-26",
+        "date": "2026-12-04",
         "text": {
-          "en": "An oscilloscope experiment follows a single tone from raw samples to a luminous line.",
-          "ru": "Эксперимент с осциллографом показывает путь тона от отсчётов до светящейся линии.",
-          "uk": "Експеримент з осцилографом простежує шлях тону від відліків до світлової лінії."
+          "ru": "Работа началась с документации портала. Идея — собрать в одном месте проекты объединения, профили авторов и Хронику.",
+          "en": "Work began with the portal’s documentation. The idea was to bring the collective’s projects, creator profiles and the Chronicle together in one place.",
+          "uk": "Робота почалася з документації порталу. Задум — зібрати в одному місці проєкти об’єднання, профілі авторів та Хроніку."
         }
       }
-    ]
+    ],
+    "coverId": "citadel"
   },
   {
-    "id": "hollow-reach",
-    "slug": "hollow-reach",
-    "demo": true,
-    "originalLocale": "en",
+    "id": "soundbimba",
+    "slug": "soundbimba",
+    "demo": false,
+    "featured": true,
+    "created": "2026-11-02",
+    "originalLocale": "ru",
     "translations": {
-      "en": {
-        "title": "Hollow Reach",
-        "summary": "An environment mod study set in a highland valley."
-      },
       "ru": {
-        "title": "Холлоу-Рич",
-        "summary": "Этюд модификации игрового мира в горной долине."
+        "title": "SoundBimba",
+        "summary": "Бесплатная программа для Windows. На схеме можно соединять источники звука с наушниками и виртуальным микрофоном."
+      },
+      "en": {
+        "title": "SoundBimba",
+        "summary": "A free Windows app that lets you route audio to headphones and a virtual microphone by connecting nodes on a diagram."
       },
       "uk": {
-        "title": "Голлоу-Річ",
-        "summary": "Етюд модифікації ігрового світу в гірській долині."
+        "title": "SoundBimba",
+        "summary": "Безплатна програма для Windows. На схемі можна з’єднувати джерела звуку з навушниками й віртуальним мікрофоном."
       }
     },
-    "coverId": "hollow",
-    "directionIds": ["workshop", "creative"],
-    "authorIds": ["mira"],
-    "memberIds": ["mira", "orin"],
-    "featured": true,
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "memberIds": [],
+    "links": [
+      {
+        "label": {
+          "en": "GitHub · SoundBimba"
+        },
+        "url": "https://github.com/SpiceLNR/SoundBimba"
+      }
+    ],
     "notes": [
       {
-        "date": "2026-11-19",
+        "date": "2026-11-02",
         "text": {
-          "en": "A look at the silhouettes, fog and sightlines of a mountain environment study.",
-          "ru": "Силуэты, туман и линии обзора в этюде горной местности.",
-          "uk": "Силуети, туман і лінії огляду в етюді гірського краєвиду."
+          "ru": "В первых коммитах появился инструмент для проверки звука. Задача SoundBimba — смешивать голос, звук приложений и короткие записи для игр, Discord и OBS.",
+          "en": "The first commits introduced a tool for testing audio. The goal was to let people mix voice, app audio and sound clips for games, Discord and OBS.",
+          "uk": "У перших комітах з’явився інструмент перевірки звуку. Мета проєкту — дати змогу змішувати голос, звук програм і короткі записи для ігор, Discord та OBS."
         }
       }
-    ]
+    ],
+    "coverId": "soundbimba"
   },
   {
-    "id": "open-frequency",
-    "slug": "open-frequency",
-    "demo": true,
-    "originalLocale": "en",
+    "id": "hydra-music",
+    "slug": "hydra-music",
+    "demo": false,
+    "featured": true,
+    "created": "2026-10-04",
+    "originalLocale": "ru",
     "translations": {
-      "en": {
-        "title": "Open Frequency",
-        "summary": "A sound journal about recording spaces and the people who shape them."
-      },
       "ru": {
-        "title": "Открытая частота",
-        "summary": "Звуковой журнал о пространствах записи и людях, которые их создают."
+        "title": "Hydra Music",
+        "summary": "Плеер для Android и Windows. Синхронизирует музыку напрямую между телефоном и компьютером."
+      },
+      "en": {
+        "title": "Hydra Music",
+        "summary": "A music player for Android and Windows that syncs tracks directly between your devices."
       },
       "uk": {
-        "title": "Відкрита частота",
-        "summary": "Звуковий журнал про простори запису й людей, які їх створюють."
+        "title": "Hydra Music",
+        "summary": "Програвач для Android і Windows. Синхронізує музику безпосередньо між телефоном і комп’ютером."
       }
     },
-    "coverId": "frequency",
-    "directionIds": ["media"],
-    "authorIds": ["nell"],
-    "memberIds": ["nell", "mira"],
-    "featured": true,
+    "directionIds": ["development"],
+    "authorIds": ["spicelnr"],
+    "memberIds": [],
+    "links": [
+      {
+        "label": {
+          "en": "GitHub · Hydra Music"
+        },
+        "url": "https://github.com/SpiceLNR/Hydra-music"
+      }
+    ],
     "notes": [
       {
-        "date": "2026-11-12",
+        "date": "2026-10-04",
         "text": {
-          "en": "An audio session on room tone, close microphones and the sound between takes.",
-          "ru": "Аудиосессия о шуме комнаты, близких микрофонах и звуке между дублями.",
-          "uk": "Аудіосесія про шум кімнати, близькі мікрофони та звук між дублями."
+          "ru": "В репозитории появились первые файлы плеера. Замысел — слушать одну музыкальную коллекцию на телефоне и компьютере без облака и регистрации.",
+          "en": "The first files for the player appeared in the repository. The goal was to let listeners enjoy the same music library on their phone and computer without cloud storage or an account.",
+          "uk": "У репозиторії з’явилися перші файли програвача. Задум — слухати одну музичну колекцію на телефоні й комп’ютері без хмари та реєстрації."
         }
       }
-    ]
+    ],
+    "coverId": "hydra-music"
   }
 ]

@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+concurrency:
+  group: citadel-build-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -12,13 +17,14 @@ jobs:
     permissions:
       contents: read
       pages: read
+      actions: read
     env:
       BASE_PATH: /interweb.citadel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '24.24.0'
       - uses: pnpm/action-setup@v4
       - name: Read configured Pages base path
         if: github.event_name != 'pull_request'
@@ -27,9 +33,49 @@ jobs:
         run: |
           if url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url); then
             BASE_PATH=$(node -e "console.log(new URL(process.argv[1]).pathname.replace(/\/$/, ''))" "$url")
+            echo "CITADEL_PAGES_URL=$url" >> "$GITHUB_ENV"
             echo "BASE_PATH=$BASE_PATH" >> "$GITHUB_ENV"
           fi
       - run: pnpm install --frozen-lockfile
+      - name: Refresh public Boosty goal
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node scripts/sync-boosty.mjs
+      - name: Restore the last verified public top fives
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/restore-honours.sh previous
+      - name: Retrieve approved patron totals only
+        id: patron_export
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.INTERWEB_RANKINGS_READER }}
+        run: bash scripts/restore-honours.sh patrons || echo "::warning::Patron export unavailable. Keeping previous patrons."
+      - name: Check downloaded patron snapshot
+        if: steps.patron_export.outputs.available == 'true'
+        run: test -s "$RUNNER_TEMP/honours-patrons/support-honours.json"
+      - name: Install isolated widget browser
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DONATE_STREAM_SYNC_ENABLED == 'true' && vars.DONATE_STREAM_TOP_CONFIRMED == 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Combine the approved top fives
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          DONATIONALERTS_ACCESS_TOKEN: ${{ secrets.DONATIONALERTS_ACCESS_TOKEN }}
+          DONATIONALERTS_HISTORY_CONFIRMED: ${{ vars.DONATIONALERTS_HISTORY_CONFIRMED }}
+          DONATIONALERTS_SYNC_ENABLED: ${{ vars.DONATIONALERTS_SYNC_ENABLED }}
+          DONATIONALERTS_EXCLUDED_IDS: ${{ secrets.DONATIONALERTS_EXCLUDED_IDS }}
+          DONATE_STREAM_WIDGET_URL: ${{ secrets.DONATE_STREAM_WIDGET_URL }}
+          DONATE_STREAM_TOP_CONFIRMED: ${{ vars.DONATE_STREAM_TOP_CONFIRMED }}
+          DONATE_STREAM_SYNC_ENABLED: ${{ vars.DONATE_STREAM_SYNC_ENABLED }}
+          DONOR_RANKING_APPROVALS: ${{ secrets.DONOR_RANKING_APPROVALS }}
+        run: node scripts/refresh-honours.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: citadel-honours
+          path: ${{ runner.temp }}/honours-result/support-honours.json
+          retention-days: 90
+          if-no-files-found: error
       - run: pnpm build
       - run: pnpm check
       - run: pnpm lint
@@ -37,6 +83,24 @@ jobs:
       - run: node scripts/check-static.mjs
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - name: Install Firefox and WebKit for responsive checks
+        if: github.event_name != 'schedule'
+        run: pnpm exec playwright install --with-deps firefox webkit
+      - name: Check narrow layouts in Firefox and WebKit
+        if: github.event_name != 'schedule'
+        run: pnpm test:cross
+      - name: Install pinned visual comparison browser
+        run: npm ci --prefix tests/visual-runtime --ignore-scripts --no-audit --no-fund
+      - name: Compare approved design
+        run: pnpm test:visual
+      - name: Save visual differences on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: citadel-visual-diff
+          path: test-results/visual
+          if-no-files-found: ignore
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build

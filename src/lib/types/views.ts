@@ -3,7 +3,22 @@ import type { Locale } from './locale.ts';
 export type Section =
   'chronicle' | 'projects' | 'network' | 'archives' | 'treasury' | 'directions';
 export type Facet =
-  'direction' | 'project' | 'author' | 'tag' | 'platform' | 'kind' | 'year';
+  | 'direction'
+  | 'project'
+  | 'author'
+  | 'tag'
+  | 'platform'
+  | 'kind'
+  | 'year'
+  | 'role'
+  | 'archive_type';
+export type Funding = {
+  target: number;
+  currency: string;
+  received?: number;
+  source?: 'boosty' | 'ledger';
+  asOf?: string;
+};
 export type Card = {
   id: string;
   path: string;
@@ -15,14 +30,24 @@ export type Card = {
   direction: string;
   date?: string;
   image?: { src: string; alt: string };
+  avatar?: string;
+  persona?: boolean;
+  archived?: boolean;
+  studioSupport?: boolean;
+  beneficiary?: string;
+  supportUrl?: string;
+  funding?: Funding;
   searchText?: string;
+  projectTitles?: string[];
+  relation?: string[];
+  directionLabels?: { id: string; title: string }[];
   facets: Partial<Record<Facet, string[]>>;
 };
 export type Platform = {
   name: string;
   url?: string;
   demo: boolean;
-  opened: string;
+  opened?: string;
   closed?: string;
   owner: { title: string; path: string };
 };

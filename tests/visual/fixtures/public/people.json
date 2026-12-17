@@ -1,0 +1,33 @@
+[
+  {
+    "id": "spicelnr",
+    "slug": "spicelnr",
+    "demo": false,
+    "originalLocale": "ru",
+    "translations": {
+      "ru": {
+        "title": "Spice",
+        "summary": "Основатель Interweb"
+      },
+      "en": {
+        "title": "Spice",
+        "summary": "Founder of Interweb"
+      },
+      "uk": {
+        "title": "Spice",
+        "summary": "Засновник Interweb"
+      }
+    },
+    "directionIds": [],
+    "history": [
+      {
+        "type": "founded",
+        "date": "2025-12-06",
+        "directionIds": []
+      }
+    ],
+    "links": [],
+    "avatar": "media/spicelnr.webp",
+    "supportUrl": "https://boosty.to/int3rw3b"
+  }
+]
