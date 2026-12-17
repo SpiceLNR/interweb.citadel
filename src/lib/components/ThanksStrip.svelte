@@ -22,7 +22,7 @@
       {ui(l, 'thanks')}
     </span>
     <div class="window" bind:clientWidth={room}>
-      <div class="track" style:animation-duration={width / 34 + 's'}>
+      <div class="track" style:--duration={width / 34 + 's'}>
         <div class="measure" bind:offsetWidth={width}>{@render row(false)}</div>
         {#if moving}{@render row(true)}{/if}
       </div>
@@ -95,7 +95,7 @@
     display: none;
   }
   .moving .track {
-    animation: drift linear infinite;
+    animation: drift var(--duration) linear infinite;
   }
   .moving .measure bdi:first-child:before {
     display: block;
@@ -118,14 +118,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .moving .track {
-      animation: none;
-    }
-    .copy {
-      display: none;
-    }
-    .window {
-      overflow-x: auto;
-      scrollbar-width: thin;
+      animation: drift calc(var(--duration) * 2) linear infinite !important;
     }
   }
 </style>
