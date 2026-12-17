@@ -38,15 +38,24 @@
     "translations": {
       "ru": {
         "title": "8utterfl7",
-        "summary": "Виртуальный персонаж"
+        "summary": "Музыка и творчество",
+        "body": [
+          "У каждой жизни есть своё звучание. Как много музыки умирает, так и не прозвучав."
+        ]
       },
       "en": {
         "title": "8utterfl7",
-        "summary": "Virtual character"
+        "summary": "Music and art",
+        "body": [
+          "Every life has a sound of its own. So much music dies without ever making a sound."
+        ]
       },
       "uk": {
         "title": "8utterfl7",
-        "summary": "Віртуальний персонаж"
+        "summary": "Музика й творчість",
+        "body": [
+          "Кожне життя має своє звучання. Як багато музики помирає, так і не прозвучавши."
+        ]
       }
     },
     "personaStatus": "character",
@@ -54,7 +63,8 @@
     "personaSupport": "studio",
     "directionIds": [],
     "history": [],
-    "links": []
+    "links": [],
+    "avatar": "media/8utterfl7-silhouette.webp"
   },
   {
     "id": "dobryy-kotyonok",
@@ -65,15 +75,27 @@
     "translations": {
       "ru": {
         "title": "Добрый Котёнок",
-        "summary": "Виртуальный персонаж"
+        "summary": "Стримы и общение",
+        "body": [
+          "Я обычно ещё минут сорок стримлю после того, как со всеми попрощался. Кто-нибудь в чате напишет «а у меня сегодня такое было», и всё. Как я теперь уйду, пока не узнаю, что там было?",
+          "А голос у меня всегда такой. Я не злюсь."
+        ]
       },
       "en": {
         "title": "Добрый Котёнок",
-        "summary": "Virtual character"
+        "summary": "Live streams and chat",
+        "body": [
+          "I usually keep streaming for another forty minutes after I’ve said goodnight. Someone in chat goes “you’ll never guess what happened to me today” and that’s it. How am I supposed to leave before I hear the story?",
+          "Oh, and I always sound like this. I’m not mad."
+        ]
       },
       "uk": {
         "title": "Добрый Котёнок",
-        "summary": "Віртуальний персонаж"
+        "summary": "Стріми та спілкування",
+        "body": [
+          "Я зазвичай ще хвилин сорок стрімлю після того, як з усіма попрощався. Хтось у чаті напише «а в мене сьогодні таке було», і все. Як я тепер піду, поки не дізнаюся, що там було?",
+          "А голос у мене завжди такий. Я не серджуся."
+        ]
       }
     },
     "personaStatus": "character",
@@ -81,7 +103,8 @@
     "personaSupport": "studio",
     "directionIds": [],
     "history": [],
-    "links": []
+    "links": [],
+    "avatar": "media/dobryy-kotyonok.webp"
   },
   {
     "id": "vp-murmytka",
@@ -91,15 +114,27 @@
     "translations": {
       "ru": {
         "title": "В.П. Мурмытка",
-        "summary": "Виртуальный персонаж"
+        "summary": "Нейромузыка и мемы",
+        "body": [
+          "Вскоре после прибытия на Землю В.П. Мурмытка открыл небольшой офис. Оттуда он рассылает мемы и публикует музыку, которую сочиняет с помощью нейросетей.",
+          "Чем изначально должен был заниматься офис, установить пока не удалось. Документы где-то на столе."
+        ]
       },
       "en": {
         "title": "В.П. Мурмытка",
-        "summary": "Virtual character"
+        "summary": "AI music and memes",
+        "body": [
+          "Shortly after arriving on Earth, В.П. Мурмытка opened a small office. From there he circulates memes and releases music he composes with the help of AI.",
+          "The original purpose of the office remains unclear. The paperwork is somewhere on his desk."
+        ]
       },
       "uk": {
         "title": "В.П. Мурмытка",
-        "summary": "Віртуальний персонаж"
+        "summary": "Нейромузика й меми",
+        "body": [
+          "Невдовзі після прибуття на Землю В.П. Мурмытка відкрив невеликий офіс. Звідти він розсилає меми й публікує музику, яку пише за допомогою нейромереж.",
+          "Чим спочатку мав займатися офіс, з’ясувати поки не вдалося. Документи десь на столі."
+        ]
       }
     },
     "personaStatus": "character",
@@ -107,6 +142,7 @@
     "personaSupport": "studio",
     "directionIds": [],
     "history": [],
-    "links": []
+    "links": [],
+    "avatar": "media/vp-murmytka.webp"
   }
 ]

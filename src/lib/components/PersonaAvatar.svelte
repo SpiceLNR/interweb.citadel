@@ -43,6 +43,11 @@
     flex: none;
     margin: 4px;
   }
+  /* The original office portrait is a landscape image with the face at the top. */
+  img[src$='/media/vp-murmytka.webp'] {
+    transform: scale(1.5);
+    transform-origin: 54% top;
+  }
   img {
     width: 100%;
     height: 100%;
