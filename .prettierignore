@@ -8,3 +8,6 @@ test-results
 playwright-report
 pnpm-lock.yaml
 .openai
+
+# Pages CMS serializes this field without a final newline. The build validates its schema.
+/content/public/supporters.json
